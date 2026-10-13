@@ -1,0 +1,26 @@
+[
+  {
+    "id": 1,
+    "name": "Harinath S",
+    "email": "sharinathclg@gmail.com",
+    "password_hash": "d48990c7d05a04f83434d69439fd1b0e:e942472bedc851f8bb47e5576e3d78785cee6eb54d9630de015f47f55b924c08"
+  },
+  {
+    "id": 2,
+    "name": "hari",
+    "email": "sharinath06@gmail.com",
+    "password_hash": "d38b07b048adacbae4f606a78049b815:12b32d626f611c69a4aa0e63f8dbdb832d69baba1374df64bca65203fde0394b"
+  },
+  {
+    "id": 3,
+    "name": "Mobile Test",
+    "email": "mobile.test@nutriscan.app",
+    "password_hash": "d9630527ac9fc4ea6ce6a8d6ca007edf:248cfa71c87aba6f6a26ced68a09d813ab8242baadc4884fbf0d073b3ca9b44f"
+  },
+  {
+    "id": 4,
+    "name": "Abhishek N",
+    "email": "apputinnu314@gmail.com",
+    "password_hash": "bd9192f5f63e76654425355949e6cff0:1a6a2b39e7d0772ee3406d2d80583446c8b0b69c96a4459169a41af1aa144214"
+  }
+]

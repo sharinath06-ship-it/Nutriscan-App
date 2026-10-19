@@ -7,9 +7,15 @@ import os
 import tempfile
 import json
 import io
+import sys
 from datetime import datetime
 from difflib import SequenceMatcher
 from dotenv import load_dotenv
+
+# Prevent circular-import double execution: modules/pages.py does `import app`.
+# Streamlit runs this file as __main__, so register the running module under the
+# name "app" as well, otherwise Python re-executes the whole app and keys clash.
+sys.modules.setdefault("app", sys.modules.get(__name__, sys.modules.get("__main__")))
 
 load_dotenv()
 from reportlab.lib import colors

@@ -1,11 +1,21 @@
 import streamlit as st
 import os
-import app as app_mod
 
-# pages.py is imported by app.py, so app_mod is the running app module. Copy its
-# module-level names (functions, sb_* aliases, secrets, datetime, ...) into this
-# namespace so the page functions can use them directly without rebinding each one.
-globals().update({k: v for k, v in vars(app_mod).items() if not k.startswith("__")})
+# app.py injects its live module globals here (see the PAGES ROUTER section).
+# We expose them through a proxy so page functions can use app-level names
+# directly without importing app (which breaks under Streamlit's runner).
+APP_NAMESPACE = {}
+
+
+class _AppProxy:
+    def __getattr__(self, name):
+        try:
+            return APP_NAMESPACE[name]
+        except KeyError:
+            raise AttributeError(f"app module has no attribute {name!r}")
+
+
+app_mod = _AppProxy()
 
 def _bind():
     names = {
@@ -39,7 +49,7 @@ def _bind():
     return names
 
 def render_home():
-    import app as app_mod
+    
     st = app_mod.st
     CSV_PATH = app_mod.CSV_PATH
     RAPID_AVAILABLE = app_mod.RAPID_AVAILABLE
@@ -228,7 +238,7 @@ def render_home():
 
 
 def render_signup():
-    import app as app_mod
+    
     st = app_mod.st
     CSV_PATH = app_mod.CSV_PATH
     RAPID_AVAILABLE = app_mod.RAPID_AVAILABLE
@@ -337,7 +347,7 @@ def render_signup():
 
 
 def render_login():
-    import app as app_mod
+    
     st = app_mod.st
     CSV_PATH = app_mod.CSV_PATH
     RAPID_AVAILABLE = app_mod.RAPID_AVAILABLE
@@ -451,7 +461,7 @@ def render_login():
 
 
 def render_forgot():
-    import app as app_mod
+    
     st = app_mod.st
     CSV_PATH = app_mod.CSV_PATH
     RAPID_AVAILABLE = app_mod.RAPID_AVAILABLE
@@ -556,7 +566,7 @@ def render_forgot():
 
 
 def render_verify_otp():
-    import app as app_mod
+    
     st = app_mod.st
     CSV_PATH = app_mod.CSV_PATH
     RAPID_AVAILABLE = app_mod.RAPID_AVAILABLE
@@ -634,7 +644,7 @@ def render_verify_otp():
 
 
 def render_reset_password():
-    import app as app_mod
+    
     st = app_mod.st
     CSV_PATH = app_mod.CSV_PATH
     RAPID_AVAILABLE = app_mod.RAPID_AVAILABLE
@@ -734,7 +744,7 @@ def render_reset_password():
 
 
 def render_scan():
-    import app as app_mod
+    
     st = app_mod.st
     CSV_PATH = app_mod.CSV_PATH
     RAPID_AVAILABLE = app_mod.RAPID_AVAILABLE
@@ -1236,7 +1246,7 @@ def render_scan():
 
 
 def render_diet():
-    import app as app_mod
+    
     st = app_mod.st
     CSV_PATH = app_mod.CSV_PATH
     RAPID_AVAILABLE = app_mod.RAPID_AVAILABLE
@@ -1349,7 +1359,7 @@ def render_diet():
 
 
 def render_health_report():
-    import app as app_mod
+    
     st = app_mod.st
     CSV_PATH = app_mod.CSV_PATH
     RAPID_AVAILABLE = app_mod.RAPID_AVAILABLE
@@ -1444,7 +1454,7 @@ def render_health_report():
 
 
 def render_history():
-    import app as app_mod
+    
     st = app_mod.st
     CSV_PATH = app_mod.CSV_PATH
     RAPID_AVAILABLE = app_mod.RAPID_AVAILABLE
@@ -1536,7 +1546,7 @@ def render_history():
 
 
 def render_account():
-    import app as app_mod
+    
     st = app_mod.st
     CSV_PATH = app_mod.CSV_PATH
     RAPID_AVAILABLE = app_mod.RAPID_AVAILABLE
@@ -1615,7 +1625,7 @@ def render_account():
 
 
 def render_hydration():
-    import app as app_mod
+    
     st = app_mod.st
     CSV_PATH = app_mod.CSV_PATH
     RAPID_AVAILABLE = app_mod.RAPID_AVAILABLE

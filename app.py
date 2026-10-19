@@ -2347,6 +2347,10 @@ with st.sidebar:
 # PAGES ROUTER
 # ============================================================
 
+import modules.pages as _pages_module
+# Give pages.py access to this module's live globals (functions, constants, sb_* aliases).
+_pages_module.APP_NAMESPACE = globals()
+
 from modules.pages import (
     render_home,
     render_signup,

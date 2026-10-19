@@ -2,6 +2,11 @@ import streamlit as st
 import os
 import app as app_mod
 
+# pages.py is imported by app.py, so app_mod is the running app module. Copy its
+# module-level names (functions, sb_* aliases, secrets, datetime, ...) into this
+# namespace so the page functions can use them directly without rebinding each one.
+globals().update({k: v for k, v in vars(app_mod).items() if not k.startswith("__")})
+
 def _bind():
     names = {
         "CSV_PATH": getattr(app_mod, "CSV_PATH", None),

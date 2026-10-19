@@ -19,6 +19,20 @@ from reportlab.lib.enums import TA_CENTER
 from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, Table, TableStyle, Image as RLImage
 from PIL import Image
 
+from modules.scan_analysis import (
+    HIGH_CONCERN_KEYWORDS as _scan_high_concern_keywords,
+    PRODUCT_SPECIFIC_ALTERNATIVES as _scan_product_specific_alternatives,
+    analyze_risk as _scan_analyze_risk,
+    calculate_grade as _scan_calculate_grade,
+    category_level as _scan_category_level,
+    display_analysis as _scan_display_analysis,
+    find_high_concern_keywords as _scan_find_high_concern_keywords,
+    get_aliases as _scan_get_aliases,
+    get_product_specific_alternatives as _scan_get_product_specific_alternatives,
+    match_ingredients as _scan_match_ingredients,
+    normalize_text as _scan_normalize_text,
+)
+
 # ============================================================
 # LOCAL AI ANALYSIS (fully offline, no internet needed)
 # ============================================================
@@ -497,6 +511,82 @@ st.markdown(
         color: #e0e0e0;
     }
 
+    /* ---------- ANIMATIONS (diamond silver on black) ---------- */
+    @keyframes fadeUp {
+        from { opacity: 0; transform: translateY(18px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes glowPulse {
+        0%, 100% { text-shadow: 0 0 12px rgba(226, 232, 240, 0.3), 0 0 40px rgba(226, 232, 240, 0.12); }
+        50% { text-shadow: 0 0 24px rgba(226, 232, 240, 0.55), 0 0 70px rgba(226, 232, 240, 0.22); }
+    }
+    @keyframes floatSoft {
+        0%, 100% { transform: translateY(0px); }
+        50% { transform: translateY(-5px); }
+    }
+    @keyframes borderGlow {
+        0%, 100% { border-color: #2a2a2a; box-shadow: 0 0 6px rgba(226, 232, 240, 0.07); }
+        50% { border-color: rgba(226, 232, 240, 0.4); box-shadow: 0 0 18px rgba(226, 232, 240, 0.18); }
+    }
+    @keyframes pulseSoft {
+        0%, 100% { transform: scale(1); }
+        50% { transform: scale(1.025); }
+    }
+
+    /* Diamond silver gradient title */
+    .main-title {
+        background: linear-gradient(135deg, #f8fafc 0%, #cbd5e1 30%, #94a3b8 55%, #f1f5f9 80%, #cbd5e1 100%);
+        background-size: 200% auto;
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+        color: #cbd5e1;
+        animation: glowPulse 3s ease-in-out infinite;
+        letter-spacing: 2px;
+    }
+
+    /* Bright silver subtitle */
+    .subtitle {
+        color: #f1f5f9;
+        letter-spacing: 1.5px;
+        font-weight: 300;
+    }
+
+    /* Typewriter cursor */
+    .typewriter-cursor {
+        display: inline-block;
+        width: 2px;
+        height: 1.1em;
+        background: #e2e8f0;
+        margin-left: 4px;
+        vertical-align: text-bottom;
+        animation: blink 0.8s step-end infinite;
+    }
+    @keyframes blink {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0; }
+    }
+
+    /* Gentle entrance for content */
+    .stMarkdown, .stText, .stMetric, .stAlert, .stExpander {
+        animation: fadeUp 0.6s ease-out;
+    }
+
+    /* Cards float softly on hover with silver border glow */
+    .stCard:hover, .stContainer:hover {
+        animation: floatSoft 3s ease-in-out infinite, borderGlow 2.5s ease-in-out infinite;
+    }
+
+    /* Primary buttons pulse softly */
+    .stButton > button[data-testid="stButtonPrimary"], .stDownloadButton > button {
+        animation: pulseSoft 2.5s ease-in-out infinite;
+    }
+
+    /* Sidebar brand floats */
+    .stSidebar .stMarkdown:first-child {
+        animation: floatSoft 4s ease-in-out infinite;
+    }
+
     </style>
     """,
     unsafe_allow_html=True
@@ -520,7 +610,7 @@ def get_scan_history(user_email):
     return sb_get_scan_history(user_email)
 
 
-def make_scan_pdf(scan, user_name, user_email, nutribot_messages=None):
+def make_scan_pdf(scan, user_name, user_email, nutribot_messages=None, hydration_result=None, diet_result=None):
     scan_id, scan_time, image_name, image_data, ocr_text, matched_json, keyword_json, ai_result = scan
     matched = json.loads(matched_json or "[]")
     keywords = json.loads(keyword_json or "[]")
@@ -575,9 +665,143 @@ def make_scan_pdf(scan, user_name, user_email, nutribot_messages=None):
                 story.append(Paragraph(f"<b>NutriBot:</b> {safe_msg}", small))
             story.append(Spacer(1, 6))
 
+    # ----------------------------------------------------
+    # HYDRATION CALCULATOR RESULT
+    # ----------------------------------------------------
+    if hydration_result:
+        story.append(Paragraph("Hydration Calculator", styles["Heading2"]))
+        story.append(Paragraph(f"<b>Weight:</b> {hydration_result['weight']} kg | <b>Gender:</b> {hydration_result['gender']} | <b>Age:</b> {hydration_result['age']} yrs", styles["BodyText"]))
+        story.append(Paragraph(f"<b>Activity:</b> {hydration_result['activity']}", styles["BodyText"]))
+        story.append(Paragraph(f"<b>Climate:</b> {hydration_result['climate']}", styles["BodyText"]))
+        if hydration_result.get("health_conditions") and "None" not in hydration_result["health_conditions"]:
+            story.append(Paragraph(f"<b>Health Conditions:</b> {', '.join(hydration_result['health_conditions'])}", styles["BodyText"]))
+        story.append(Spacer(1, 6))
+        hdata = [["Metric", "Value"], ["Base Requirement", f"{hydration_result['base_ml']} ml"], ["Total Daily Water", f"{hydration_result['total_ml']} ml"], ["Total in Liters", f"{hydration_result['total_liters']:.1f} L"], ["Glasses (250 ml)", f"{hydration_result['glasses']:.0f} glasses"]]
+        htable = Table(hdata, repeatRows=1, colWidths=[220, 220])
+        htable.setStyle(TableStyle([("BACKGROUND", (0,0), (-1,0), colors.lightgrey), ("GRID", (0,0), (-1,-1), 0.5, colors.grey), ("FONTNAME", (0,0), (-1,0), "Helvetica-Bold"), ("FONTSIZE", (0,0), (-1,-1), 8), ("VALIGN", (0,0), (-1,-1), "TOP")]))
+        story.extend([htable, Spacer(1, 12)])
+        story.append(Paragraph("<i>Based on ICMR (35 ml/kg baseline) and WHO guidelines.</i>", small))
+
+    # ----------------------------------------------------
+    # DIET RECOMMENDATION RESULT
+    # ----------------------------------------------------
+    if diet_result:
+        story.append(Paragraph("Diet Recommendation", styles["Heading2"]))
+        story.append(Paragraph(f"<b>Age:</b> {diet_result['age']} yrs | <b>Gender:</b> {diet_result['gender']} | <b>Health Condition:</b> {diet_result['disease']}", styles["BodyText"]))
+        story.append(Spacer(1, 6))
+        story.append(Paragraph("<b>Daily Nutrient Requirements (ICMR RDA):</b>", styles["BodyText"]))
+        nutrients = diet_result["nutrients"]
+        ndata = [["Nutrient", "Daily Requirement"]]
+        nutrient_labels = {"calories": "Calories", "protein": "Protein", "fiber": "Fiber", "iron": "Iron", "calcium": "Calcium", "vitamin_c": "Vitamin C", "vitamin_a": "Vitamin A", "folic_acid": "Folic Acid", "zinc": "Zinc", "vitamin_d": "Vitamin D"}
+        for key, label in nutrient_labels.items():
+            if key in nutrients:
+                unit = "kcal" if key == "calories" else ("mcg" if key in ("vitamin_a", "folic_acid", "vitamin_d") else ("mg" if key in ("protein", "fiber", "iron", "calcium", "vitamin_c", "zinc") else ""))
+                ndata.append([label, f"{nutrients[key]} {unit}"])
+        ndtable = Table(ndata, repeatRows=1, colWidths=[220, 220])
+        ndtable.setStyle(TableStyle([("BACKGROUND", (0,0), (-1,0), colors.lightgrey), ("GRID", (0,0), (-1,-1), 0.5, colors.grey), ("FONTNAME", (0,0), (-1,0), "Helvetica-Bold"), ("FONTSIZE", (0,0), (-1,-1), 8), ("VALIGN", (0,0), (-1,-1), "TOP")]))
+        story.extend([ndtable, Spacer(1, 6)])
+        story.append(Paragraph("<b>Personalized Food Plan:</b>", styles["BodyText"]))
+        for category, details in diet_result["recommendations"].items():
+            cat_name = category.replace("_", " ").title()
+            story.append(Paragraph(f"<b>{cat_name}</b> — {details['servings']} servings", styles["BodyText"]))
+            story.append(Paragraph(f"<i>{details['note']}</i>", small))
+            for ex in details["examples"]:
+                story.append(Paragraph(f"• {ex}", small))
+            story.append(Spacer(1, 4))
+        if diet_result.get("foods_to_avoid"):
+            story.append(Paragraph("<b>Foods to Avoid:</b>", styles["BodyText"]))
+            for food in diet_result["foods_to_avoid"]:
+                story.append(Paragraph(f"• {food}", styles["BodyText"]))
+        story.append(Spacer(1, 6))
+        story.append(Paragraph("<i>Based on ICMR and WHO guidelines. Individual needs may vary.</i>", small))
+
     story.append(Paragraph("OCR Text", styles["Heading2"]))
     safe_ocr = (ocr_text or "No OCR text available.").replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace("\n", "<br/>")
     story.append(Paragraph(safe_ocr, small))
+    doc.build(story)
+    return buffer.getvalue()
+
+
+def make_health_pdf(user_name, user_email, hydration_result=None, diet_result=None, nutribot_messages=None, scan_count=0):
+    buffer = io.BytesIO()
+    doc = SimpleDocTemplate(buffer, pagesize=A4, rightMargin=36, leftMargin=36, topMargin=36, bottomMargin=36)
+    styles = getSampleStyleSheet()
+    title = ParagraphStyle("NutriTitle", parent=styles["Title"], alignment=TA_CENTER, fontSize=20, spaceAfter=12)
+    small = ParagraphStyle("Small", parent=styles["BodyText"], fontSize=8, leading=10)
+    story = [
+        Paragraph("NutriScan Health Report", title),
+        Paragraph(f"<b>User:</b> {user_name}", styles["BodyText"]),
+        Paragraph(f"<b>Email:</b> {user_email}", styles["BodyText"]),
+        Paragraph(f"<b>Generated:</b> {datetime.now().strftime('%Y-%m-%d %H:%M')}", styles["BodyText"]),
+        Paragraph(f"<b>Total scans:</b> {scan_count}", styles["BodyText"]),
+        Spacer(1, 12)
+    ]
+
+    # Hydration section
+    if hydration_result:
+        story.append(Paragraph("Hydration Calculator", styles["Heading2"]))
+        story.append(Paragraph(f"<b>Weight:</b> {hydration_result['weight']} kg | <b>Gender:</b> {hydration_result['gender']} | <b>Age:</b> {hydration_result['age']} yrs", styles["BodyText"]))
+        story.append(Paragraph(f"<b>Activity:</b> {hydration_result['activity']}", styles["BodyText"]))
+        story.append(Paragraph(f"<b>Climate:</b> {hydration_result['climate']}", styles["BodyText"]))
+        if hydration_result.get("health_conditions") and "None" not in hydration_result["health_conditions"]:
+            story.append(Paragraph(f"<b>Health Conditions:</b> {', '.join(hydration_result['health_conditions'])}", styles["BodyText"]))
+        story.append(Spacer(1, 6))
+        hdata = [["Metric", "Value"], ["Base Requirement", f"{hydration_result['base_ml']} ml"], ["Total Daily Water", f"{hydration_result['total_ml']} ml"], ["Total in Liters", f"{hydration_result['total_liters']:.1f} L"], ["Glasses (250 ml)", f"{hydration_result['glasses']:.0f} glasses"]]
+        htable = Table(hdata, repeatRows=1, colWidths=[220, 220])
+        htable.setStyle(TableStyle([("BACKGROUND", (0,0), (-1,0), colors.lightgrey), ("GRID", (0,0), (-1,-1), 0.5, colors.grey), ("FONTNAME", (0,0), (-1,0), "Helvetica-Bold"), ("FONTSIZE", (0,0), (-1,-1), 8), ("VALIGN", (0,0), (-1,-1), "TOP")]))
+        story.extend([htable, Spacer(1, 12)])
+        story.append(Paragraph("<i>Based on ICMR (35 ml/kg baseline) and WHO guidelines.</i>", small))
+    else:
+        story.append(Paragraph("Hydration Calculator", styles["Heading2"]))
+        story.append(Paragraph("No hydration calculation has been performed yet. Use the Hydration Calculator page to compute your daily water needs.", styles["BodyText"]))
+
+    # Diet section
+    if diet_result:
+        story.append(Paragraph("Diet Recommendation", styles["Heading2"]))
+        story.append(Paragraph(f"<b>Age:</b> {diet_result['age']} yrs | <b>Gender:</b> {diet_result['gender']} | <b>Health Condition:</b> {diet_result['disease']}", styles["BodyText"]))
+        story.append(Spacer(1, 6))
+        story.append(Paragraph("<b>Daily Nutrient Requirements (ICMR RDA):</b>", styles["BodyText"]))
+        nutrients = diet_result["nutrients"]
+        ndata = [["Nutrient", "Daily Requirement"]]
+        nutrient_labels = {"calories": "Calories", "protein": "Protein", "fiber": "Fiber", "iron": "Iron", "calcium": "Calcium", "vitamin_c": "Vitamin C", "vitamin_a": "Vitamin A", "folic_acid": "Folic Acid", "zinc": "Zinc", "vitamin_d": "Vitamin D"}
+        for key, label in nutrient_labels.items():
+            if key in nutrients:
+                unit = "kcal" if key == "calories" else ("mcg" if key in ("vitamin_a", "folic_acid", "vitamin_d") else ("mg" if key in ("protein", "fiber", "iron", "calcium", "vitamin_c", "zinc") else ""))
+                ndata.append([label, f"{nutrients[key]} {unit}"])
+        ndtable = Table(ndata, repeatRows=1, colWidths=[220, 220])
+        ndtable.setStyle(TableStyle([("BACKGROUND", (0,0), (-1,0), colors.lightgrey), ("GRID", (0,0), (-1,-1), 0.5, colors.grey), ("FONTNAME", (0,0), (-1,0), "Helvetica-Bold"), ("FONTSIZE", (0,0), (-1,-1), 8), ("VALIGN", (0,0), (-1,-1), "TOP")]))
+        story.extend([ndtable, Spacer(1, 6)])
+        story.append(Paragraph("<b>Personalized Food Plan:</b>", styles["BodyText"]))
+        for category, details in diet_result["recommendations"].items():
+            cat_name = category.replace("_", " ").title()
+            story.append(Paragraph(f"<b>{cat_name}</b> — {details['servings']} servings", styles["BodyText"]))
+            story.append(Paragraph(f"<i>{details['note']}</i>", small))
+            for ex in details["examples"]:
+                story.append(Paragraph(f"• {ex}", small))
+            story.append(Spacer(1, 4))
+        if diet_result.get("foods_to_avoid"):
+            story.append(Paragraph("<b>Foods to Avoid:</b>", styles["BodyText"]))
+            for food in diet_result["foods_to_avoid"]:
+                story.append(Paragraph(f"• {food}", styles["BodyText"]))
+        story.append(Spacer(1, 6))
+        story.append(Paragraph("<i>Based on ICMR and WHO guidelines. Individual needs may vary.</i>", small))
+    else:
+        story.append(Paragraph("Diet Recommendation", styles["Heading2"]))
+        story.append(Paragraph("No diet recommendation has been generated yet. Use the Diet Recommendation page to get your personalized plan.", styles["BodyText"]))
+
+    # NutriBot conversation
+    chat = [m for m in (nutribot_messages or []) if str(m.get("content", "")).strip()]
+    if chat:
+        story.append(Paragraph("NutriBot Health Assistant - Conversation", styles["Heading2"]))
+        for m in chat:
+            raw = str(m.get("content", ""))
+            safe_msg = raw.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace("\n", "<br/>")
+            if m.get("role") == "user":
+                story.append(Paragraph(f"<b>You:</b> {safe_msg}", styles["BodyText"]))
+            else:
+                story.append(Paragraph(f"<b>NutriBot:</b> {safe_msg}", small))
+            story.append(Spacer(1, 6))
+
     doc.build(story)
     return buffer.getvalue()
 
@@ -1961,7 +2185,7 @@ def get_product_specific_alternatives(product_name):
 with st.sidebar:
 
     st.markdown(
-        "## 🥗 NutriScan"
+        "## 🌿 NutriScan"
     )
 
     st.caption(
@@ -2023,6 +2247,15 @@ with st.sidebar:
             st.rerun()
 
         if st.button(
+            "📋 Health Report",
+            width="stretch",
+            key="btn_health_report_loggedin"
+        ):
+
+            st.session_state.page = "Health Report"
+            st.rerun()
+
+        if st.button(
             "👤 Account",
             width="stretch",
             key="btn_5"
@@ -2077,12 +2310,21 @@ with st.sidebar:
             st.rerun()
 
         if st.button(
-            "🥗 Diet Recommendation",
+            "🌿 Diet Recommendation",
             width="stretch",
             key="btn_diet"
         ):
 
             st.session_state.page = "Diet"
+            st.rerun()
+
+        if st.button(
+            "📋 Health Report",
+            width="stretch",
+            key="btn_health_report"
+        ):
+
+            st.session_state.page = "Health Report"
             st.rerun()
 
         if st.button(
@@ -2096,1275 +2338,57 @@ with st.sidebar:
 
 
 # ============================================================
-# HOME
+# PAGES ROUTER
 # ============================================================
 
-if st.session_state.page == "Home":
+from modules.pages import (
+    render_home,
+    render_signup,
+    render_login,
+    render_forgot,
+    render_verify_otp,
+    render_reset_password,
+    render_scan,
+    render_diet,
+    render_health_report,
+    render_history,
+    render_account,
+    render_hydration,
+)
 
-    st.markdown(
-        '<div class="main-title">NutriScan</div>',
-        unsafe_allow_html=True
-    )
 
-    st.markdown(
-        '<div class="subtitle">'
-        'Understand what is inside your food.'
-        '</div>',
-        unsafe_allow_html=True
-    )
+def render_page():
+    page = st.session_state.get("page", "Home")
 
-    st.write(
-        """
-        NutriScan scans packaged-food ingredient lists,
-        extracts the text using OCR, and compares the
-        detected ingredients with your ingredient database.
-        """
-    )
-
-    st.divider()
-
-    # Database status
-    from modules.supabase_db import _test_supabase_connection
-    if _test_supabase_connection():
-        st.success("🟢 Database: Supabase (Cloud)")
+    if page == "Home":
+        render_home()
+    elif page == "Signup":
+        render_signup()
+    elif page == "Login":
+        render_login()
+    elif page == "Forgot":
+        render_forgot()
+    elif page == "Verify OTP":
+        render_verify_otp()
+    elif page == "Reset Password":
+        render_reset_password()
+    elif page == "Scan":
+        render_scan()
+    elif page == "Diet":
+        render_diet()
+    elif page == "Health Report":
+        render_health_report()
+    elif page == "History":
+        render_history()
+    elif page == "Account":
+        render_account()
+    elif page == "Hydration":
+        render_hydration()
     else:
-        st.info(" Database: Local Storage (Supabase will auto-connect in cloud)")
+        render_home()
 
-    st.divider()
 
-    col1, col2 = st.columns(2)
-
-    with col1:
-
-        if st.button(
-            "📷 Scan Food",
-            width="stretch",
-            key="btn_13"
-        ):
-
-            if st.session_state.logged_in:
-
-                st.session_state.page = "Scan"
-
-            else:
-
-                st.session_state.page = "Login"
-
-            st.rerun()
-
-    with col2:
-
-        if st.button(
-            "🔐 Login",
-            width="stretch",
-            key="btn_14"
-        ):
-
-            st.session_state.page = "Login"
-            st.rerun()
-
-    st.divider()
-
-    # CSV check
-    if os.path.exists(CSV_PATH):
-
-        try:
-
-            df = load_ingredients()
-
-            st.success(
-                "🟢 Ingredient database connected"
-            )
-
-            st.info(
-                f"Database contains "
-                f"**{len(df)} ingredients**."
-            )
-
-        except Exception as e:
-
-            st.error(
-                "CSV error: " + str(e)
-            )
-
-    else:
-
-        st.error(
-            "ingredients.csv was not found."
-        )
-
-        st.info(
-            "Put ingredients.csv inside the "
-            "'database' folder next to app.py."
-        )
-
-    if RAPID_AVAILABLE:
-
-        st.success(
-            "🟢 Fast OCR engine is available (~1.5 sec per scan)"
-        )
-
-    elif PADDLE_AVAILABLE:
-
-        st.success(
-            "🟢 PaddleOCR is available"
-        )
-
-    else:
-
-        st.error(
-            "🔴 No OCR engine could be imported."
-        )
-
-    if EMAIL_AVAILABLE and is_configured():
-        st.success(
-            "🟢 Email service is configured"
-        )
-    elif EMAIL_AVAILABLE:
-        st.warning(
-            "🟡 Email service available but not configured"
-        )
-    else:
-        st.error(
-            "🔴 Email service could not be imported."
-        )
-
-
-# ============================================================
-# SIGNUP
-# ============================================================
-
-elif st.session_state.page == "Signup":
-
-    st.title(
-        "📝 Create Account"
-    )
-
-    name = st.text_input(
-        "Full Name"
-    )
-
-    email = st.text_input(
-        "Email"
-    )
-
-    password = st.text_input(
-        "Password",
-        type="password"
-    )
-
-    confirm = st.text_input(
-        "Confirm Password",
-        type="password"
-    )
-
-    if st.button(
-        "Create Account",
-        width="stretch",
-        key="btn_15"
-    ):
-
-        email = email.lower().strip()
-
-        if not name or not email or not password:
-
-            st.error(
-                "Please fill in all fields."
-            )
-
-        elif password != confirm:
-
-            st.error(
-                "Passwords do not match."
-            )
-
-        elif len(password) < 6:
-
-            st.error(
-                "Password must contain at least 6 characters."
-            )
-
-        else:
-
-            success, message = create_user(
-                name,
-                email,
-                password
-            )
-
-            if success:
-
-                st.success(
-                    message
-                )
-
-                st.session_state.page = "Login"
-
-                st.rerun()
-
-            else:
-
-                st.error(
-                    message
-                )
-
-
-# ============================================================
-# LOGIN
-# ============================================================
-
-elif st.session_state.page == "Login":
-
-    st.title(
-        "🔐 Login"
-    )
-
-    email = st.text_input(
-        "Email"
-    )
-
-    password = st.text_input(
-        "Password",
-        type="password"
-    )
-
-    if st.button(
-        "Login",
-        width="stretch",
-        key="btn_16"
-    ):
-
-        if not email or not password:
-
-            st.error(
-                "Enter email and password."
-            )
-
-        else:
-
-            user = authenticate_user(
-                email,
-                password
-            )
-
-            if user:
-
-                st.session_state.logged_in = True
-                st.session_state.user = user
-                st.session_state.page = "Scan"
-
-                # Stay logged in even if the phone reloads the page:
-                # the token lives in the URL and restores this session.
-                try:
-                    _token = issue_login_token(user)
-                    st.session_state.login_token = _token
-                    st.query_params["auto_login"] = _token
-                except Exception:
-                    pass
-
-                st.success(
-                    "Login successful."
-                )
-
-                st.rerun()
-
-            else:
-
-                st.error(
-                    "Invalid email or password."
-                )
-
-    st.divider()
-
-    if st.button(
-        "🔑 Forgot Password?",
-        key="btn_17"
-    ):
-
-        st.session_state.page = "Forgot"
-        st.rerun()
-
-    if st.button(
-        "📝 Create new account",
-        key="btn_18"
-    ):
-
-        st.session_state.page = "Signup"
-        st.rerun()
-
-
-# ============================================================
-# FORGOT PASSWORD
-# ============================================================
-
-elif st.session_state.page == "Forgot":
-
-    st.title(
-        "🔑 Forgot Password"
-    )
-
-    st.write(
-        "Enter the email registered with NutriScan."
-    )
-
-    email = st.text_input(
-        "Registered Email"
-    )
-
-    if st.button(
-        "Generate OTP",
-        width="stretch",
-        key="btn_19"
-    ):
-
-        user = sb_user_exists(email)
-
-        if not user:
-
-            st.error(
-                "No account found with this email."
-            )
-
-        else:
-
-            otp = str(
-                secrets.randbelow(900000)
-                + 100000
-            )
-
-            st.session_state.otp = otp
-            st.session_state.reset_email = (
-                email.lower().strip()
-            )
-
-            st.session_state.otp_verified = False
-
-            # ------------------------------------------------
-            # SEND OTP VIA EMAIL
-            # ------------------------------------------------
-
-            if EMAIL_AVAILABLE and is_configured():
-                user_name = sb_get_user_name(email)
-                success, message = send_otp_email(
-                    email.lower().strip(),
-                    otp,
-                    user_name
-                )
-                if success:
-                    st.success(
-                        "OTP sent! Please check your email."
-                    )
-                    st.session_state.page = "Verify OTP"
-                else:
-                    st.error(
-                        "Failed to send OTP email: " + message
-                    )
-            else:
-                st.warning(
-                    "EMAIL SERVICE NOT CONFIGURED. "
-                    "DEMO MODE: Your OTP is shown below."
-                )
-                st.code(otp)
-                st.session_state.page = "Verify OTP"
-
-
-# ============================================================
-# VERIFY OTP
-# ============================================================
-
-elif st.session_state.page == "Verify OTP":
-
-    st.title(
-        "📩 Verify OTP"
-    )
-
-    st.write(
-        "OTP for: "
-        + st.session_state.reset_email
-    )
-
-    otp_input = st.text_input(
-        "Enter 6-digit OTP",
-        max_chars=6
-    )
-
-    if st.button(
-        "Verify OTP",
-        width="stretch",
-        key="btn_20"
-    ):
-
-        if (
-            st.session_state.otp
-            and otp_input == st.session_state.otp
-        ):
-
-            st.session_state.otp_verified = True
-            st.session_state.otp = None
-            st.session_state.page = "Reset Password"
-
-            st.success(
-                "OTP verified."
-            )
-
-            st.rerun()
-
-        else:
-
-            st.error(
-                "Invalid OTP."
-            )
-
-
-# ============================================================
-# RESET PASSWORD
-# ============================================================
-
-elif st.session_state.page == "Reset Password":
-
-    st.title(
-        "🔐 Reset Password"
-    )
-
-    new_password = st.text_input(
-        "New Password",
-        type="password"
-    )
-
-    confirm = st.text_input(
-        "Confirm New Password",
-        type="password"
-    )
-
-    if st.button(
-        "Reset Password",
-        width="stretch",
-        key="btn_21"
-    ):
-
-        if not st.session_state.otp_verified:
-
-            st.error(
-                "OTP verification required."
-            )
-
-        elif len(new_password) < 6:
-
-            st.error(
-                "Password must contain at least 6 characters."
-            )
-
-        elif new_password != confirm:
-
-            st.error(
-                "Passwords do not match."
-            )
-
-        else:
-
-            success = change_password(
-                st.session_state.reset_email,
-                new_password
-            )
-
-            if success:
-
-                st.success(
-                    "Password reset successfully."
-                )
-
-                st.session_state.otp_verified = False
-                st.session_state.reset_email = ""
-                st.session_state.page = "Login"
-
-                st.rerun()
-
-            else:
-
-                st.error(
-                    "Unable to reset password."
-                )
-
-
-# ============================================================
-# SCAN
-# ============================================================
-
-elif st.session_state.page == "Scan":
-
-    st.title(
-        "🔍 Scan Food"
-    )
-
-    if not st.session_state.logged_in:
-
-        st.warning(
-            "Please login first."
-        )
-
-        st.session_state.page = "Login"
-
-        st.rerun()
-
-    # --------------------------------------------------------
-    # DATABASE
-    # --------------------------------------------------------
-
-    try:
-
-        df = load_ingredients()
-
-    except Exception as e:
-
-        st.error(
-            "Database error: " + str(e)
-        )
-
-        st.stop()
-
-    if df is None:
-
-        st.error(
-            "ingredients.csv was not found."
-        )
-
-        st.info(
-            "Create this file:\n\n"
-            "NutriScan/database/ingredients.csv"
-        )
-
-        st.stop()
-
-    # --------------------------------------------------------
-    # OCR CHECK
-    # --------------------------------------------------------
-
-    if not OCR_AVAILABLE:
-
-        st.error(
-            "OCR engine is not available."
-        )
-
-        st.code(
-            "pip install rapidocr-onnxruntime paddleocr"
-        )
-
-        st.stop()
-
-    # Preload the OCR model in the background so scanning starts instantly
-    if not st.session_state.get("ocr_warmup_started", False):
-        st.session_state.ocr_warmup_started = True
-        import threading
-        threading.Thread(target=_warmup_ocr, daemon=True).start()
-
-    st.write(
-        "📷 Take a photo directly, or upload a clear picture of the ingredient list."
-    )
-
-    # --------------------------------------------------------
-    # MOBILE-FRIENDLY UPLOAD FORM
-    # --------------------------------------------------------
-    # Streamlit only sends the selected file to Python when the form
-    # is submitted. This prevents the page from repeatedly processing
-    # or appearing to refresh while a user is selecting an image.
-    with st.form("scan_form", clear_on_submit=False):
-        uploaded_file = st.file_uploader(
-            "Choose food image",
-            type=[
-                "jpg",
-                "jpeg",
-                "png",
-                "webp"
-            ],
-            help="For fastest results, use a clear photo focused on the ingredient list."
-        )
-
-        # Camera option works best on phones: no switching to the
-        # gallery app means the page does not reload/refresh.
-        camera_file = st.camera_input(
-            "Or take a photo now (best on mobile)",
-            help="Point your camera at the ingredient list and capture it."
-        )
-
-        analyze_clicked = st.form_submit_button(
-            "🔎 Analyze Food",
-            width="stretch"
-        )
-
-    if analyze_clicked:
-        # Camera photo wins if both were provided
-        active_file = camera_file if camera_file is not None else uploaded_file
-
-        # Prevent double-clicks while scanning
-        if st.session_state.get("is_scanning", False):
-            # Check if scan has been running too long (stuck)
-            import time
-            scan_start = st.session_state.get("scan_start_time", 0)
-            if scan_start and (time.time() - scan_start) > 60:  # 1 minute
-                # Reset stuck scan
-                st.session_state.is_scanning = False
-                st.session_state.scan_start_time = 0
-                st.warning("Previous scan was stuck. Starting new scan...")
-            else:
-                st.warning("⏳ Scan already in progress. Please wait...")
-                st.stop()
-
-        if not active_file:
-            st.warning("Please take a photo or choose a food image first.")
-            st.stop()
-
-        image_bytes = active_file.getvalue()
-
-        if not image_bytes:
-            st.error("The selected image is empty.")
-            st.stop()
-
-        # Set scanning flag + start time (so stuck scans auto-reset)
-        import time
-        st.session_state.is_scanning = True
-        st.session_state.scan_start_time = time.time()
-
-        try:
-            # ----------------------------------------------------
-            # SHOW IMAGE ONLY AFTER SUBMISSION
-            # ----------------------------------------------------
-            try:
-                image = Image.open(io.BytesIO(image_bytes))
-                st.image(
-                    image,
-                    caption="Selected Food Image",
-                    width="stretch"
-                )
-            except Exception:
-                st.error("Unable to open image.")
-                st.stop()
-
-            st.divider()
-
-            # ----------------------------------------------------
-            # FAST OCR with progress indicator
-            # ----------------------------------------------------
-            scan_status = st.status("Step 1/4: Reading text from image...", state="running")
-            texts, ocr_error = run_ocr(active_file)
-
-            if ocr_error:
-                scan_status.update(label="OCR failed", state="error")
-                st.error("OCR Error:")
-                st.code(ocr_error)
-                st.info(
-                    "Try a clear, close photo of the ingredient list."
-                )
-                st.stop()
-
-            ocr_text = "\n".join(texts)
-            st.session_state.ocr_text = ocr_text
-
-            if not ocr_text.strip():
-                scan_status.update(label="No text found", state="error")
-                st.warning("OCR did not detect readable text.")
-                st.info(
-                    "Try a clearer, closer photo of the ingredient list."
-                )
-                st.stop()
-
-            scan_status.update(label=f"Step 2/4: Found {len(texts)} text fragments", state="running")
-
-            # Start a fresh NutriBot conversation for each new scan.
-            st.session_state.nutribot_messages = []
-            st.session_state.show_food_alternatives = False
-            st.session_state.alternative_query = ""
-            st.session_state.smart_swap_product_name = ""
-
-            # ----------------------------------------------------
-            # MATCH INGREDIENTS
-            # ----------------------------------------------------
-            scan_status.update(label="Step 3/4: Matching ingredients...", state="running")
-            matched = match_ingredients(
-                ocr_text,
-                df
-            )
-            scan_status.update(label=f"Found {len(matched)} matching ingredients", state="running")
-
-            # ----------------------------------------------------
-            # HIGH-CONCERN KEYWORDS
-            # ----------------------------------------------------
-            keyword_matches = find_high_concern_keywords(ocr_text)
-            scan_status.update(label="Step 4/4: Scan complete!", state="complete")
-
-        finally:
-            # Always reset scanning flag
-            st.session_state.is_scanning = False
-            st.session_state.scan_start_time = 0
-
-        # ----------------------------------------------------
-        # SAVE RESULT (without AI - AI runs in background)
-        # ----------------------------------------------------
-        save_ok, save_message = save_scan_history(
-            st.session_state.user["email"],
-            active_file.name,
-            image_bytes,
-            ocr_text,
-            matched,
-            keyword_matches,
-            ""  # AI result saved later
-        )
-
-        if save_ok:
-            st.success("✅ Scan saved to your history.")
-
-        # ----------------------------------------------------
-        # START AI ANALYSIS IN BACKGROUND WITH FAST PATH
-        # ----------------------------------------------------
-        import concurrent.futures
-
-        def _run_ai_background():
-            """Build the ingredient analysis fully offline (instant)."""
-            if not matched:
-                return (
-                    "No ingredients were confidently matched "
-                    "from the scanned image, so no analysis was "
-                    "generated."
-                )
-
-            try:
-                return ask_ai(matched, keyword_matches)
-            except Exception as e:
-                return (
-                    "The local analysis engine could not build "
-                    "this report.\n\n"
-                    f"Technical detail: {str(e)}"
-                )
-
-        # Store the matched data for AI context
-        st.session_state._ai_matched = matched
-        st.session_state._ai_ocr_text = ocr_text
-
-        # Launch AI in background
-        if "ai_executor" not in st.session_state:
-            st.session_state.ai_executor = concurrent.futures.ThreadPoolExecutor(max_workers=2)
-        st.session_state.ai_future = st.session_state.ai_executor.submit(_run_ai_background)
-
-        # ----------------------------------------------------
-        # SHOW LOCAL RESULTS IMMEDIATELY WITH PROGRESS
-        # ----------------------------------------------------
-        st.session_state.analysis_result = {
-            "ocr_text": ocr_text,
-            "matched": matched,
-            "keyword_matches": keyword_matches,
-            "ai_result": "⏳ AI analysis in progress..."
-        }
-
-        # AI status is shown by the live "AI Analysis" section below,
-        # which updates itself without stored widgets or full reloads.
-
-
-    # Results must live outside the Analyze button block: Streamlit reruns the
-    # script on chat input and text changes. Session state keeps the scan alive.
-    result = st.session_state.get("analysis_result")
-    if result and result.get("ocr_text"):
-        ocr_text = result.get("ocr_text", "")
-        matched = result.get("matched", [])
-        keyword_matches = result.get("keyword_matches", [])
-        ai_result = result.get("ai_result", "")
-
-        st.divider()
-        st.subheader(" Scan Results")
-        display_analysis(ocr_text, matched, keyword_matches)
-
-
-        # ----------------------------------------------------
-        # AI RESULTS - a small section that refreshes BY ITSELF
-        # (Streamlit fragment) instead of reloading the whole page.
-        # This removes the "page refreshing" feeling on mobile.
-        # ----------------------------------------------------
-        @st.fragment(run_every=3)
-        def _render_ai_analysis():
-            fut = st.session_state.get("ai_future")
-            if fut is not None and fut.done():
-                try:
-                    st.session_state.analysis_result["ai_result"] = fut.result()
-                except Exception as e:
-                    st.session_state.analysis_result["ai_result"] = (
-                        f"AI analysis failed: {str(e)}"
-                    )
-                st.session_state.ai_future = None
-
-            ai = (st.session_state.get("analysis_result") or {}).get(
-                "ai_result", ""
-            )
-            st.divider()
-            st.subheader("AI Ingredient Analysis")
-            if ai and not ai.startswith("⏳"):
-                st.markdown(ai)
-            else:
-                st.info(
-                    "⏳ AI analysis in progress... the result will appear "
-                    "here automatically, without reloading the page."
-                )
-
-        _render_ai_analysis()
-
-        # Keep ai_result fresh for the NutriBot context below
-        ai_result = (st.session_state.get("analysis_result") or {}).get(
-            "ai_result", ai_result
-        )
-
-        st.divider()
-        st.subheader(" Ask NutriBot — Your Health Assistant")
-
-        st.warning(
-            "⚠️ MEDICAL DISCLAIMER: NutriBot provides general health and nutrition information only. "
-            "It does NOT provide medical advice, diagnosis, or treatment. "
-            "Always consult a qualified doctor or healthcare professional for medical concerns, "
-            "before making dietary changes, or if you have existing health conditions. "
-            "In case of emergency, call your local emergency services immediately.",
-            icon="⚠️",
-        )
-
-        st.caption(
-            "Ask about: nutrition, ingredients, healthy alternatives, diet tips, "
-            "hydration, millets, fruits, vegetables, ghee, vegetarianism, "
-            "weight management, immunity, digestion, or general wellness."
-        )
-
-        # Show collected scan data
-        product_name = st.session_state.get("smart_swap_product_name", "")
-        with st.expander("📊 Collected Scan Data", expanded=False):
-            grade, grade_desc, grade_color = calculate_grade(matched, keyword_matches)
-            st.markdown(f"**Grade:** {grade} — {grade_desc}")
-            st.markdown(f"**Product:** {product_name or 'Not specified'}")
-            st.markdown(f"**Matched Ingredients:** {len(matched)}")
-            if matched:
-                for item in matched:
-                    st.write(f"- {item.get('ingredient', 'Unknown')} ({item.get('category', 'N/A')}) — {item.get('match_score', 0)}% match")
-            st.markdown(f"**Concern Keywords:** {', '.join(keyword_matches) if keyword_matches else 'None'}")
-
-        if "nutribot_messages" not in st.session_state:
-            st.session_state.nutribot_messages = []
-
-        for msg in st.session_state.nutribot_messages:
-            with st.chat_message(msg["role"]):
-                st.markdown(msg["content"])
-
-        question = st.chat_input(
-            "Ask about health, nutrition, ingredients, alternatives...",
-            key="nutribot_chat_input",
-        )
-        if question:
-            st.session_state.nutribot_messages.append({"role": "user", "content": question})
-            conversation = "\n\n".join(
-                f"{m['role'].upper()}: {m['content']}"
-                for m in st.session_state.nutribot_messages[-8:]
-            )
-            product_name = st.session_state.get("smart_swap_product_name", "")
-
-            # Calculate grade for context
-            grade, grade_desc, grade_color = calculate_grade(matched, keyword_matches)
-
-            # Format matched ingredients for better AI understanding
-            matched_ingredients_text = ""
-            if matched:
-                matched_ingredients_text = "\n".join([
-                    f"- {item.get('ingredient', 'Unknown')} (Category: {item.get('category', 'N/A')}, Match: {item.get('match_score', 0)}%)"
-                    for item in matched
-                ])
-            else:
-                matched_ingredients_text = "No ingredients matched."
-
-            # Format concern keywords
-            concern_keywords_text = ", ".join(keyword_matches) if keyword_matches else "None"
-
-            context = (
-                "You are NutriBot, a comprehensive health and nutrition assistant for NutriScan. "
-                "You provide evidence-based information on: nutrition, food ingredients, healthy alternatives, "
-                "Indian superfoods (millets, fruits, vegetables, ghee, pulses), vegetarian nutrition, "
-                "hydration, immunity, digestion, weight management, and general wellness.\n\n"
-                "GUIDELINES:\n"
-                "- Provide accurate, science-based health and nutrition information\n"
-                "- Reference ICMR, WHO, and established nutritional guidelines where relevant\n"
-                "- Promote whole foods, millets, fruits, vegetables, and balanced vegetarian diets\n"
-                "- Suggest practical, affordable Indian food alternatives\n"
-                "- Be specific and actionable in your recommendations\n"
-                "- If information is insufficient or uncertain, clearly state the limitations\n"
-                "- Never diagnose diseases, prescribe treatments, or replace professional medical advice\n"
-                "- If the user asks about a medical condition, recommend consulting a doctor\n"
-                "- Always include a brief health disclaimer for medical topics\n"
-                "- Use simple, clear language that anyone can understand\n\n"
-                f"Current scan context:\n"
-                f"Product: {product_name}\n"
-                f"Health Grade: {grade} ({grade_desc})\n"
-                f"OCR text: {ocr_text[:6000]}\n\n"
-                f"Matched ingredients ({len(matched)} found):\n{matched_ingredients_text}\n\n"
-                f"High-concern keywords detected: {concern_keywords_text}\n\n"
-                f"AI analysis: {str(ai_result)[:3000]}\n\n"
-                f"Conversation history:\n{conversation}\n\n"
-                "Answer the user's latest question helpfully and safely. "
-                "You can analyze the grade, explain why the product received it, "
-                "suggest healthier alternatives, and provide general health guidance."
-            )
-            with st.chat_message("user"):
-                st.markdown(question)
-            with st.chat_message("assistant"):
-                with st.spinner("NutriBot is preparing a health-focused answer..."):
-                    answer = None
-                    brain_used = None
-
-                    # --------------------------------------------
-                    # LAYER 1: Ollama local AI (no internet needed)
-                    # --------------------------------------------
-                    if not answer:
-                        try:
-                            from modules.offline_brain import ask_ollama
-                            answer = ask_ollama(question, context[:2500])
-                            brain_used = "ollama"
-                        except Exception:
-                            answer = None
-
-                    # --------------------------------------------
-                    # LAYER 2: built-in knowledge base (always works)
-                    # --------------------------------------------
-                    if not answer:
-                        try:
-                            from modules.offline_brain import offline_answer
-                            answer = offline_answer(
-                                question,
-                                grade=grade,
-                                matched=matched,
-                                keywords=keyword_matches,
-                            )
-                            if answer:
-                                brain_used = "offline"
-                        except Exception:
-                            answer = None
-
-                    if not answer:
-                        answer = (
-                            "I couldn't answer that right now. "
-                            "Please try rephrasing your question, or ask me "
-                            "about nutrition, ingredients, sugar, salt, "
-                            "protein, millets, diabetes or heart health."
-                        )
-
-                    if brain_used == "ollama":
-                        answer += "\n\n*💻 Answered by local offline AI*"
-                    elif brain_used == "offline":
-                        answer += "\n\n*📚 Answered from built-in health guide (offline)*"
-
-                    if any(word in question.lower() for word in ["disease", "pain", "symptom", "medicine", "treatment", "diagnosis", "cancer", "diabetes", "blood pressure", "heart"]):
-                        answer += "\n\n⚠️ **Reminder:** This is general information only. Please consult a qualified healthcare professional for medical advice."
-                st.markdown(answer)
-            st.session_state.nutribot_messages.append({"role": "assistant", "content": answer})
-
-
-
-
-# ============================================================
-# DIET RECOMMENDATION
-# ============================================================
-
-elif st.session_state.page == "Diet":
-
-    st.title("Diet Recommendation")
-    st.caption("Personalized nutrition based on ICMR and WHO guidelines")
-
-    st.divider()
-
-    st.markdown("### Enter Your Details")
-
-    col1, col2, col3 = st.columns(3)
-
-    with col1:
-        diet_age = st.number_input("Age (years)", min_value=1, max_value=120, value=25, step=1)
-
-    with col2:
-        diet_gender = st.selectbox("Gender", ["Male", "Female"])
-
-    with col3:
-        diet_disease = st.selectbox("Health Condition", ["None", "Diabetes", "Hypertension", "Anemia", "Obesity", "Heart Disease", "Kidney Disease", "Thyroid"])
-
-    st.divider()
-
-    if st.button("Get My Diet Plan", width="stretch", key="btn_diet_plan"):
-
-        from modules.diet_recommender import get_nutrient_requirements, get_diet_recommendations, get_foods_to_avoid
-
-        disease = None if diet_disease == "None" else diet_disease
-
-        nutrients = get_nutrient_requirements(diet_age, diet_gender, disease)
-        recommendations = get_diet_recommendations(diet_age, diet_gender, disease)
-        foods_to_avoid = get_foods_to_avoid(disease)
-
-        st.divider()
-        st.markdown("### Your Daily Nutrient Requirements")
-
-        nut_cols = st.columns(4)
-        nut_items = [
-            ("Calories", f"{nutrients['calories']} kcal"),
-            ("Protein", f"{nutrients['protein']} g"),
-            ("Fiber", f"{nutrients['fiber']} g"),
-            ("Iron", f"{nutrients['iron']} mg"),
-            ("Calcium", f"{nutrients['calcium']} mg"),
-            ("Vitamin C", f"{nutrients['vitamin_c']} mg"),
-            ("Vitamin A", f"{nutrients['vitamin_a']} mcg"),
-            ("Folic Acid", f"{nutrients['folic_acid']} mcg"),
-            ("Zinc", f"{nutrients['zinc']} mg"),
-            ("Vitamin D", f"{nutrients['vitamin_d']} mcg"),
-        ]
-
-        for i, (label, value) in enumerate(nut_items):
-            with nut_cols[i % 4]:
-                st.metric(label, value)
-
-        st.divider()
-        st.markdown("### Your Personalized Diet Plan")
-
-        for category, details in recommendations.items():
-            with st.container(border=True):
-                st.markdown(f"**{category.replace('_', ' ').title()}** — {details['servings']} servings")
-                st.caption(details["note"])
-                for ex in details["examples"]:
-                    st.write(f"- {ex}")
-
-        st.divider()
-        st.markdown("### Foods to Avoid")
-
-        for food in foods_to_avoid:
-            st.write(f"- {food}")
-
-        st.divider()
-        st.info("These recommendations are based on ICMR and WHO guidelines. Individual needs may vary. Consult a healthcare provider or nutritionist for personalized advice.")
-
-
-# ============================================================
-# HISTORY
-# ============================================================
-
-elif st.session_state.page == "History":
-
-    st.title(" Scan History")
-
-    if not st.session_state.logged_in:
-        st.warning("Please login first.")
-        st.session_state.page = "Login"
-        st.rerun()
-
-    user = st.session_state.user
-    scans = get_scan_history(user["email"])
-
-    if not scans:
-        st.info("No previous scans have been stored yet.")
-    else:
-        st.write(f"You have {len(scans)} stored scan(s).")
-        for scan in scans:
-            scan_id, scan_time, image_name, image_data, ocr_text, matched_json, keyword_json, ai_result = scan
-            matched = json.loads(matched_json or "[]")
-
-            # PDF download button - always visible outside expander
-            try:
-                pdf_data = make_scan_pdf(
-                    scan,
-                    user["name"],
-                    user["email"],
-                    st.session_state.get("nutribot_messages", []),
-                )
-                if pdf_data:
-                    st.download_button(
-                        "📄 Download PDF Report",
-                        data=pdf_data,
-                        file_name=f"NutriScan_Report_{scan_id}.pdf",
-                        mime="application/pdf",
-                        key=f"download_scan_{scan_id}",
-                        width="stretch"
-                    )
-                else:
-                    st.warning("Could not generate PDF report for this scan.")
-            except Exception as e:
-                st.error(f"PDF generation failed: {str(e)}")
-
-            with st.expander(f"📷 {image_name or 'Food image'} — {scan_time}"):
-                c1, c2 = st.columns([1, 2])
-                with c1:
-                    if image_data:
-                        st.image(image_data, width="stretch")
-                with c2:
-                    st.write("**Scan date & time:**", scan_time)
-                    st.write("**Ingredients detected:**", len(matched))
-                if ai_result:
-                    st.subheader(" AI Ingredient Analysis")
-                    st.markdown(ai_result)
-                with st.expander("📄 OCR Text"):
-                    st.text(ocr_text or "No OCR text stored.")
-
-# ============================================================
-# ACCOUNT
-# ============================================================
-
-elif st.session_state.page == "Account":
-
-    st.title(
-        "👤 My Account"
-    )
-
-    if not st.session_state.logged_in:
-
-        st.warning(
-            "Please login first."
-        )
-
-        st.session_state.page = "Login"
-        st.rerun()
-
-    user = st.session_state.user
-
-    st.write(
-        "**Name:**",
-        user["name"]
-    )
-
-    st.write(
-        "**Email:**",
-        user["email"]
-    )
-
-    st.divider()
-
-    if st.button(
-        "🚪 Logout",
-        width="stretch",
-        key="btn_22"
-    ):
-
-        st.session_state.logged_in = False
-        st.session_state.user = None
-        st.session_state.page = "Home"
-        st.session_state.analysis_result = None
-        drop_login_token(st.session_state.get("login_token"))
-        st.session_state.login_token = None
-
-        st.rerun()
-
-
-# ============================================================
-# HYDRATION CALCULATOR
-# ============================================================
-
-elif st.session_state.page == "Hydration":
-
-    st.title(" Hydration Calculator")
-    st.caption("Based on ICMR and WHO scientific guidelines")
-
-    st.divider()
-
-    st.markdown("### Enter your details")
-
-    col1, col2, col3 = st.columns(3)
-
-    with col1:
-        weight = st.number_input("Weight (kg)", min_value=20, max_value=200, value=60, step=1)
-
-    with col2:
-        gender = st.selectbox("Gender", ["Male", "Female"])
-
-    with col3:
-        age = st.number_input("Age (years)", min_value=1, max_value=120, value=25, step=1)
-
-    col4, col5, col6 = st.columns(3)
-
-    with col4:
-        activity = st.selectbox("Activity Level", ["Sedentary (office work, little exercise)", "Moderate (walking, light exercise 3-5 days/week)", "Active (daily exercise or physical job)", "Very Active (intense exercise daily or physical labor)"])
-
-    with col5:
-        climate = st.selectbox("Climate", ["Normal (moderate temperature)", "Hot / Humid", "Cold / Dry", "Very Hot (summer in India, 40°C+)"])
-
-    with col6:
-        health_conditions = st.multiselect("Health Conditions", ["None", "Pregnant", "Breastfeeding", "Fever", "Diarrhea/Vomiting", "Kidney disease", "Heart disease"])
-
-    st.divider()
-
-    if st.button("Calculate My Water Needs", width="stretch", key="btn_23"):
-
-        # ICMR Formula: 35 ml per kg body weight (baseline)
-        base_water_ml = weight * 35
-
-        # Gender adjustment (WHO guidelines)
-        if gender == "Male":
-            base_water_ml *= 1.1
-        else:
-            base_water_ml *= 0.95
-
-        # Age adjustment
-        if age > 55:
-            base_water_ml *= 0.95
-        elif age > 30:
-            base_water_ml *= 1.0
-
-        # Activity level multiplier
-        activity_multiplier = {
-            "Sedentary (office work, little exercise)": 1.0,
-            "Moderate (walking, light exercise 3-5 days/week)": 1.2,
-            "Active (daily exercise or physical job)": 1.4,
-            "Very Active (intense exercise daily or physical labor)": 1.6,
-        }
-        base_water_ml *= activity_multiplier.get(activity, 1.0)
-
-        # Climate adjustment
-        climate_addition = {
-            "Normal (moderate temperature)": 0,
-            "Hot / Humid": 500,
-            "Cold / Dry": 200,
-            "Very Hot (summer in India, 40°C+)": 1000,
-        }
-        base_water_ml += climate_addition.get(climate, 0)
-
-        # Health condition adjustments
-        condition_addition = 0
-        for condition in health_conditions:
-            if condition == "Pregnant":
-                condition_addition += 300
-            elif condition == "Breastfeeding":
-                condition_addition += 700
-            elif condition == "Fever":
-                condition_addition += 500
-            elif condition == "Diarrhea/Vomiting":
-                condition_addition += 1000
-            elif condition == "Kidney disease":
-                condition_addition = -500
-            elif condition == "Heart disease":
-                condition_addition = -300
-
-        base_water_ml += condition_addition
-        base_water_ml = max(1000, base_water_ml)
-
-        total_liters = base_water_ml / 1000
-        glasses = base_water_ml / 250
-
-        st.divider()
-        st.markdown("### Your Daily Water Requirements")
-
-        result_cols = st.columns(3)
-        with result_cols[0]:
-            st.metric("Total Water (liters)", f"{total_liters:.1f} L")
-        with result_cols[1]:
-            st.metric("Total Water (ml)", f"{int(base_water_ml)} ml")
-        with result_cols[2]:
-            st.metric("Glasses (250ml)", f"{glasses:.0f} glasses")
-
-        st.divider()
-        st.markdown("### Breakdown")
-
-        st.write(f"- **Base requirement (body weight):** {int(weight * 35)} ml")
-        st.write(f"- **Gender adjustment:** {'+10%' if gender == 'Male' else '-5%'}")
-        st.write(f"- **Activity adjustment:** {activity_multiplier.get(activity, 1.0)}x multiplier")
-        st.write(f"- **Climate adjustment:** +{climate_addition.get(climate, 0)} ml")
-        if health_conditions and "None" not in health_conditions:
-            st.write(f"- **Health condition adjustment:** {condition_addition:+d} ml")
-
-        st.divider()
-        st.markdown("### Tips for Staying Hydrated")
-        st.info(" Start your day with 1-2 glasses of water on an empty stomach. Sip water throughout the day rather than drinking large amounts at once. Monitor urine color — pale yellow indicates good hydration. Increase intake during exercise, hot weather, and illness.")
-
-        st.caption("These calculations are based on ICMR (Indian Council of Medical Research) and WHO guidelines. Individual needs may vary. Consult a healthcare provider for personalized advice, especially if you have medical conditions.")
-
+render_page()
 # ============================================================
 # SAVE SESSION SNAPSHOT (runs at the end of every script run)
 # ------------------------------------------------------------
@@ -3389,3 +2413,50 @@ try:
             }
 except Exception:
     pass
+# ============================================================
+# REFACTORED ANALYSIS WRAPPERS
+# The app keeps the same function names for compatibility,
+# but the actual logic now lives in modules/scan_analysis.py.
+# This keeps the interview/story easier to explain.
+# ============================================================
+
+def normalize_text(text):
+    return _scan_normalize_text(text)
+
+
+def get_aliases(value):
+    return _scan_get_aliases(value)
+
+
+def category_level(category):
+    return _scan_category_level(category)
+
+
+def match_ingredients(ocr_text, dataframe):
+    return _scan_match_ingredients(ocr_text, dataframe)
+
+
+def find_high_concern_keywords(ocr_text):
+    return _scan_find_high_concern_keywords(ocr_text)
+
+
+def analyze_risk(matched, keyword_matches):
+    return _scan_analyze_risk(matched, keyword_matches)
+
+
+def calculate_grade(matched, keyword_matches):
+    return _scan_calculate_grade(matched, keyword_matches)
+
+
+def get_product_specific_alternatives(product_name):
+    return _scan_get_product_specific_alternatives(product_name)
+
+
+def display_analysis(ocr_text, matched, keyword_matches):
+    return _scan_display_analysis(ocr_text, matched, keyword_matches)
+
+HIGH_CONCERN_KEYWORDS = _scan_high_concern_keywords
+PRODUCT_SPECIFIC_ALTERNATIVES = _scan_product_specific_alternatives
+
+# The real implementations now live in modules/scan_analysis.py.
+# This keeps the feature set modular and easier to explain in interviews.

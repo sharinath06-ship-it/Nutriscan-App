@@ -2350,6 +2350,11 @@ with st.sidebar:
 import modules.pages as _pages_module
 # Give pages.py access to this module's live globals (functions, constants, sb_* aliases).
 _pages_module.APP_NAMESPACE = globals()
+# Also copy this module's names directly into pages.py so page functions can use
+# bare app-level names (sb_user_exists, secrets, send_otp_email, ...).
+_pages_module.__dict__.update(
+    {k: v for k, v in globals().items() if not k.startswith("__")}
+)
 
 from modules.pages import (
     render_home,

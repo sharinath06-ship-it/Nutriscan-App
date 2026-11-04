@@ -1338,6 +1338,34 @@ def _cached_ocr(image_bytes, suffix):
                 pass
 
 
+def _retry_rapid_ocr(image_bytes):
+    """Last-resort OCR: run RapidOCR directly on the raw image bytes."""
+    if not RAPID_AVAILABLE:
+        return [], "No OCR engine is available."
+    try:
+        from PIL import Image
+        import numpy as np
+        img = Image.open(io.BytesIO(image_bytes)).convert("L")
+        max_side = 1200
+        w, h = img.size
+        if max(w, h) > max_side:
+            scale = max_side / float(max(w, h))
+            img = img.resize((max(1, int(w * scale)), max(1, int(h * scale))),
+                             Image.Resampling.BILINEAR)
+        arr = np.array(img)
+        engine = get_rapid_ocr()
+        result, _ = engine(arr)
+        texts = []
+        for item in (result or []):
+            if isinstance(item, (list, tuple)) and len(item) >= 2 and item[1]:
+                t = str(item[1]).strip()
+                if t and t not in texts:
+                    texts.append(t)
+        return (texts, None) if texts else ([], "No readable text found in the image.")
+    except Exception as e:
+        return [], str(e)
+
+
 def run_ocr(uploaded_file):
     """Fast OCR wrapper with fallback to faster method if PaddleOCR fails."""
     image_bytes = uploaded_file.getvalue()
@@ -1357,16 +1385,18 @@ def run_ocr(uploaded_file):
     future = executor.submit(_cached_ocr, image_bytes, suffix)
 
     try:
-        # 45 second timeout (first scan may load the model, then ~1-2 sec)
-        return future.result(timeout=45)
+        # 120 second timeout: the first scan may need to load the OCR models,
+        # after that a clear label is read in about 1-2 seconds.
+        return future.result(timeout=120)
     except concurrent.futures.TimeoutError:
         return [], "OCR timed out. Please try again with a clearer image."
     except Exception as e:
-        # Fallback to faster Tesseract OCR
+        # Last-resort fallback: run RapidOCR directly on the raw image
+        # (Tesseract is not installed in this environment).
         try:
-            return _fast_tesseract_ocr(image_bytes)
+            return _retry_rapid_ocr(image_bytes)
         except Exception:
-            return [], f"OCR error: {str(e)}"
+            return [], f"OCR failed: {str(e)}"
     finally:
         # Never block waiting for a hung OCR thread
         executor.shutdown(wait=False)

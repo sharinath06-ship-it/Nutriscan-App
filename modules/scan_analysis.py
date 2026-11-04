@@ -5,6 +5,11 @@ from difflib import SequenceMatcher
 import pandas as pd
 import streamlit as st
 
+try:
+    from . import additive_scanner
+except ImportError:  # pragma: no cover - direct module import
+    import additive_scanner
+
 
 HIGH_CONCERN_KEYWORDS = {
     "trans fat": "Trans fat",
@@ -216,7 +221,126 @@ def find_high_concern_keywords(ocr_text):
     for keyword, display_name in HIGH_CONCERN_KEYWORDS.items():
         if keyword in normalized:
             found.append(display_name)
+
+    # Layer 2: the 236-substance additive / contaminant reference database.
+    # Only restricted additives and contaminant watchlist entries are pushed
+    # into the high-concern list, so exposure-dependent additives (nitrites,
+    # sulphites, sweeteners ...) stay visible in the UI without inflating
+    # the grade on their own.
+    for name in additive_flagged_names(ocr_text):
+        if name not in found:
+            found.append(name)
     return found
+
+
+# ---------------------------------------------------------------
+# ADDITIVE INTELLIGENCE (236-substance reference database)
+# ---------------------------------------------------------------
+
+@st.cache_data(show_spinner=False, max_entries=64)
+def scan_additives(ocr_text):
+    """Identify additives, contaminants and watchlist substances in OCR text.
+
+    Returns a list of hit dicts, each carrying tier, evidence and the
+    regulatory note from the reference database.
+    """
+    if not ocr_text:
+        return []
+    return additive_scanner.scan_additives(ocr_text)
+
+
+def additive_flagged_names(ocr_text):
+    """Names that must count as high-concern for risk status and grading."""
+    return additive_scanner.flagged_names(scan_additives(ocr_text))
+
+
+def additive_summary(ocr_text):
+    """One-line summary, e.g. '1 restricted, 3 exposure-dependent'."""
+    return additive_scanner.scan_summary(scan_additives(ocr_text))
+
+
+def additive_database_size():
+    """(substances, detection terms) for the coverage caption."""
+    return additive_scanner.database_size()
+
+
+def _render_additive_panel(ocr_text, keyword_matches=None):
+    """Render the tiered additive intelligence panel inside the results page."""
+    hits = scan_additives(ocr_text)
+    if not hits:
+        return
+
+    keyword_matches = keyword_matches or []
+    n_subs, n_terms = additive_database_size()
+    grouped = additive_scanner.group_by_tier(hits)
+
+    st.subheader("🧪 Additive Intelligence")
+    st.caption(
+        f"Matched against {n_subs} substances / {n_terms} detection terms "
+        f"built from Codex GSFA, FAO JECFA and the FSSAI Additives Compendium. "
+        f"Found {len(hits)} — {additive_scanner.scan_summary(hits)}."
+    )
+
+    order = ("hazard", "watchlist", "caution", "info")
+    for tier in order:
+        tier_hits = grouped.get(tier)
+        if not tier_hits:
+            continue
+        meta = additive_scanner.TIER_META[tier]
+        color = meta["color"]
+
+        st.markdown(
+            f"""
+            <div style="margin-top:14px;padding:12px 16px;border-radius:12px;
+                        background:{color}14;border-left:4px solid {color};">
+                <div style="font-weight:700;color:{color};font-size:15px;">
+                    {meta['icon']} {meta['label']} &nbsp;·&nbsp; {len(tier_hits)}
+                </div>
+                <div style="color:#9aa0aa;font-size:12.5px;margin-top:3px;">
+                    {meta['blurb']}
+                </div>
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
+
+        for hit in tier_hits:
+            code = " · ".join(
+                x for x in (
+                    f"INS {hit['ins']}" if hit["ins"] else "",
+                    hit["e_number"] if hit["e_number"] else "",
+                ) if x
+            )
+            title = hit["name"] + (f"  ({code})" if code else "")
+            conf = "OCR variant" if hit["match_confidence"] == "low" else "exact"
+
+            with st.expander(f"{title} — {hit['category']}"):
+                st.write("**Evidence:**", hit["evidence"])
+                if hit["regulatory"]:
+                    st.write("**Regulatory note:**", hit["regulatory"])
+                if tier in ("caution", "info") and hit["name"] in keyword_matches:
+                    st.info(
+                        "\U0001f7e1 NutriScan's screening list treats this as a "
+                        "flagged ingredient, while the reference database rates it "
+                        "exposure-dependent. Both readings are shown so you can "
+                        "decide — the flag is the more cautious of the two.",
+                        icon="ℹ️",
+                    )
+                cols = st.columns(3)
+                cols[0].metric("Functional class", hit["functional_class"])
+                cols[1].metric("Matched term", f"{hit['matched_term']} ({conf})")
+                cols[2].metric(
+                    "Lab confirmation",
+                    "Required" if hit["lab_required"] == "Yes" else "Not required",
+                )
+                if hit["tier"] in ("hazard", "watchlist"):
+                    st.warning(
+                        "\u26a0\ufe0f This is a screening signal from label text, "
+                        "not proof of presence or a compliance verdict. Verify "
+                        "against current FSSAI/Codex rules and confirm any "
+                        "suspected contaminant in a laboratory.",
+                        icon="⚠️",
+                    )
 
 
 def analyze_risk(matched, keyword_matches):
@@ -318,6 +442,11 @@ def display_analysis(ocr_text, matched, keyword_matches):
         st.subheader("⚠️ High-concern screening matches")
         for item in keyword_matches:
             st.write("🔴 " + item)
+
+    # ------------------------------------------------------------
+    # LAYER 2: additive intelligence from the reference database
+    # ------------------------------------------------------------
+    _render_additive_panel(ocr_text, keyword_matches)
 
     with st.expander("📄 View complete OCR text"):
         st.text(ocr_text)

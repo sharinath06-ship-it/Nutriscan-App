@@ -15,9 +15,10 @@ database/*.bak
 nutriscan_users.db
 *.db
 
-# User uploads and generated reports
+# User uploads, generated reports, and runtime data
 uploads/
 reports/
+data/*.json
 
 # IDE / OS
 .vscode/

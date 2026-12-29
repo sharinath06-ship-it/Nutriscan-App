@@ -15,4 +15,3 @@ def extract_ingredient_section(image):
 
 def read_ingredient_section_ocr(image):
     return ""
-"""

@@ -5,6 +5,8 @@ Uses Supabase when available, falls back to local JSON storage when not.
 import os
 import json
 import base64
+import importlib
+import tempfile
 from datetime import datetime
 from dotenv import load_dotenv
 
@@ -20,33 +22,74 @@ _use_supabase = None  # None = not tested, True = working, False = fallback
 FALLBACK_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data")
 FALLBACK_USERS = os.path.join(FALLBACK_DIR, "users.json")
 FALLBACK_SCANS = os.path.join(FALLBACK_DIR, "scans.json")
+LOCAL_FALLBACK_DIR = os.path.join(
+    os.getenv("LOCALAPPDATA") or os.path.join(os.path.expanduser("~"), "AppData", "Local"),
+    "NutriScan", "data",
+)
 
 
-def _ensure_fallback_dir():
-    os.makedirs(FALLBACK_DIR, exist_ok=True)
+def _fallback_candidates(path):
+    """Project JSON first; use the per-user copy once the project copy exists there."""
+    primary = os.path.abspath(path)
+    if os.path.normcase(os.path.dirname(primary)) != os.path.normcase(os.path.abspath(FALLBACK_DIR)):
+        return [primary]
+    secondary = os.path.join(LOCAL_FALLBACK_DIR, os.path.basename(primary))
+    candidates = [primary, secondary]
+    if os.path.isfile(secondary):
+        candidates.reverse()
+    return candidates
+
+
+def _ensure_fallback_dir(directory=None):
+    os.makedirs(directory or FALLBACK_DIR, exist_ok=True)
 
 
 def _load_json(path, default):
-    if os.path.exists(path):
+    for candidate in _fallback_candidates(path):
+        if not os.path.exists(candidate):
+            continue
         try:
-            with open(path, "r", encoding="utf-8") as f:
+            with open(candidate, "r", encoding="utf-8") as f:
                 return json.load(f)
         except Exception:
-            return default
+            continue
     return default
 
 
 def _save_json(path, data):
-    _ensure_fallback_dir()
-    with open(path, "w", encoding="utf-8") as f:
-        json.dump(data, f, ensure_ascii=False, indent=2)
+    errors = []
+    for candidate in _fallback_candidates(path):
+        directory = os.path.dirname(candidate)
+        temporary = None
+        try:
+            _ensure_fallback_dir(directory)
+            handle, temporary = tempfile.mkstemp(prefix=".nutriscan-", suffix=".tmp", dir=directory)
+            with os.fdopen(handle, "w", encoding="utf-8") as f:
+                json.dump(data, f, ensure_ascii=False, indent=2)
+                f.flush()
+                os.fsync(f.fileno())
+            os.replace(temporary, candidate)
+            return candidate
+        except OSError as exc:
+            errors.append(exc)
+            if temporary and os.path.exists(temporary):
+                try:
+                    os.remove(temporary)
+                except OSError:
+                    pass
+    if errors:
+        raise OSError(f"Could not save NutriScan fallback data to project or user storage: {errors[-1]}") from errors[-1]
+    raise OSError("Could not save NutriScan fallback data: no writable storage location.")
 
 
 def get_supabase():
     """Get or create Supabase client."""
     global _supabase_client
     if _supabase_client is None:
-        from supabase import create_client
+        try:
+            create_client = importlib.import_module("supabase").create_client
+        except Exception as exc:
+            raise ImportError("supabase package is not installed") from exc
         _supabase_client = create_client(SUPABASE_URL, SUPABASE_KEY)
     return _supabase_client
 

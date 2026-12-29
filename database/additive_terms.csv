@@ -1,0 +1,2609 @@
+﻿substance_id,term,norm_term,match_type,confidence
+NS00001,E100,e100,exact_or_alias,high
+NS00001,El00,el00,ocr_candidate,low
+NS00001,E1oo,e1oo,ocr_candidate,low
+NS00001,100(i),100 i,exact_or_alias,high
+NS00001,l00(i),l00 i,ocr_candidate,low
+NS00001,1oo(i),1oo i,ocr_candidate,low
+NS00001,E100(i),e100 i,exact_or_alias,high
+NS00001,El00(i),el00 i,ocr_candidate,low
+NS00001,E1oo(i),e1oo i,ocr_candidate,low
+NS00001,Curcumin,curcumin,exact_or_alias,high
+NS00001,INS100(i),ins100 i,exact_or_alias,high
+NS00001,INSl00(i),insl00 i,ocr_candidate,low
+NS00001,INS1oo(i),ins1oo i,ocr_candidate,low
+NS00001,IN5100(i),in5100 i,ocr_candidate,low
+NS00001,INS 100(i),ins 100 i,exact_or_alias,high
+NS00001,INS 1oo(i),ins 1oo i,ocr_candidate,low
+NS00001,IN5 100(i),in5 100 i,ocr_candidate,low
+NS00001,INS l00(i),ins l00 i,ocr_candidate,low
+NS00001,turmeric extract,turmeric extract,exact_or_alias,high
+NS00002,100(ii),100 ii,exact_or_alias,high
+NS00002,1oo(ii),1oo ii,ocr_candidate,low
+NS00002,l00(ii),l00 ii,ocr_candidate,low
+NS00002,E100(ii),e100 ii,exact_or_alias,high
+NS00002,E1oo(ii),e1oo ii,ocr_candidate,low
+NS00002,El00(ii),el00 ii,ocr_candidate,low
+NS00002,Turmeric,turmeric,exact_or_alias,high
+NS00002,INS100(ii),ins100 ii,exact_or_alias,high
+NS00002,INSl00(ii),insl00 ii,ocr_candidate,low
+NS00002,INS1oo(ii),ins1oo ii,ocr_candidate,low
+NS00002,IN5100(ii),in5100 ii,ocr_candidate,low
+NS00002,INS 100(ii),ins 100 ii,exact_or_alias,high
+NS00002,INS 1oo(ii),ins 1oo ii,ocr_candidate,low
+NS00002,IN5 100(ii),in5 100 ii,ocr_candidate,low
+NS00002,INS l00(ii),ins l00 ii,ocr_candidate,low
+NS00002,turmeric powder,turmeric powder,exact_or_alias,high
+NS00003,E101,e101,exact_or_alias,high
+NS00003,El0l,el0l,ocr_candidate,low
+NS00003,E1o1,e1o1,ocr_candidate,low
+NS00003,101(i),101 i,exact_or_alias,high
+NS00003,l0l(i),l0l i,ocr_candidate,low
+NS00003,1o1(i),1o1 i,ocr_candidate,low
+NS00003,E101(i),e101 i,exact_or_alias,high
+NS00003,E1o1(i),e1o1 i,ocr_candidate,low
+NS00003,El0l(i),el0l i,ocr_candidate,low
+NS00003,INS101(i),ins101 i,exact_or_alias,high
+NS00003,INS1o1(i),ins1o1 i,ocr_candidate,low
+NS00003,INSl0l(i),insl0l i,ocr_candidate,low
+NS00003,IN5101(i),in5101 i,ocr_candidate,low
+NS00003,INS 101(i),ins 101 i,exact_or_alias,high
+NS00003,INS l0l(i),ins l0l i,ocr_candidate,low
+NS00003,INS 1o1(i),ins 1o1 i,ocr_candidate,low
+NS00003,IN5 101(i),in5 101 i,ocr_candidate,low
+NS00003,Riboflavin,riboflavin,exact_or_alias,high
+NS00003,vitamin B2,vitamin b2,exact_or_alias,high
+NS00003,vitamin 82,vitamin 82,ocr_candidate,low
+NS00004,101(ii),101 ii,exact_or_alias,high
+NS00004,1o1(ii),1o1 ii,ocr_candidate,low
+NS00004,l0l(ii),l0l ii,ocr_candidate,low
+NS00004,E101(ii),e101 ii,exact_or_alias,high
+NS00004,El0l(ii),el0l ii,ocr_candidate,low
+NS00004,E1o1(ii),e1o1 ii,ocr_candidate,low
+NS00004,FMN sodium,fmn sodium,exact_or_alias,high
+NS00004,INS101(ii),ins101 ii,exact_or_alias,high
+NS00004,INSl0l(ii),insl0l ii,ocr_candidate,low
+NS00004,IN5101(ii),in5101 ii,ocr_candidate,low
+NS00004,INS1o1(ii),ins1o1 ii,ocr_candidate,low
+NS00004,INS 101(ii),ins 101 ii,exact_or_alias,high
+NS00004,IN5 101(ii),in5 101 ii,ocr_candidate,low
+NS00004,INS l0l(ii),ins l0l ii,ocr_candidate,low
+NS00004,INS 1o1(ii),ins 1o1 ii,ocr_candidate,low
+NS00004,Riboflavin-5-phosphate sodium,riboflavin-5-phosphate sodium,exact_or_alias,high
+NS00005,102,102,exact_or_alias,high
+NS00005,l02,l02,ocr_candidate,low
+NS00005,1o2,1o2,ocr_candidate,low
+NS00005,E102,e102,exact_or_alias,high
+NS00005,El02,el02,ocr_candidate,low
+NS00005,E1o2,e1o2,ocr_candidate,low
+NS00005,INS102,ins102,exact_or_alias,high
+NS00005,INSl02,insl02,ocr_candidate,low
+NS00005,IN5102,in5102,ocr_candidate,low
+NS00005,INS1o2,ins1o2,ocr_candidate,low
+NS00005,INS 102,ins 102,exact_or_alias,high
+NS00005,INS l02,ins l02,ocr_candidate,low
+NS00005,INS 1o2,ins 1o2,ocr_candidate,low
+NS00005,IN5 102,in5 102,ocr_candidate,low
+NS00005,Yellow 5,yellow 5,exact_or_alias,high
+NS00005,Ye11ow 5,ye11ow 5,ocr_candidate,low
+NS00005,Yell0w 5,yell0w 5,ocr_candidate,low
+NS00005,Yellow s,yellow s,ocr_candidate,low
+NS00005,Tartrazine,tartrazine,exact_or_alias,high
+NS00005,FD&C Yellow 5,fd c yellow 5,exact_or_alias,high
+NS00006,104,104,exact_or_alias,high
+NS00006,l04,l04,ocr_candidate,low
+NS00006,1o4,1o4,ocr_candidate,low
+NS00006,E104,e104,exact_or_alias,high
+NS00006,El04,el04,ocr_candidate,low
+NS00006,E1o4,e1o4,ocr_candidate,low
+NS00006,INS104,ins104,exact_or_alias,high
+NS00006,INS1o4,ins1o4,ocr_candidate,low
+NS00006,INSl04,insl04,ocr_candidate,low
+NS00006,IN5104,in5104,ocr_candidate,low
+NS00006,INS 104,ins 104,exact_or_alias,high
+NS00006,IN5 104,in5 104,ocr_candidate,low
+NS00006,INS 1o4,ins 1o4,ocr_candidate,low
+NS00006,INS l04,ins l04,ocr_candidate,low
+NS00006,D&C Yellow 10,d c yellow 10,exact_or_alias,high
+NS00006,Quinoline Yellow,quinoline yellow,exact_or_alias,high
+NS00007,110,110,exact_or_alias,high
+NS00007,11o,11o,ocr_candidate,low
+NS00007,ll0,ll0,ocr_candidate,low
+NS00007,E110,e110,exact_or_alias,high
+NS00007,E11o,e11o,ocr_candidate,low
+NS00007,Ell0,ell0,ocr_candidate,low
+NS00007,INS110,ins110,exact_or_alias,high
+NS00007,INS11o,ins11o,ocr_candidate,low
+NS00007,INSll0,insll0,ocr_candidate,low
+NS00007,IN5110,in5110,ocr_candidate,low
+NS00007,INS 110,ins 110,exact_or_alias,high
+NS00007,INS 11o,ins 11o,ocr_candidate,low
+NS00007,INS ll0,ins ll0,ocr_candidate,low
+NS00007,IN5 110,in5 110,ocr_candidate,low
+NS00007,Yellow 6,yellow 6,exact_or_alias,high
+NS00007,Yell0w 6,yell0w 6,ocr_candidate,low
+NS00007,Ye11ow 6,ye11ow 6,ocr_candidate,low
+NS00007,FD&C Yellow 6,fd c yellow 6,exact_or_alias,high
+NS00007,Sunset Yellow,sunset yellow,exact_or_alias,high
+NS00007,Sunset Yellow FCF,sunset yellow fcf,exact_or_alias,high
+NS00008,122,122,exact_or_alias,high
+NS00008,l22,l22,ocr_candidate,low
+NS00008,E122,e122,exact_or_alias,high
+NS00008,El22,el22,ocr_candidate,low
+NS00008,INS122,ins122,exact_or_alias,high
+NS00008,INSl22,insl22,ocr_candidate,low
+NS00008,IN5122,in5122,ocr_candidate,low
+NS00008,INS 122,ins 122,exact_or_alias,high
+NS00008,INS l22,ins l22,ocr_candidate,low
+NS00008,IN5 122,in5 122,ocr_candidate,low
+NS00008,Azorubine,azorubine,exact_or_alias,high
+NS00008,Carmoisine,carmoisine,exact_or_alias,high
+NS00009,123,123,exact_or_alias,high
+NS00009,l23,l23,ocr_candidate,low
+NS00009,E123,e123,exact_or_alias,high
+NS00009,El23,el23,ocr_candidate,low
+NS00009,INS123,ins123,exact_or_alias,high
+NS00009,INSl23,insl23,ocr_candidate,low
+NS00009,IN5123,in5123,ocr_candidate,low
+NS00009,INS 123,ins 123,exact_or_alias,high
+NS00009,IN5 123,in5 123,ocr_candidate,low
+NS00009,INS l23,ins l23,ocr_candidate,low
+NS00009,Amaranth,amaranth,exact_or_alias,high
+NS00010,124,124,exact_or_alias,high
+NS00010,l24,l24,ocr_candidate,low
+NS00010,E124,e124,exact_or_alias,high
+NS00010,El24,el24,ocr_candidate,low
+NS00010,INS124,ins124,exact_or_alias,high
+NS00010,INSl24,insl24,ocr_candidate,low
+NS00010,IN5124,in5124,ocr_candidate,low
+NS00010,INS 124,ins 124,exact_or_alias,high
+NS00010,INS l24,ins l24,ocr_candidate,low
+NS00010,IN5 124,in5 124,ocr_candidate,low
+NS00010,Ponceau 4R,ponceau 4r,exact_or_alias,high
+NS00010,P0nceau 4R,p0nceau 4r,ocr_candidate,low
+NS00010,Cochineal Red A,cochineal red a,exact_or_alias,high
+NS00011,129,129,exact_or_alias,high
+NS00011,l29,l29,ocr_candidate,low
+NS00011,E129,e129,exact_or_alias,high
+NS00011,El29,el29,ocr_candidate,low
+NS00011,INS129,ins129,exact_or_alias,high
+NS00011,IN5129,in5129,ocr_candidate,low
+NS00011,INSl29,insl29,ocr_candidate,low
+NS00011,Red 40,red 40,exact_or_alias,high
+NS00011,Red 4o,red 4o,ocr_candidate,low
+NS00011,INS 129,ins 129,exact_or_alias,high
+NS00011,INS l29,ins l29,ocr_candidate,low
+NS00011,IN5 129,in5 129,ocr_candidate,low
+NS00011,Allura Red,allura red,exact_or_alias,high
+NS00011,FD&C Red 40,fd c red 40,exact_or_alias,high
+NS00011,FD&C Red 4o,fd c red 4o,ocr_candidate,low
+NS00011,Allura Red AC,allura red ac,exact_or_alias,high
+NS00012,133,133,exact_or_alias,high
+NS00012,l33,l33,ocr_candidate,low
+NS00012,E133,e133,exact_or_alias,high
+NS00012,El33,el33,ocr_candidate,low
+NS00012,Blue 1,blue 1,exact_or_alias,high
+NS00012,Blue l,blue l,ocr_candidate,low
+NS00012,B1ue 1,b1ue 1,ocr_candidate,low
+NS00012,8lue 1,8lue 1,ocr_candidate,low
+NS00012,INS133,ins133,exact_or_alias,high
+NS00012,IN5133,in5133,ocr_candidate,low
+NS00012,INSl33,insl33,ocr_candidate,low
+NS00012,INS 133,ins 133,exact_or_alias,high
+NS00012,INS l33,ins l33,ocr_candidate,low
+NS00012,IN5 133,in5 133,ocr_candidate,low
+NS00012,FD&C Blue 1,fd c blue 1,exact_or_alias,high
+NS00012,FD&C Blue l,fd c blue l,ocr_candidate,low
+NS00012,FD&C B1ue 1,fd c b1ue 1,ocr_candidate,low
+NS00012,FD&C 8lue 1,fd c 8lue 1,ocr_candidate,low
+NS00012,Brilliant Blue,brilliant blue,exact_or_alias,high
+NS00012,Brilliant Blue FCF,brilliant blue fcf,exact_or_alias,high
+NS00013,132,132,exact_or_alias,high
+NS00013,l32,l32,ocr_candidate,low
+NS00013,E132,e132,exact_or_alias,high
+NS00013,El32,el32,ocr_candidate,low
+NS00013,Blue 2,blue 2,exact_or_alias,high
+NS00013,B1ue 2,b1ue 2,ocr_candidate,low
+NS00013,8lue 2,8lue 2,ocr_candidate,low
+NS00013,INS132,ins132,exact_or_alias,high
+NS00013,IN5132,in5132,ocr_candidate,low
+NS00013,INSl32,insl32,ocr_candidate,low
+NS00013,INS 132,ins 132,exact_or_alias,high
+NS00013,INS l32,ins l32,ocr_candidate,low
+NS00013,IN5 132,in5 132,ocr_candidate,low
+NS00013,Indigotine,indigotine,exact_or_alias,high
+NS00013,Indigo carmine,indigo carmine,exact_or_alias,high
+NS00014,140,140,exact_or_alias,high
+NS00014,l40,l40,ocr_candidate,low
+NS00014,14o,14o,ocr_candidate,low
+NS00014,E140,e140,exact_or_alias,high
+NS00014,El40,el40,ocr_candidate,low
+NS00014,E14o,e14o,ocr_candidate,low
+NS00014,INS140,ins140,exact_or_alias,high
+NS00014,INS14o,ins14o,ocr_candidate,low
+NS00014,IN5140,in5140,ocr_candidate,low
+NS00014,INSl40,insl40,ocr_candidate,low
+NS00014,INS 140,ins 140,exact_or_alias,high
+NS00014,INS 14o,ins 14o,ocr_candidate,low
+NS00014,IN5 140,in5 140,ocr_candidate,low
+NS00014,INS l40,ins l40,ocr_candidate,low
+NS00014,Chlorophyll,chlorophyll,exact_or_alias,high
+NS00014,Chlorophylls,chlorophylls,exact_or_alias,high
+NS00015,141,141,exact_or_alias,high
+NS00015,l4l,l4l,ocr_candidate,low
+NS00015,E141,e141,exact_or_alias,high
+NS00015,El4l,el4l,ocr_candidate,low
+NS00015,INS141,ins141,exact_or_alias,high
+NS00015,IN5141,in5141,ocr_candidate,low
+NS00015,INSl4l,insl4l,ocr_candidate,low
+NS00015,INS 141,ins 141,exact_or_alias,high
+NS00015,IN5 141,in5 141,ocr_candidate,low
+NS00015,INS l4l,ins l4l,ocr_candidate,low
+NS00015,Chlorophyllin copper complex,chlorophyllin copper complex,exact_or_alias,high
+NS00015,Copper complexes of chlorophylls,copper complexes of chlorophylls,exact_or_alias,high
+NS00016,142,142,exact_or_alias,high
+NS00016,l42,l42,ocr_candidate,low
+NS00016,E142,e142,exact_or_alias,high
+NS00016,El42,el42,ocr_candidate,low
+NS00016,INS142,ins142,exact_or_alias,high
+NS00016,IN5142,in5142,ocr_candidate,low
+NS00016,INSl42,insl42,ocr_candidate,low
+NS00016,Green S,green s,exact_or_alias,high
+NS00016,INS 142,ins 142,exact_or_alias,high
+NS00016,IN5 142,in5 142,ocr_candidate,low
+NS00016,INS l42,ins l42,ocr_candidate,low
+NS00016,Acid Brilliant Green,acid brilliant green,exact_or_alias,high
+NS00017,150a,150a,exact_or_alias,high
+NS00017,l50a,l50a,ocr_candidate,low
+NS00017,1s0a,1s0a,ocr_candidate,low
+NS00017,15oa,15oa,ocr_candidate,low
+NS00017,E150a,e150a,exact_or_alias,high
+NS00017,El50a,el50a,ocr_candidate,low
+NS00017,E1s0a,e1s0a,ocr_candidate,low
+NS00017,E15oa,e15oa,ocr_candidate,low
+NS00017,INS150a,ins150a,exact_or_alias,high
+NS00017,INS15oa,ins15oa,ocr_candidate,low
+NS00017,IN5150a,in5150a,ocr_candidate,low
+NS00017,INSl50a,insl50a,ocr_candidate,low
+NS00017,INS1s0a,ins1s0a,ocr_candidate,low
+NS00017,INS 150a,ins 150a,exact_or_alias,high
+NS00017,INS 15oa,ins 15oa,ocr_candidate,low
+NS00017,INS l50a,ins l50a,ocr_candidate,low
+NS00017,IN5 150a,in5 150a,ocr_candidate,low
+NS00017,INS 1s0a,ins 1s0a,ocr_candidate,low
+NS00017,Plain caramel,plain caramel,exact_or_alias,high
+NS00017,Caramel colours,caramel colours,exact_or_alias,high
+NS00018,150b,150b,exact_or_alias,high
+NS00018,1508,1508,ocr_candidate,low
+NS00018,15ob,15ob,ocr_candidate,low
+NS00018,1s0b,1s0b,ocr_candidate,low
+NS00018,l50b,l50b,ocr_candidate,low
+NS00018,E150b,e150b,exact_or_alias,high
+NS00018,El50b,el50b,ocr_candidate,low
+NS00018,E15ob,e15ob,ocr_candidate,low
+NS00018,E1508,e1508,ocr_candidate,low
+NS00018,E1s0b,e1s0b,ocr_candidate,low
+NS00018,INS150b,ins150b,exact_or_alias,high
+NS00018,INS1s0b,ins1s0b,ocr_candidate,low
+NS00018,INS1508,ins1508,ocr_candidate,low
+NS00018,INS15ob,ins15ob,ocr_candidate,low
+NS00018,IN5150b,in5150b,ocr_candidate,low
+NS00018,INSl50b,insl50b,ocr_candidate,low
+NS00018,INS 150b,ins 150b,exact_or_alias,high
+NS00018,INS 15ob,ins 15ob,ocr_candidate,low
+NS00018,IN5 150b,in5 150b,ocr_candidate,low
+NS00018,INS 1508,ins 1508,ocr_candidate,low
+NS00018,INS l50b,ins l50b,ocr_candidate,low
+NS00018,INS 1s0b,ins 1s0b,ocr_candidate,low
+NS00018,Caustic sulphite caramel,caustic sulphite caramel,exact_or_alias,high
+NS00019,150c,150c,exact_or_alias,high
+NS00019,1s0c,1s0c,ocr_candidate,low
+NS00019,15oc,15oc,ocr_candidate,low
+NS00019,l50c,l50c,ocr_candidate,low
+NS00019,E150c,e150c,exact_or_alias,high
+NS00019,E1s0c,e1s0c,ocr_candidate,low
+NS00019,El50c,el50c,ocr_candidate,low
+NS00019,E15oc,e15oc,ocr_candidate,low
+NS00019,INS150c,ins150c,exact_or_alias,high
+NS00019,INS15oc,ins15oc,ocr_candidate,low
+NS00019,INSl50c,insl50c,ocr_candidate,low
+NS00019,INS1s0c,ins1s0c,ocr_candidate,low
+NS00019,IN5150c,in5150c,ocr_candidate,low
+NS00019,INS 150c,ins 150c,exact_or_alias,high
+NS00019,INS l50c,ins l50c,ocr_candidate,low
+NS00019,INS 1s0c,ins 1s0c,ocr_candidate,low
+NS00019,INS 15oc,ins 15oc,ocr_candidate,low
+NS00019,IN5 150c,in5 150c,ocr_candidate,low
+NS00019,Ammonia caramel,ammonia caramel,exact_or_alias,high
+NS00020,150d,150d,exact_or_alias,high
+NS00020,1s0d,1s0d,ocr_candidate,low
+NS00020,l50d,l50d,ocr_candidate,low
+NS00020,15od,15od,ocr_candidate,low
+NS00020,E150d,e150d,exact_or_alias,high
+NS00020,El50d,el50d,ocr_candidate,low
+NS00020,E1s0d,e1s0d,ocr_candidate,low
+NS00020,E15od,e15od,ocr_candidate,low
+NS00020,INS150d,ins150d,exact_or_alias,high
+NS00020,IN5150d,in5150d,ocr_candidate,low
+NS00020,INS15od,ins15od,ocr_candidate,low
+NS00020,INS1s0d,ins1s0d,ocr_candidate,low
+NS00020,INSl50d,insl50d,ocr_candidate,low
+NS00020,INS 150d,ins 150d,exact_or_alias,high
+NS00020,IN5 150d,in5 150d,ocr_candidate,low
+NS00020,INS 1s0d,ins 1s0d,ocr_candidate,low
+NS00020,INS l50d,ins l50d,ocr_candidate,low
+NS00020,INS 15od,ins 15od,ocr_candidate,low
+NS00020,Sulphite ammonia caramel,sulphite ammonia caramel,exact_or_alias,high
+NS00021,151,151,exact_or_alias,high
+NS00021,1s1,1s1,ocr_candidate,low
+NS00021,l5l,l5l,ocr_candidate,low
+NS00021,E151,e151,exact_or_alias,high
+NS00021,El5l,el5l,ocr_candidate,low
+NS00021,E1s1,e1s1,ocr_candidate,low
+NS00021,INS151,ins151,exact_or_alias,high
+NS00021,IN5151,in5151,ocr_candidate,low
+NS00021,INSl5l,insl5l,ocr_candidate,low
+NS00021,INS1s1,ins1s1,ocr_candidate,low
+NS00021,INS 151,ins 151,exact_or_alias,high
+NS00021,IN5 151,in5 151,ocr_candidate,low
+NS00021,INS l5l,ins l5l,ocr_candidate,low
+NS00021,INS 1s1,ins 1s1,ocr_candidate,low
+NS00021,Black PN,black pn,exact_or_alias,high
+NS00021,Brilliant Black PN,brilliant black pn,exact_or_alias,high
+NS00022,153,153,exact_or_alias,high
+NS00022,1s3,1s3,ocr_candidate,low
+NS00022,l53,l53,ocr_candidate,low
+NS00022,E153,e153,exact_or_alias,high
+NS00022,E1s3,e1s3,ocr_candidate,low
+NS00022,El53,el53,ocr_candidate,low
+NS00022,INS153,ins153,exact_or_alias,high
+NS00022,INS1s3,ins1s3,ocr_candidate,low
+NS00022,IN5153,in5153,ocr_candidate,low
+NS00022,INSl53,insl53,ocr_candidate,low
+NS00022,INS 153,ins 153,exact_or_alias,high
+NS00022,IN5 153,in5 153,ocr_candidate,low
+NS00022,INS l53,ins l53,ocr_candidate,low
+NS00022,INS 1s3,ins 1s3,ocr_candidate,low
+NS00022,Vegetable carbon,vegetable carbon,exact_or_alias,high
+NS00023,155,155,exact_or_alias,high
+NS00023,1ss,1ss,ocr_candidate,low
+NS00023,l55,l55,ocr_candidate,low
+NS00023,E155,e155,exact_or_alias,high
+NS00023,El55,el55,ocr_candidate,low
+NS00023,E1ss,e1ss,ocr_candidate,low
+NS00023,INS155,ins155,exact_or_alias,high
+NS00023,IN5155,in5155,ocr_candidate,low
+NS00023,INSl55,insl55,ocr_candidate,low
+NS00023,INS1ss,ins1ss,ocr_candidate,low
+NS00023,INS 155,ins 155,exact_or_alias,high
+NS00023,INS 1ss,ins 1ss,ocr_candidate,low
+NS00023,INS l55,ins l55,ocr_candidate,low
+NS00023,IN5 155,in5 155,ocr_candidate,low
+NS00023,Brown HT,brown ht,exact_or_alias,high
+NS00023,Chocolate Brown HT,chocolate brown ht,exact_or_alias,high
+NS00024,161b,161b,exact_or_alias,high
+NS00024,l6lb,l6lb,ocr_candidate,low
+NS00024,1618,1618,ocr_candidate,low
+NS00024,E161b,e161b,exact_or_alias,high
+NS00024,E1618,e1618,ocr_candidate,low
+NS00024,El6lb,el6lb,ocr_candidate,low
+NS00024,Lutein,lutein,exact_or_alias,high
+NS00024,INS161b,ins161b,exact_or_alias,high
+NS00024,IN5161b,in5161b,ocr_candidate,low
+NS00024,INSl6lb,insl6lb,ocr_candidate,low
+NS00024,INS1618,ins1618,ocr_candidate,low
+NS00024,INS 161b,ins 161b,exact_or_alias,high
+NS00024,IN5 161b,in5 161b,ocr_candidate,low
+NS00024,INS l6lb,ins l6lb,ocr_candidate,low
+NS00024,INS 1618,ins 1618,ocr_candidate,low
+NS00025,161g,161g,exact_or_alias,high
+NS00025,l6lg,l6lg,ocr_candidate,low
+NS00025,E161g,e161g,exact_or_alias,high
+NS00025,El6lg,el6lg,ocr_candidate,low
+NS00025,INS161g,ins161g,exact_or_alias,high
+NS00025,INSl6lg,insl6lg,ocr_candidate,low
+NS00025,IN5161g,in5161g,ocr_candidate,low
+NS00025,INS 161g,ins 161g,exact_or_alias,high
+NS00025,INS l6lg,ins l6lg,ocr_candidate,low
+NS00025,IN5 161g,in5 161g,ocr_candidate,low
+NS00025,Canthaxanthin,canthaxanthin,exact_or_alias,high
+NS00026,162,162,exact_or_alias,high
+NS00026,l62,l62,ocr_candidate,low
+NS00026,E162,e162,exact_or_alias,high
+NS00026,El62,el62,ocr_candidate,low
+NS00026,INS162,ins162,exact_or_alias,high
+NS00026,INSl62,insl62,ocr_candidate,low
+NS00026,IN5162,in5162,ocr_candidate,low
+NS00026,Betanin,betanin,exact_or_alias,high
+NS00026,INS 162,ins 162,exact_or_alias,high
+NS00026,IN5 162,in5 162,ocr_candidate,low
+NS00026,INS l62,ins l62,ocr_candidate,low
+NS00026,Beet red,beet red,exact_or_alias,high
+NS00026,beetroot red,beetroot red,exact_or_alias,high
+NS00027,163,163,exact_or_alias,high
+NS00027,l63,l63,ocr_candidate,low
+NS00027,E163,e163,exact_or_alias,high
+NS00027,El63,el63,ocr_candidate,low
+NS00027,INS163,ins163,exact_or_alias,high
+NS00027,IN5163,in5163,ocr_candidate,low
+NS00027,INSl63,insl63,ocr_candidate,low
+NS00027,INS 163,ins 163,exact_or_alias,high
+NS00027,IN5 163,in5 163,ocr_candidate,low
+NS00027,INS l63,ins l63,ocr_candidate,low
+NS00027,Anthocyanins,anthocyanins,exact_or_alias,high
+NS00028,170,170,exact_or_alias,high
+NS00028,17o,17o,ocr_candidate,low
+NS00028,l70,l70,ocr_candidate,low
+NS00028,E170,e170,exact_or_alias,high
+NS00028,E17o,e17o,ocr_candidate,low
+NS00028,El70,el70,ocr_candidate,low
+NS00028,Chalk,chalk,exact_or_alias,high
+NS00028,INS170,ins170,exact_or_alias,high
+NS00028,IN5170,in5170,ocr_candidate,low
+NS00028,INS17o,ins17o,ocr_candidate,low
+NS00028,INSl70,insl70,ocr_candidate,low
+NS00028,INS 170,ins 170,exact_or_alias,high
+NS00028,INS 17o,ins 17o,ocr_candidate,low
+NS00028,IN5 170,in5 170,ocr_candidate,low
+NS00028,INS l70,ins l70,ocr_candidate,low
+NS00028,Calcium carbonate,calcium carbonate,exact_or_alias,high
+NS00029,171,171,exact_or_alias,high
+NS00029,l7l,l7l,ocr_candidate,low
+NS00029,E171,e171,exact_or_alias,high
+NS00029,El7l,el7l,ocr_candidate,low
+NS00029,TiO2,tio2,exact_or_alias,high
+NS00029,Ti02,ti02,ocr_candidate,low
+NS00029,INS171,ins171,exact_or_alias,high
+NS00029,INSl7l,insl7l,ocr_candidate,low
+NS00029,IN5171,in5171,ocr_candidate,low
+NS00029,INS 171,ins 171,exact_or_alias,high
+NS00029,IN5 171,in5 171,ocr_candidate,low
+NS00029,INS l7l,ins l7l,ocr_candidate,low
+NS00029,Titanium dioxide,titanium dioxide,exact_or_alias,high
+NS00030,172,172,exact_or_alias,high
+NS00030,l72,l72,ocr_candidate,low
+NS00030,E172,e172,exact_or_alias,high
+NS00030,El72,el72,ocr_candidate,low
+NS00030,INS172,ins172,exact_or_alias,high
+NS00030,IN5172,in5172,ocr_candidate,low
+NS00030,INSl72,insl72,ocr_candidate,low
+NS00030,INS 172,ins 172,exact_or_alias,high
+NS00030,INS l72,ins l72,ocr_candidate,low
+NS00030,IN5 172,in5 172,ocr_candidate,low
+NS00030,Iron oxide,iron oxide,exact_or_alias,high
+NS00030,Iron oxides,iron oxides,exact_or_alias,high
+NS00031,181,181,exact_or_alias,high
+NS00031,l8l,l8l,ocr_candidate,low
+NS00031,1b1,1b1,ocr_candidate,low
+NS00031,E181,e181,exact_or_alias,high
+NS00031,E1b1,e1b1,ocr_candidate,low
+NS00031,El8l,el8l,ocr_candidate,low
+NS00031,INS181,ins181,exact_or_alias,high
+NS00031,INS1b1,ins1b1,ocr_candidate,low
+NS00031,IN5181,in5181,ocr_candidate,low
+NS00031,INSl8l,insl8l,ocr_candidate,low
+NS00031,INS 181,ins 181,exact_or_alias,high
+NS00031,INS l8l,ins l8l,ocr_candidate,low
+NS00031,IN5 181,in5 181,ocr_candidate,low
+NS00031,INS 1b1,ins 1b1,ocr_candidate,low
+NS00031,tannins,tannins,exact_or_alias,high
+NS00031,Tannic acid,tannic acid,exact_or_alias,high
+NS00032,322,322,exact_or_alias,high
+NS00032,E322,e322,exact_or_alias,high
+NS00032,INS322,ins322,exact_or_alias,high
+NS00032,IN5322,in5322,ocr_candidate,low
+NS00032,INS 322,ins 322,exact_or_alias,high
+NS00032,IN5 322,in5 322,ocr_candidate,low
+NS00032,Lecithin,lecithin,exact_or_alias,high
+NS00032,Lecithins,lecithins,exact_or_alias,high
+NS00032,soy lecithin,soy lecithin,exact_or_alias,high
+NS00032,sunflower lecithin,sunflower lecithin,exact_or_alias,high
+NS00033,330,330,exact_or_alias,high
+NS00033,33o,33o,ocr_candidate,low
+NS00033,E330,e330,exact_or_alias,high
+NS00033,E33o,e33o,ocr_candidate,low
+NS00033,INS330,ins330,exact_or_alias,high
+NS00033,INS33o,ins33o,ocr_candidate,low
+NS00033,IN5330,in5330,ocr_candidate,low
+NS00033,INS 330,ins 330,exact_or_alias,high
+NS00033,INS 33o,ins 33o,ocr_candidate,low
+NS00033,IN5 330,in5 330,ocr_candidate,low
+NS00033,Citric acid,citric acid,exact_or_alias,high
+NS00034,331,331,exact_or_alias,high
+NS00034,33l,33l,ocr_candidate,low
+NS00034,E331,e331,exact_or_alias,high
+NS00034,E33l,e33l,ocr_candidate,low
+NS00034,INS331,ins331,exact_or_alias,high
+NS00034,INS33l,ins33l,ocr_candidate,low
+NS00034,IN5331,in5331,ocr_candidate,low
+NS00034,INS 331,ins 331,exact_or_alias,high
+NS00034,IN5 331,in5 331,ocr_candidate,low
+NS00034,INS 33l,ins 33l,ocr_candidate,low
+NS00034,Sodium citrate,sodium citrate,exact_or_alias,high
+NS00034,Trisodium citrate,trisodium citrate,exact_or_alias,high
+NS00035,332,332,exact_or_alias,high
+NS00035,E332,e332,exact_or_alias,high
+NS00035,INS332,ins332,exact_or_alias,high
+NS00035,IN5332,in5332,ocr_candidate,low
+NS00035,INS 332,ins 332,exact_or_alias,high
+NS00035,IN5 332,in5 332,ocr_candidate,low
+NS00035,Potassium citrate,potassium citrate,exact_or_alias,high
+NS00035,Tripotassium citrate,tripotassium citrate,exact_or_alias,high
+NS00036,333,333,exact_or_alias,high
+NS00036,E333,e333,exact_or_alias,high
+NS00036,INS333,ins333,exact_or_alias,high
+NS00036,IN5333,in5333,ocr_candidate,low
+NS00036,INS 333,ins 333,exact_or_alias,high
+NS00036,IN5 333,in5 333,ocr_candidate,low
+NS00036,Calcium citrate,calcium citrate,exact_or_alias,high
+NS00036,Tricalcium citrate,tricalcium citrate,exact_or_alias,high
+NS00037,334,334,exact_or_alias,high
+NS00037,E334,e334,exact_or_alias,high
+NS00037,INS334,ins334,exact_or_alias,high
+NS00037,IN5334,in5334,ocr_candidate,low
+NS00037,INS 334,ins 334,exact_or_alias,high
+NS00037,IN5 334,in5 334,ocr_candidate,low
+NS00037,Tartaric acid,tartaric acid,exact_or_alias,high
+NS00037,L(+)-tartaric acid,l -tartaric acid,exact_or_alias,high
+NS00038,335,335,exact_or_alias,high
+NS00038,33s,33s,ocr_candidate,low
+NS00038,E335,e335,exact_or_alias,high
+NS00038,E33s,e33s,ocr_candidate,low
+NS00038,INS335,ins335,exact_or_alias,high
+NS00038,IN5335,in5335,ocr_candidate,low
+NS00038,INS33s,ins33s,ocr_candidate,low
+NS00038,INS 335,ins 335,exact_or_alias,high
+NS00038,IN5 335,in5 335,ocr_candidate,low
+NS00038,INS 33s,ins 33s,ocr_candidate,low
+NS00038,Sodium tartrates,sodium tartrates,exact_or_alias,high
+NS00038,Disodium tartrate,disodium tartrate,exact_or_alias,high
+NS00039,336,336,exact_or_alias,high
+NS00039,E336,e336,exact_or_alias,high
+NS00039,INS336,ins336,exact_or_alias,high
+NS00039,IN5336,in5336,ocr_candidate,low
+NS00039,INS 336,ins 336,exact_or_alias,high
+NS00039,IN5 336,in5 336,ocr_candidate,low
+NS00039,Cream of tartar,cream of tartar,exact_or_alias,high
+NS00039,Potassium tartrates,potassium tartrates,exact_or_alias,high
+NS00039,potassium bitartrate,potassium bitartrate,exact_or_alias,high
+NS00040,337,337,exact_or_alias,high
+NS00040,E337,e337,exact_or_alias,high
+NS00040,INS337,ins337,exact_or_alias,high
+NS00040,IN5337,in5337,ocr_candidate,low
+NS00040,INS 337,ins 337,exact_or_alias,high
+NS00040,IN5 337,in5 337,ocr_candidate,low
+NS00040,Rochelle salt,rochelle salt,exact_or_alias,high
+NS00040,Sodium potassium tartrate,sodium potassium tartrate,exact_or_alias,high
+NS00041,338,338,exact_or_alias,high
+NS00041,33b,33b,ocr_candidate,low
+NS00041,E338,e338,exact_or_alias,high
+NS00041,E33b,e33b,ocr_candidate,low
+NS00041,INS338,ins338,exact_or_alias,high
+NS00041,INS33b,ins33b,ocr_candidate,low
+NS00041,IN5338,in5338,ocr_candidate,low
+NS00041,INS 338,ins 338,exact_or_alias,high
+NS00041,IN5 338,in5 338,ocr_candidate,low
+NS00041,INS 33b,ins 33b,ocr_candidate,low
+NS00041,Phosphoric acid,phosphoric acid,exact_or_alias,high
+NS00041,Orthophosphoric acid,orthophosphoric acid,exact_or_alias,high
+NS00042,339,339,exact_or_alias,high
+NS00042,E339,e339,exact_or_alias,high
+NS00042,INS339,ins339,exact_or_alias,high
+NS00042,IN5339,in5339,ocr_candidate,low
+NS00042,INS 339,ins 339,exact_or_alias,high
+NS00042,IN5 339,in5 339,ocr_candidate,low
+NS00042,Sodium phosphates,sodium phosphates,exact_or_alias,high
+NS00042,disodium phosphate,disodium phosphate,exact_or_alias,high
+NS00042,trisodium phosphate,trisodium phosphate,exact_or_alias,high
+NS00042,Monosodium phosphate,monosodium phosphate,exact_or_alias,high
+NS00043,340,340,exact_or_alias,high
+NS00043,34o,34o,ocr_candidate,low
+NS00043,E340,e340,exact_or_alias,high
+NS00043,E34o,e34o,ocr_candidate,low
+NS00043,INS340,ins340,exact_or_alias,high
+NS00043,INS34o,ins34o,ocr_candidate,low
+NS00043,IN5340,in5340,ocr_candidate,low
+NS00043,INS 340,ins 340,exact_or_alias,high
+NS00043,IN5 340,in5 340,ocr_candidate,low
+NS00043,INS 34o,ins 34o,ocr_candidate,low
+NS00043,Potassium phosphates,potassium phosphates,exact_or_alias,high
+NS00043,dipotassium phosphate,dipotassium phosphate,exact_or_alias,high
+NS00043,tripotassium phosphate,tripotassium phosphate,exact_or_alias,high
+NS00043,Monopotassium phosphate,monopotassium phosphate,exact_or_alias,high
+NS00044,341,341,exact_or_alias,high
+NS00044,34l,34l,ocr_candidate,low
+NS00044,E341,e341,exact_or_alias,high
+NS00044,E34l,e34l,ocr_candidate,low
+NS00044,INS341,ins341,exact_or_alias,high
+NS00044,IN5341,in5341,ocr_candidate,low
+NS00044,INS34l,ins34l,ocr_candidate,low
+NS00044,INS 341,ins 341,exact_or_alias,high
+NS00044,IN5 341,in5 341,ocr_candidate,low
+NS00044,INS 34l,ins 34l,ocr_candidate,low
+NS00044,Calcium phosphates,calcium phosphates,exact_or_alias,high
+NS00044,dicalcium phosphate,dicalcium phosphate,exact_or_alias,high
+NS00044,tricalcium phosphate,tricalcium phosphate,exact_or_alias,high
+NS00044,Monocalcium phosphate,monocalcium phosphate,exact_or_alias,high
+NS00045,343,343,exact_or_alias,high
+NS00045,E343,e343,exact_or_alias,high
+NS00045,INS343,ins343,exact_or_alias,high
+NS00045,IN5343,in5343,ocr_candidate,low
+NS00045,INS 343,ins 343,exact_or_alias,high
+NS00045,IN5 343,in5 343,ocr_candidate,low
+NS00045,Magnesium phosphate,magnesium phosphate,exact_or_alias,high
+NS00045,Magnesium phosphates,magnesium phosphates,exact_or_alias,high
+NS00046,296,296,exact_or_alias,high
+NS00046,E296,e296,exact_or_alias,high
+NS00046,INS296,ins296,exact_or_alias,high
+NS00046,IN5296,in5296,ocr_candidate,low
+NS00046,INS 296,ins 296,exact_or_alias,high
+NS00046,IN5 296,in5 296,ocr_candidate,low
+NS00046,Malic acid,malic acid,exact_or_alias,high
+NS00046,DL-malic acid,dl-malic acid,exact_or_alias,high
+NS00047,270,270,exact_or_alias,high
+NS00047,27o,27o,ocr_candidate,low
+NS00047,E270,e270,exact_or_alias,high
+NS00047,E27o,e27o,ocr_candidate,low
+NS00047,INS270,ins270,exact_or_alias,high
+NS00047,IN5270,in5270,ocr_candidate,low
+NS00047,INS27o,ins27o,ocr_candidate,low
+NS00047,INS 270,ins 270,exact_or_alias,high
+NS00047,INS 27o,ins 27o,ocr_candidate,low
+NS00047,IN5 270,in5 270,ocr_candidate,low
+NS00047,Lactic acid,lactic acid,exact_or_alias,high
+NS00048,260,260,exact_or_alias,high
+NS00048,26o,26o,ocr_candidate,low
+NS00048,E260,e260,exact_or_alias,high
+NS00048,E26o,e26o,ocr_candidate,low
+NS00048,INS260,ins260,exact_or_alias,high
+NS00048,INS26o,ins26o,ocr_candidate,low
+NS00048,IN5260,in5260,ocr_candidate,low
+NS00048,INS 260,ins 260,exact_or_alias,high
+NS00048,IN5 260,in5 260,ocr_candidate,low
+NS00048,INS 26o,ins 26o,ocr_candidate,low
+NS00048,Acetic acid,acetic acid,exact_or_alias,high
+NS00048,vinegar acid,vinegar acid,exact_or_alias,high
+NS00048,Ethanoic acid,ethanoic acid,exact_or_alias,high
+NS00049,297,297,exact_or_alias,high
+NS00049,E297,e297,exact_or_alias,high
+NS00049,INS297,ins297,exact_or_alias,high
+NS00049,IN5297,in5297,ocr_candidate,low
+NS00049,INS 297,ins 297,exact_or_alias,high
+NS00049,IN5 297,in5 297,ocr_candidate,low
+NS00049,Fumaric acid,fumaric acid,exact_or_alias,high
+NS00050,300,300,exact_or_alias,high
+NS00050,3oo,3oo,ocr_candidate,low
+NS00050,E300,e300,exact_or_alias,high
+NS00050,E3oo,e3oo,ocr_candidate,low
+NS00050,INS300,ins300,exact_or_alias,high
+NS00050,INS3oo,ins3oo,ocr_candidate,low
+NS00050,IN5300,in5300,ocr_candidate,low
+NS00050,INS 300,ins 300,exact_or_alias,high
+NS00050,INS 3oo,ins 3oo,ocr_candidate,low
+NS00050,IN5 300,in5 300,ocr_candidate,low
+NS00050,Vitamin C,vitamin c,exact_or_alias,high
+NS00050,Ascorbic acid,ascorbic acid,exact_or_alias,high
+NS00050,L-ascorbic acid,l-ascorbic acid,exact_or_alias,high
+NS00051,301,301,exact_or_alias,high
+NS00051,3o1,3o1,ocr_candidate,low
+NS00051,30l,30l,ocr_candidate,low
+NS00051,E301,e301,exact_or_alias,high
+NS00051,E3o1,e3o1,ocr_candidate,low
+NS00051,E30l,e30l,ocr_candidate,low
+NS00051,INS301,ins301,exact_or_alias,high
+NS00051,INS3o1,ins3o1,ocr_candidate,low
+NS00051,INS30l,ins30l,ocr_candidate,low
+NS00051,IN5301,in5301,ocr_candidate,low
+NS00051,INS 301,ins 301,exact_or_alias,high
+NS00051,INS 3o1,ins 3o1,ocr_candidate,low
+NS00051,IN5 301,in5 301,ocr_candidate,low
+NS00051,INS 30l,ins 30l,ocr_candidate,low
+NS00051,Sodium ascorbate,sodium ascorbate,exact_or_alias,high
+NS00051,Sodium vitamin C,sodium vitamin c,exact_or_alias,high
+NS00052,302,302,exact_or_alias,high
+NS00052,3o2,3o2,ocr_candidate,low
+NS00052,E302,e302,exact_or_alias,high
+NS00052,E3o2,e3o2,ocr_candidate,low
+NS00052,INS302,ins302,exact_or_alias,high
+NS00052,IN5302,in5302,ocr_candidate,low
+NS00052,INS3o2,ins3o2,ocr_candidate,low
+NS00052,INS 302,ins 302,exact_or_alias,high
+NS00052,IN5 302,in5 302,ocr_candidate,low
+NS00052,INS 3o2,ins 3o2,ocr_candidate,low
+NS00052,Calcium ascorbate,calcium ascorbate,exact_or_alias,high
+NS00052,Calcium vitamin C,calcium vitamin c,exact_or_alias,high
+NS00053,303,303,exact_or_alias,high
+NS00053,3o3,3o3,ocr_candidate,low
+NS00053,E303,e303,exact_or_alias,high
+NS00053,E3o3,e3o3,ocr_candidate,low
+NS00053,INS303,ins303,exact_or_alias,high
+NS00053,IN5303,in5303,ocr_candidate,low
+NS00053,INS3o3,ins3o3,ocr_candidate,low
+NS00053,INS 303,ins 303,exact_or_alias,high
+NS00053,INS 3o3,ins 3o3,ocr_candidate,low
+NS00053,IN5 303,in5 303,ocr_candidate,low
+NS00053,Potassium ascorbate,potassium ascorbate,exact_or_alias,high
+NS00054,306,306,exact_or_alias,high
+NS00054,3o6,3o6,ocr_candidate,low
+NS00054,E306,e306,exact_or_alias,high
+NS00054,E3o6,e3o6,ocr_candidate,low
+NS00054,INS306,ins306,exact_or_alias,high
+NS00054,IN5306,in5306,ocr_candidate,low
+NS00054,INS3o6,ins3o6,ocr_candidate,low
+NS00054,INS 306,ins 306,exact_or_alias,high
+NS00054,IN5 306,in5 306,ocr_candidate,low
+NS00054,INS 3o6,ins 3o6,ocr_candidate,low
+NS00054,Vitamin E,vitamin e,exact_or_alias,high
+NS00054,Tocopherols,tocopherols,exact_or_alias,high
+NS00054,mixed tocopherols,mixed tocopherols,exact_or_alias,high
+NS00055,307,307,exact_or_alias,high
+NS00055,3o7,3o7,ocr_candidate,low
+NS00055,E307,e307,exact_or_alias,high
+NS00055,E3o7,e3o7,ocr_candidate,low
+NS00055,INS307,ins307,exact_or_alias,high
+NS00055,INS3o7,ins3o7,ocr_candidate,low
+NS00055,IN5307,in5307,ocr_candidate,low
+NS00055,INS 307,ins 307,exact_or_alias,high
+NS00055,INS 3o7,ins 3o7,ocr_candidate,low
+NS00055,IN5 307,in5 307,ocr_candidate,low
+NS00055,Alpha-tocopherol,alpha-tocopherol,exact_or_alias,high
+NS00055,d-alpha-tocopherol,d-alpha-tocopherol,exact_or_alias,high
+NS00055,dl-alpha-tocopherol,dl-alpha-tocopherol,exact_or_alias,high
+NS00056,308,308,exact_or_alias,high
+NS00056,3o8,3o8,ocr_candidate,low
+NS00056,30b,30b,ocr_candidate,low
+NS00056,E308,e308,exact_or_alias,high
+NS00056,E30b,e30b,ocr_candidate,low
+NS00056,E3o8,e3o8,ocr_candidate,low
+NS00056,INS308,ins308,exact_or_alias,high
+NS00056,INS30b,ins30b,ocr_candidate,low
+NS00056,INS3o8,ins3o8,ocr_candidate,low
+NS00056,IN5308,in5308,ocr_candidate,low
+NS00056,INS 308,ins 308,exact_or_alias,high
+NS00056,IN5 308,in5 308,ocr_candidate,low
+NS00056,INS 3o8,ins 3o8,ocr_candidate,low
+NS00056,INS 30b,ins 30b,ocr_candidate,low
+NS00056,Synthetic gamma-tocopherol,synthetic gamma-tocopherol,exact_or_alias,high
+NS00057,309,309,exact_or_alias,high
+NS00057,3o9,3o9,ocr_candidate,low
+NS00057,E309,e309,exact_or_alias,high
+NS00057,E3o9,e3o9,ocr_candidate,low
+NS00057,INS309,ins309,exact_or_alias,high
+NS00057,IN5309,in5309,ocr_candidate,low
+NS00057,INS3o9,ins3o9,ocr_candidate,low
+NS00057,INS 309,ins 309,exact_or_alias,high
+NS00057,INS 3o9,ins 3o9,ocr_candidate,low
+NS00057,IN5 309,in5 309,ocr_candidate,low
+NS00057,Synthetic delta-tocopherol,synthetic delta-tocopherol,exact_or_alias,high
+NS00058,PG,pg,exact_or_alias,high
+NS00058,310,310,exact_or_alias,high
+NS00058,31o,31o,ocr_candidate,low
+NS00058,3l0,3l0,ocr_candidate,low
+NS00058,E310,e310,exact_or_alias,high
+NS00058,E31o,e31o,ocr_candidate,low
+NS00058,E3l0,e3l0,ocr_candidate,low
+NS00058,INS310,ins310,exact_or_alias,high
+NS00058,IN5310,in5310,ocr_candidate,low
+NS00058,INS3l0,ins3l0,ocr_candidate,low
+NS00058,INS31o,ins31o,ocr_candidate,low
+NS00058,INS 310,ins 310,exact_or_alias,high
+NS00058,INS 31o,ins 31o,ocr_candidate,low
+NS00058,INS 3l0,ins 3l0,ocr_candidate,low
+NS00058,IN5 310,in5 310,ocr_candidate,low
+NS00058,Propyl gallate,propyl gallate,exact_or_alias,high
+NS00059,311,311,exact_or_alias,high
+NS00059,3ll,3ll,ocr_candidate,low
+NS00059,E311,e311,exact_or_alias,high
+NS00059,E3ll,e3ll,ocr_candidate,low
+NS00059,INS311,ins311,exact_or_alias,high
+NS00059,INS3ll,ins3ll,ocr_candidate,low
+NS00059,IN5311,in5311,ocr_candidate,low
+NS00059,INS 311,ins 311,exact_or_alias,high
+NS00059,INS 3ll,ins 3ll,ocr_candidate,low
+NS00059,IN5 311,in5 311,ocr_candidate,low
+NS00059,Octyl gallate,octyl gallate,exact_or_alias,high
+NS00060,312,312,exact_or_alias,high
+NS00060,3l2,3l2,ocr_candidate,low
+NS00060,E312,e312,exact_or_alias,high
+NS00060,E3l2,e3l2,ocr_candidate,low
+NS00060,INS312,ins312,exact_or_alias,high
+NS00060,INS3l2,ins3l2,ocr_candidate,low
+NS00060,IN5312,in5312,ocr_candidate,low
+NS00060,INS 312,ins 312,exact_or_alias,high
+NS00060,INS 3l2,ins 3l2,ocr_candidate,low
+NS00060,IN5 312,in5 312,ocr_candidate,low
+NS00060,Lauryl gallate,lauryl gallate,exact_or_alias,high
+NS00060,Dodecyl gallate,dodecyl gallate,exact_or_alias,high
+NS00061,320,320,exact_or_alias,high
+NS00061,32o,32o,ocr_candidate,low
+NS00061,BHA,bha,exact_or_alias,high
+NS00061,E320,e320,exact_or_alias,high
+NS00061,E32o,e32o,ocr_candidate,low
+NS00061,INS320,ins320,exact_or_alias,high
+NS00061,INS32o,ins32o,ocr_candidate,low
+NS00061,IN5320,in5320,ocr_candidate,low
+NS00061,INS 320,ins 320,exact_or_alias,high
+NS00061,IN5 320,in5 320,ocr_candidate,low
+NS00061,INS 32o,ins 32o,ocr_candidate,low
+NS00061,butylated hydroxyanisole,butylated hydroxyanisole,exact_or_alias,high
+NS00062,321,321,exact_or_alias,high
+NS00062,32l,32l,ocr_candidate,low
+NS00062,BHT,bht,exact_or_alias,high
+NS00062,E321,e321,exact_or_alias,high
+NS00062,E32l,e32l,ocr_candidate,low
+NS00062,INS321,ins321,exact_or_alias,high
+NS00062,INS32l,ins32l,ocr_candidate,low
+NS00062,IN5321,in5321,ocr_candidate,low
+NS00062,INS 321,ins 321,exact_or_alias,high
+NS00062,INS 32l,ins 32l,ocr_candidate,low
+NS00062,IN5 321,in5 321,ocr_candidate,low
+NS00062,butylated hydroxytoluene,butylated hydroxytoluene,exact_or_alias,high
+NS00063,319,319,exact_or_alias,high
+NS00063,3l9,3l9,ocr_candidate,low
+NS00063,E319,e319,exact_or_alias,high
+NS00063,E3l9,e3l9,ocr_candidate,low
+NS00063,TBHQ,tbhq,exact_or_alias,high
+NS00063,INS319,ins319,exact_or_alias,high
+NS00063,INS3l9,ins3l9,ocr_candidate,low
+NS00063,IN5319,in5319,ocr_candidate,low
+NS00063,INS 319,ins 319,exact_or_alias,high
+NS00063,INS 3l9,ins 3l9,ocr_candidate,low
+NS00063,IN5 319,in5 319,ocr_candidate,low
+NS00063,tert-butylhydroquinone,tert-butylhydroquinone,exact_or_alias,high
+NS00063,Tertiary butylhydroquinone,tertiary butylhydroquinone,exact_or_alias,high
+NS00064,316,316,exact_or_alias,high
+NS00064,3l6,3l6,ocr_candidate,low
+NS00064,E316,e316,exact_or_alias,high
+NS00064,E3l6,e3l6,ocr_candidate,low
+NS00064,INS316,ins316,exact_or_alias,high
+NS00064,IN5316,in5316,ocr_candidate,low
+NS00064,INS3l6,ins3l6,ocr_candidate,low
+NS00064,INS 316,ins 316,exact_or_alias,high
+NS00064,IN5 316,in5 316,ocr_candidate,low
+NS00064,INS 3l6,ins 3l6,ocr_candidate,low
+NS00064,Sodium erythorbate,sodium erythorbate,exact_or_alias,high
+NS00064,Sodium isoascorbate,sodium isoascorbate,exact_or_alias,high
+NS00065,315,315,exact_or_alias,high
+NS00065,3l5,3l5,ocr_candidate,low
+NS00065,31s,31s,ocr_candidate,low
+NS00065,E315,e315,exact_or_alias,high
+NS00065,E31s,e31s,ocr_candidate,low
+NS00065,E3l5,e3l5,ocr_candidate,low
+NS00065,INS315,ins315,exact_or_alias,high
+NS00065,INS31s,ins31s,ocr_candidate,low
+NS00065,INS3l5,ins3l5,ocr_candidate,low
+NS00065,IN5315,in5315,ocr_candidate,low
+NS00065,INS 315,ins 315,exact_or_alias,high
+NS00065,INS 3l5,ins 3l5,ocr_candidate,low
+NS00065,INS 31s,ins 31s,ocr_candidate,low
+NS00065,IN5 315,in5 315,ocr_candidate,low
+NS00065,Erythorbic acid,erythorbic acid,exact_or_alias,high
+NS00065,Isoascorbic acid,isoascorbic acid,exact_or_alias,high
+NS00066,250,250,exact_or_alias,high
+NS00066,2s0,2s0,ocr_candidate,low
+NS00066,25o,25o,ocr_candidate,low
+NS00066,E250,e250,exact_or_alias,high
+NS00066,E25o,e25o,ocr_candidate,low
+NS00066,E2s0,e2s0,ocr_candidate,low
+NS00066,INS250,ins250,exact_or_alias,high
+NS00066,INS25o,ins25o,ocr_candidate,low
+NS00066,IN5250,in5250,ocr_candidate,low
+NS00066,INS2s0,ins2s0,ocr_candidate,low
+NS00066,INS 250,ins 250,exact_or_alias,high
+NS00066,INS 2s0,ins 2s0,ocr_candidate,low
+NS00066,IN5 250,in5 250,ocr_candidate,low
+NS00066,INS 25o,ins 25o,ocr_candidate,low
+NS00066,Nitrite,nitrite,exact_or_alias,high
+NS00066,sodium nitrite,sodium nitrite,exact_or_alias,high
+NS00067,249,249,exact_or_alias,high
+NS00067,E249,e249,exact_or_alias,high
+NS00067,INS249,ins249,exact_or_alias,high
+NS00067,IN5249,in5249,ocr_candidate,low
+NS00067,INS 249,ins 249,exact_or_alias,high
+NS00067,IN5 249,in5 249,ocr_candidate,low
+NS00067,Potassium nitrite,potassium nitrite,exact_or_alias,high
+NS00068,251,251,exact_or_alias,high
+NS00068,25l,25l,ocr_candidate,low
+NS00068,2s1,2s1,ocr_candidate,low
+NS00068,E251,e251,exact_or_alias,high
+NS00068,E25l,e25l,ocr_candidate,low
+NS00068,E2s1,e2s1,ocr_candidate,low
+NS00068,INS251,ins251,exact_or_alias,high
+NS00068,INS25l,ins25l,ocr_candidate,low
+NS00068,INS2s1,ins2s1,ocr_candidate,low
+NS00068,IN5251,in5251,ocr_candidate,low
+NS00068,INS 251,ins 251,exact_or_alias,high
+NS00068,INS 25l,ins 25l,ocr_candidate,low
+NS00068,IN5 251,in5 251,ocr_candidate,low
+NS00068,INS 2s1,ins 2s1,ocr_candidate,low
+NS00068,Nitrate,nitrate,exact_or_alias,high
+NS00068,Sodium nitrate,sodium nitrate,exact_or_alias,high
+NS00068,Chile saltpetre,chile saltpetre,exact_or_alias,high
+NS00069,252,252,exact_or_alias,high
+NS00069,2s2,2s2,ocr_candidate,low
+NS00069,E252,e252,exact_or_alias,high
+NS00069,E2s2,e2s2,ocr_candidate,low
+NS00069,INS252,ins252,exact_or_alias,high
+NS00069,INS2s2,ins2s2,ocr_candidate,low
+NS00069,IN5252,in5252,ocr_candidate,low
+NS00069,INS 252,ins 252,exact_or_alias,high
+NS00069,INS 2s2,ins 2s2,ocr_candidate,low
+NS00069,IN5 252,in5 252,ocr_candidate,low
+NS00069,Saltpetre,saltpetre,exact_or_alias,high
+NS00069,Potassium nitrate,potassium nitrate,exact_or_alias,high
+NS00070,220,220,exact_or_alias,high
+NS00070,22o,22o,ocr_candidate,low
+NS00070,E220,e220,exact_or_alias,high
+NS00070,E22o,e22o,ocr_candidate,low
+NS00070,INS220,ins220,exact_or_alias,high
+NS00070,INS22o,ins22o,ocr_candidate,low
+NS00070,IN5220,in5220,ocr_candidate,low
+NS00070,INS 220,ins 220,exact_or_alias,high
+NS00070,INS 22o,ins 22o,ocr_candidate,low
+NS00070,IN5 220,in5 220,ocr_candidate,low
+NS00070,sulphites,sulphites,exact_or_alias,high
+NS00070,Sulfur dioxide,sulfur dioxide,exact_or_alias,high
+NS00070,Sulphur dioxide,sulphur dioxide,exact_or_alias,high
+NS00071,221,221,exact_or_alias,high
+NS00071,22l,22l,ocr_candidate,low
+NS00071,E221,e221,exact_or_alias,high
+NS00071,E22l,e22l,ocr_candidate,low
+NS00071,INS221,ins221,exact_or_alias,high
+NS00071,INS22l,ins22l,ocr_candidate,low
+NS00071,IN5221,in5221,ocr_candidate,low
+NS00071,INS 221,ins 221,exact_or_alias,high
+NS00071,INS 22l,ins 22l,ocr_candidate,low
+NS00071,IN5 221,in5 221,ocr_candidate,low
+NS00071,Sodium sulfite,sodium sulfite,exact_or_alias,high
+NS00071,Sodium sulphite,sodium sulphite,exact_or_alias,high
+NS00072,222,222,exact_or_alias,high
+NS00072,E222,e222,exact_or_alias,high
+NS00072,INS222,ins222,exact_or_alias,high
+NS00072,IN5222,in5222,ocr_candidate,low
+NS00072,INS 222,ins 222,exact_or_alias,high
+NS00072,IN5 222,in5 222,ocr_candidate,low
+NS00072,Sodium bisulphite,sodium bisulphite,exact_or_alias,high
+NS00072,sodium hydrogen sulfite,sodium hydrogen sulfite,exact_or_alias,high
+NS00072,Sodium hydrogen sulphite,sodium hydrogen sulphite,exact_or_alias,high
+NS00073,223,223,exact_or_alias,high
+NS00073,E223,e223,exact_or_alias,high
+NS00073,INS223,ins223,exact_or_alias,high
+NS00073,IN5223,in5223,ocr_candidate,low
+NS00073,INS 223,ins 223,exact_or_alias,high
+NS00073,IN5 223,in5 223,ocr_candidate,low
+NS00073,sodium pyrosulfite,sodium pyrosulfite,exact_or_alias,high
+NS00073,Sodium metabisulfite,sodium metabisulfite,exact_or_alias,high
+NS00073,Sodium metabisulphite,sodium metabisulphite,exact_or_alias,high
+NS00074,224,224,exact_or_alias,high
+NS00074,E224,e224,exact_or_alias,high
+NS00074,INS224,ins224,exact_or_alias,high
+NS00074,IN5224,in5224,ocr_candidate,low
+NS00074,INS 224,ins 224,exact_or_alias,high
+NS00074,IN5 224,in5 224,ocr_candidate,low
+NS00074,Potassium metabisulfite,potassium metabisulfite,exact_or_alias,high
+NS00074,Potassium metabisulphite,potassium metabisulphite,exact_or_alias,high
+NS00075,225,225,exact_or_alias,high
+NS00075,22s,22s,ocr_candidate,low
+NS00075,E225,e225,exact_or_alias,high
+NS00075,E22s,e22s,ocr_candidate,low
+NS00075,INS225,ins225,exact_or_alias,high
+NS00075,IN5225,in5225,ocr_candidate,low
+NS00075,INS22s,ins22s,ocr_candidate,low
+NS00075,INS 225,ins 225,exact_or_alias,high
+NS00075,IN5 225,in5 225,ocr_candidate,low
+NS00075,INS 22s,ins 22s,ocr_candidate,low
+NS00075,Potassium sulfite,potassium sulfite,exact_or_alias,high
+NS00075,Potassium sulphite,potassium sulphite,exact_or_alias,high
+NS00076,226,226,exact_or_alias,high
+NS00076,E226,e226,exact_or_alias,high
+NS00076,INS226,ins226,exact_or_alias,high
+NS00076,IN5226,in5226,ocr_candidate,low
+NS00076,INS 226,ins 226,exact_or_alias,high
+NS00076,IN5 226,in5 226,ocr_candidate,low
+NS00076,Calcium sulfite,calcium sulfite,exact_or_alias,high
+NS00076,Calcium sulphite,calcium sulphite,exact_or_alias,high
+NS00077,227,227,exact_or_alias,high
+NS00077,E227,e227,exact_or_alias,high
+NS00077,INS227,ins227,exact_or_alias,high
+NS00077,IN5227,in5227,ocr_candidate,low
+NS00077,INS 227,ins 227,exact_or_alias,high
+NS00077,IN5 227,in5 227,ocr_candidate,low
+NS00077,Calcium bisulphite,calcium bisulphite,exact_or_alias,high
+NS00077,Calcium hydrogen sulphite,calcium hydrogen sulphite,exact_or_alias,high
+NS00078,228,228,exact_or_alias,high
+NS00078,22b,22b,ocr_candidate,low
+NS00078,E228,e228,exact_or_alias,high
+NS00078,E22b,e22b,ocr_candidate,low
+NS00078,INS228,ins228,exact_or_alias,high
+NS00078,INS22b,ins22b,ocr_candidate,low
+NS00078,IN5228,in5228,ocr_candidate,low
+NS00078,INS 228,ins 228,exact_or_alias,high
+NS00078,IN5 228,in5 228,ocr_candidate,low
+NS00078,INS 22b,ins 22b,ocr_candidate,low
+NS00078,Potassium bisulphite,potassium bisulphite,exact_or_alias,high
+NS00078,Potassium hydrogen sulphite,potassium hydrogen sulphite,exact_or_alias,high
+NS00079,200,200,exact_or_alias,high
+NS00079,2oo,2oo,ocr_candidate,low
+NS00079,E200,e200,exact_or_alias,high
+NS00079,E2oo,e2oo,ocr_candidate,low
+NS00079,INS200,ins200,exact_or_alias,high
+NS00079,INS2oo,ins2oo,ocr_candidate,low
+NS00079,IN5200,in5200,ocr_candidate,low
+NS00079,INS 200,ins 200,exact_or_alias,high
+NS00079,IN5 200,in5 200,ocr_candidate,low
+NS00079,INS 2oo,ins 2oo,ocr_candidate,low
+NS00079,Sorbic acid,sorbic acid,exact_or_alias,high
+NS00080,201,201,exact_or_alias,high
+NS00080,2o1,2o1,ocr_candidate,low
+NS00080,20l,20l,ocr_candidate,low
+NS00080,E201,e201,exact_or_alias,high
+NS00080,E2o1,e2o1,ocr_candidate,low
+NS00080,E20l,e20l,ocr_candidate,low
+NS00080,INS201,ins201,exact_or_alias,high
+NS00080,IN5201,in5201,ocr_candidate,low
+NS00080,INS20l,ins20l,ocr_candidate,low
+NS00080,INS2o1,ins2o1,ocr_candidate,low
+NS00080,INS 201,ins 201,exact_or_alias,high
+NS00080,IN5 201,in5 201,ocr_candidate,low
+NS00080,INS 20l,ins 20l,ocr_candidate,low
+NS00080,INS 2o1,ins 2o1,ocr_candidate,low
+NS00080,Sodium sorbate,sodium sorbate,exact_or_alias,high
+NS00081,202,202,exact_or_alias,high
+NS00081,2o2,2o2,ocr_candidate,low
+NS00081,E202,e202,exact_or_alias,high
+NS00081,E2o2,e2o2,ocr_candidate,low
+NS00081,INS202,ins202,exact_or_alias,high
+NS00081,IN5202,in5202,ocr_candidate,low
+NS00081,INS2o2,ins2o2,ocr_candidate,low
+NS00081,INS 202,ins 202,exact_or_alias,high
+NS00081,IN5 202,in5 202,ocr_candidate,low
+NS00081,INS 2o2,ins 2o2,ocr_candidate,low
+NS00081,Potassium sorbate,potassium sorbate,exact_or_alias,high
+NS00082,203,203,exact_or_alias,high
+NS00082,2o3,2o3,ocr_candidate,low
+NS00082,E203,e203,exact_or_alias,high
+NS00082,E2o3,e2o3,ocr_candidate,low
+NS00082,INS203,ins203,exact_or_alias,high
+NS00082,IN5203,in5203,ocr_candidate,low
+NS00082,INS2o3,ins2o3,ocr_candidate,low
+NS00082,INS 203,ins 203,exact_or_alias,high
+NS00082,IN5 203,in5 203,ocr_candidate,low
+NS00082,INS 2o3,ins 2o3,ocr_candidate,low
+NS00082,Calcium sorbate,calcium sorbate,exact_or_alias,high
+NS00083,210,210,exact_or_alias,high
+NS00083,21o,21o,ocr_candidate,low
+NS00083,2l0,2l0,ocr_candidate,low
+NS00083,E210,e210,exact_or_alias,high
+NS00083,E21o,e21o,ocr_candidate,low
+NS00083,E2l0,e2l0,ocr_candidate,low
+NS00083,INS210,ins210,exact_or_alias,high
+NS00083,INS2l0,ins2l0,ocr_candidate,low
+NS00083,INS21o,ins21o,ocr_candidate,low
+NS00083,IN5210,in5210,ocr_candidate,low
+NS00083,INS 210,ins 210,exact_or_alias,high
+NS00083,INS 21o,ins 21o,ocr_candidate,low
+NS00083,IN5 210,in5 210,ocr_candidate,low
+NS00083,INS 2l0,ins 2l0,ocr_candidate,low
+NS00083,Benzoic acid,benzoic acid,exact_or_alias,high
+NS00084,211,211,exact_or_alias,high
+NS00084,2ll,2ll,ocr_candidate,low
+NS00084,E211,e211,exact_or_alias,high
+NS00084,E2ll,e2ll,ocr_candidate,low
+NS00084,INS211,ins211,exact_or_alias,high
+NS00084,IN5211,in5211,ocr_candidate,low
+NS00084,INS2ll,ins2ll,ocr_candidate,low
+NS00084,INS 211,ins 211,exact_or_alias,high
+NS00084,IN5 211,in5 211,ocr_candidate,low
+NS00084,INS 2ll,ins 2ll,ocr_candidate,low
+NS00084,Sodium benzoate,sodium benzoate,exact_or_alias,high
+NS00085,212,212,exact_or_alias,high
+NS00085,2l2,2l2,ocr_candidate,low
+NS00085,E212,e212,exact_or_alias,high
+NS00085,E2l2,e2l2,ocr_candidate,low
+NS00085,INS212,ins212,exact_or_alias,high
+NS00085,IN5212,in5212,ocr_candidate,low
+NS00085,INS2l2,ins2l2,ocr_candidate,low
+NS00085,INS 212,ins 212,exact_or_alias,high
+NS00085,INS 2l2,ins 2l2,ocr_candidate,low
+NS00085,IN5 212,in5 212,ocr_candidate,low
+NS00085,Potassium benzoate,potassium benzoate,exact_or_alias,high
+NS00086,213,213,exact_or_alias,high
+NS00086,2l3,2l3,ocr_candidate,low
+NS00086,E213,e213,exact_or_alias,high
+NS00086,E2l3,e2l3,ocr_candidate,low
+NS00086,INS213,ins213,exact_or_alias,high
+NS00086,INS2l3,ins2l3,ocr_candidate,low
+NS00086,IN5213,in5213,ocr_candidate,low
+NS00086,INS 213,ins 213,exact_or_alias,high
+NS00086,IN5 213,in5 213,ocr_candidate,low
+NS00086,INS 2l3,ins 2l3,ocr_candidate,low
+NS00086,Calcium benzoate,calcium benzoate,exact_or_alias,high
+NS00087,218,218,exact_or_alias,high
+NS00087,2l8,2l8,ocr_candidate,low
+NS00087,21b,21b,ocr_candidate,low
+NS00087,E218,e218,exact_or_alias,high
+NS00087,E2l8,e2l8,ocr_candidate,low
+NS00087,E21b,e21b,ocr_candidate,low
+NS00087,INS218,ins218,exact_or_alias,high
+NS00087,IN5218,in5218,ocr_candidate,low
+NS00087,INS2l8,ins2l8,ocr_candidate,low
+NS00087,INS21b,ins21b,ocr_candidate,low
+NS00087,INS 218,ins 218,exact_or_alias,high
+NS00087,IN5 218,in5 218,ocr_candidate,low
+NS00087,INS 2l8,ins 2l8,ocr_candidate,low
+NS00087,INS 21b,ins 21b,ocr_candidate,low
+NS00087,Methyl paraben,methyl paraben,exact_or_alias,high
+NS00087,Methyl p-hydroxybenzoate,methyl p-hydroxybenzoate,exact_or_alias,high
+NS00088,214,214,exact_or_alias,high
+NS00088,2l4,2l4,ocr_candidate,low
+NS00088,E214,e214,exact_or_alias,high
+NS00088,E2l4,e2l4,ocr_candidate,low
+NS00088,INS214,ins214,exact_or_alias,high
+NS00088,IN5214,in5214,ocr_candidate,low
+NS00088,INS2l4,ins2l4,ocr_candidate,low
+NS00088,INS 214,ins 214,exact_or_alias,high
+NS00088,INS 2l4,ins 2l4,ocr_candidate,low
+NS00088,IN5 214,in5 214,ocr_candidate,low
+NS00088,Ethyl paraben,ethyl paraben,exact_or_alias,high
+NS00088,Ethyl p-hydroxybenzoate,ethyl p-hydroxybenzoate,exact_or_alias,high
+NS00089,216,216,exact_or_alias,high
+NS00089,2l6,2l6,ocr_candidate,low
+NS00089,E216,e216,exact_or_alias,high
+NS00089,E2l6,e2l6,ocr_candidate,low
+NS00089,INS216,ins216,exact_or_alias,high
+NS00089,IN5216,in5216,ocr_candidate,low
+NS00089,INS2l6,ins2l6,ocr_candidate,low
+NS00089,INS 216,ins 216,exact_or_alias,high
+NS00089,INS 2l6,ins 2l6,ocr_candidate,low
+NS00089,IN5 216,in5 216,ocr_candidate,low
+NS00089,Propyl paraben,propyl paraben,exact_or_alias,high
+NS00089,Propyl p-hydroxybenzoate,propyl p-hydroxybenzoate,exact_or_alias,high
+NS00090,234,234,exact_or_alias,high
+NS00090,E234,e234,exact_or_alias,high
+NS00090,Nisin,nisin,exact_or_alias,high
+NS00090,INS234,ins234,exact_or_alias,high
+NS00090,IN5234,in5234,ocr_candidate,low
+NS00090,INS 234,ins 234,exact_or_alias,high
+NS00090,IN5 234,in5 234,ocr_candidate,low
+NS00091,235,235,exact_or_alias,high
+NS00091,23s,23s,ocr_candidate,low
+NS00091,E235,e235,exact_or_alias,high
+NS00091,E23s,e23s,ocr_candidate,low
+NS00091,INS235,ins235,exact_or_alias,high
+NS00091,IN5235,in5235,ocr_candidate,low
+NS00091,INS23s,ins23s,ocr_candidate,low
+NS00091,INS 235,ins 235,exact_or_alias,high
+NS00091,INS 23s,ins 23s,ocr_candidate,low
+NS00091,IN5 235,in5 235,ocr_candidate,low
+NS00091,Natamycin,natamycin,exact_or_alias,high
+NS00091,Pimaricin,pimaricin,exact_or_alias,high
+NS00092,242,242,exact_or_alias,high
+NS00092,DMDC,dmdc,exact_or_alias,high
+NS00092,E242,e242,exact_or_alias,high
+NS00092,INS242,ins242,exact_or_alias,high
+NS00092,IN5242,in5242,ocr_candidate,low
+NS00092,INS 242,ins 242,exact_or_alias,high
+NS00092,IN5 242,in5 242,ocr_candidate,low
+NS00092,Dimethyl dicarbonate,dimethyl dicarbonate,exact_or_alias,high
+NS00093,261,261,exact_or_alias,high
+NS00093,26l,26l,ocr_candidate,low
+NS00093,E261,e261,exact_or_alias,high
+NS00093,E26l,e26l,ocr_candidate,low
+NS00093,INS261,ins261,exact_or_alias,high
+NS00093,IN5261,in5261,ocr_candidate,low
+NS00093,INS26l,ins26l,ocr_candidate,low
+NS00093,INS 261,ins 261,exact_or_alias,high
+NS00093,IN5 261,in5 261,ocr_candidate,low
+NS00093,INS 26l,ins 26l,ocr_candidate,low
+NS00093,Potassium acetate,potassium acetate,exact_or_alias,high
+NS00094,262,262,exact_or_alias,high
+NS00094,E262,e262,exact_or_alias,high
+NS00094,INS262,ins262,exact_or_alias,high
+NS00094,IN5262,in5262,ocr_candidate,low
+NS00094,INS 262,ins 262,exact_or_alias,high
+NS00094,IN5 262,in5 262,ocr_candidate,low
+NS00094,Sodium acetate,sodium acetate,exact_or_alias,high
+NS00094,Sodium diacetate,sodium diacetate,exact_or_alias,high
+NS00095,263,263,exact_or_alias,high
+NS00095,E263,e263,exact_or_alias,high
+NS00095,INS263,ins263,exact_or_alias,high
+NS00095,IN5263,in5263,ocr_candidate,low
+NS00095,INS 263,ins 263,exact_or_alias,high
+NS00095,IN5 263,in5 263,ocr_candidate,low
+NS00095,Calcium acetate,calcium acetate,exact_or_alias,high
+NS00096,280,280,exact_or_alias,high
+NS00096,28o,28o,ocr_candidate,low
+NS00096,2b0,2b0,ocr_candidate,low
+NS00096,E280,e280,exact_or_alias,high
+NS00096,E28o,e28o,ocr_candidate,low
+NS00096,E2b0,e2b0,ocr_candidate,low
+NS00096,INS280,ins280,exact_or_alias,high
+NS00096,INS28o,ins28o,ocr_candidate,low
+NS00096,IN5280,in5280,ocr_candidate,low
+NS00096,INS2b0,ins2b0,ocr_candidate,low
+NS00096,INS 280,ins 280,exact_or_alias,high
+NS00096,INS 28o,ins 28o,ocr_candidate,low
+NS00096,INS 2b0,ins 2b0,ocr_candidate,low
+NS00096,IN5 280,in5 280,ocr_candidate,low
+NS00096,Propanoic acid,propanoic acid,exact_or_alias,high
+NS00096,Propionic acid,propionic acid,exact_or_alias,high
+NS00097,281,281,exact_or_alias,high
+NS00097,28l,28l,ocr_candidate,low
+NS00097,2b1,2b1,ocr_candidate,low
+NS00097,E281,e281,exact_or_alias,high
+NS00097,E2b1,e2b1,ocr_candidate,low
+NS00097,E28l,e28l,ocr_candidate,low
+NS00097,INS281,ins281,exact_or_alias,high
+NS00097,IN5281,in5281,ocr_candidate,low
+NS00097,INS28l,ins28l,ocr_candidate,low
+NS00097,INS2b1,ins2b1,ocr_candidate,low
+NS00097,INS 281,ins 281,exact_or_alias,high
+NS00097,IN5 281,in5 281,ocr_candidate,low
+NS00097,INS 28l,ins 28l,ocr_candidate,low
+NS00097,INS 2b1,ins 2b1,ocr_candidate,low
+NS00097,Sodium propionate,sodium propionate,exact_or_alias,high
+NS00098,282,282,exact_or_alias,high
+NS00098,2b2,2b2,ocr_candidate,low
+NS00098,E282,e282,exact_or_alias,high
+NS00098,E2b2,e2b2,ocr_candidate,low
+NS00098,INS282,ins282,exact_or_alias,high
+NS00098,INS2b2,ins2b2,ocr_candidate,low
+NS00098,IN5282,in5282,ocr_candidate,low
+NS00098,INS 282,ins 282,exact_or_alias,high
+NS00098,IN5 282,in5 282,ocr_candidate,low
+NS00098,INS 2b2,ins 2b2,ocr_candidate,low
+NS00098,Calcium propionate,calcium propionate,exact_or_alias,high
+NS00099,283,283,exact_or_alias,high
+NS00099,2b3,2b3,ocr_candidate,low
+NS00099,E283,e283,exact_or_alias,high
+NS00099,E2b3,e2b3,ocr_candidate,low
+NS00099,INS283,ins283,exact_or_alias,high
+NS00099,IN5283,in5283,ocr_candidate,low
+NS00099,INS2b3,ins2b3,ocr_candidate,low
+NS00099,INS 283,ins 283,exact_or_alias,high
+NS00099,INS 2b3,ins 2b3,ocr_candidate,low
+NS00099,IN5 283,in5 283,ocr_candidate,low
+NS00099,Potassium propionate,potassium propionate,exact_or_alias,high
+NS00100,461,461,exact_or_alias,high
+NS00100,46l,46l,ocr_candidate,low
+NS00100,E461,e461,exact_or_alias,high
+NS00100,E46l,e46l,ocr_candidate,low
+NS00100,INS461,ins461,exact_or_alias,high
+NS00100,INS46l,ins46l,ocr_candidate,low
+NS00100,IN5461,in5461,ocr_candidate,low
+NS00100,INS 461,ins 461,exact_or_alias,high
+NS00100,IN5 461,in5 461,ocr_candidate,low
+NS00100,INS 46l,ins 46l,ocr_candidate,low
+NS00100,Methyl cellulose,methyl cellulose,exact_or_alias,high
+NS00101,462,462,exact_or_alias,high
+NS00101,E462,e462,exact_or_alias,high
+NS00101,INS462,ins462,exact_or_alias,high
+NS00101,IN5462,in5462,ocr_candidate,low
+NS00101,INS 462,ins 462,exact_or_alias,high
+NS00101,IN5 462,in5 462,ocr_candidate,low
+NS00101,Ethyl cellulose,ethyl cellulose,exact_or_alias,high
+NS00102,463,463,exact_or_alias,high
+NS00102,E463,e463,exact_or_alias,high
+NS00102,INS463,ins463,exact_or_alias,high
+NS00102,IN5463,in5463,ocr_candidate,low
+NS00102,INS 463,ins 463,exact_or_alias,high
+NS00102,IN5 463,in5 463,ocr_candidate,low
+NS00102,Hydroxypropyl cellulose,hydroxypropyl cellulose,exact_or_alias,high
+NS00103,464,464,exact_or_alias,high
+NS00103,E464,e464,exact_or_alias,high
+NS00103,HPMC,hpmc,exact_or_alias,high
+NS00103,INS464,ins464,exact_or_alias,high
+NS00103,IN5464,in5464,ocr_candidate,low
+NS00103,INS 464,ins 464,exact_or_alias,high
+NS00103,IN5 464,in5 464,ocr_candidate,low
+NS00103,hypromellose,hypromellose,exact_or_alias,high
+NS00103,Hydroxypropyl methyl cellulose,hydroxypropyl methyl cellulose,exact_or_alias,high
+NS00104,465,465,exact_or_alias,high
+NS00104,46s,46s,ocr_candidate,low
+NS00104,E465,e465,exact_or_alias,high
+NS00104,E46s,e46s,ocr_candidate,low
+NS00104,INS465,ins465,exact_or_alias,high
+NS00104,INS46s,ins46s,ocr_candidate,low
+NS00104,IN5465,in5465,ocr_candidate,low
+NS00104,INS 465,ins 465,exact_or_alias,high
+NS00104,INS 46s,ins 46s,ocr_candidate,low
+NS00104,IN5 465,in5 465,ocr_candidate,low
+NS00104,Ethyl methyl cellulose,ethyl methyl cellulose,exact_or_alias,high
+NS00105,466,466,exact_or_alias,high
+NS00105,CMC,cmc,exact_or_alias,high
+NS00105,E466,e466,exact_or_alias,high
+NS00105,INS466,ins466,exact_or_alias,high
+NS00105,IN5466,in5466,ocr_candidate,low
+NS00105,INS 466,ins 466,exact_or_alias,high
+NS00105,IN5 466,in5 466,ocr_candidate,low
+NS00105,Carboxymethyl cellulose,carboxymethyl cellulose,exact_or_alias,high
+NS00105,sodium carboxymethyl cellulose,sodium carboxymethyl cellulose,exact_or_alias,high
+NS00106,469,469,exact_or_alias,high
+NS00106,E469,e469,exact_or_alias,high
+NS00106,INS469,ins469,exact_or_alias,high
+NS00106,IN5469,in5469,ocr_candidate,low
+NS00106,INS 469,ins 469,exact_or_alias,high
+NS00106,IN5 469,in5 469,ocr_candidate,low
+NS00106,Enzymatically hydrolysed carboxymethyl cellulose,enzymatically hydrolysed carboxymethyl cellulose,exact_or_alias,high
+NS00107,412,412,exact_or_alias,high
+NS00107,4l2,4l2,ocr_candidate,low
+NS00107,E412,e412,exact_or_alias,high
+NS00107,E4l2,e4l2,ocr_candidate,low
+NS00107,Guar,guar,exact_or_alias,high
+NS00107,INS412,ins412,exact_or_alias,high
+NS00107,INS4l2,ins4l2,ocr_candidate,low
+NS00107,IN5412,in5412,ocr_candidate,low
+NS00107,INS 412,ins 412,exact_or_alias,high
+NS00107,INS 4l2,ins 4l2,ocr_candidate,low
+NS00107,IN5 412,in5 412,ocr_candidate,low
+NS00107,Guar gum,guar gum,exact_or_alias,high
+NS00107,guar flour,guar flour,exact_or_alias,high
+NS00108,410,410,exact_or_alias,high
+NS00108,41o,41o,ocr_candidate,low
+NS00108,4l0,4l0,ocr_candidate,low
+NS00108,E410,e410,exact_or_alias,high
+NS00108,E41o,e41o,ocr_candidate,low
+NS00108,E4l0,e4l0,ocr_candidate,low
+NS00108,INS410,ins410,exact_or_alias,high
+NS00108,IN5410,in5410,ocr_candidate,low
+NS00108,INS41o,ins41o,ocr_candidate,low
+NS00108,INS4l0,ins4l0,ocr_candidate,low
+NS00108,INS 410,ins 410,exact_or_alias,high
+NS00108,INS 41o,ins 41o,ocr_candidate,low
+NS00108,INS 4l0,ins 4l0,ocr_candidate,low
+NS00108,IN5 410,in5 410,ocr_candidate,low
+NS00108,Carob bean gum,carob bean gum,exact_or_alias,high
+NS00108,Locust bean gum,locust bean gum,exact_or_alias,high
+NS00109,414,414,exact_or_alias,high
+NS00109,4l4,4l4,ocr_candidate,low
+NS00109,E414,e414,exact_or_alias,high
+NS00109,E4l4,e4l4,ocr_candidate,low
+NS00109,INS414,ins414,exact_or_alias,high
+NS00109,INS4l4,ins4l4,ocr_candidate,low
+NS00109,IN5414,in5414,ocr_candidate,low
+NS00109,INS 414,ins 414,exact_or_alias,high
+NS00109,INS 4l4,ins 4l4,ocr_candidate,low
+NS00109,IN5 414,in5 414,ocr_candidate,low
+NS00109,Acacia gum,acacia gum,exact_or_alias,high
+NS00109,gum acacia,gum acacia,exact_or_alias,high
+NS00109,Gum arabic,gum arabic,exact_or_alias,high
+NS00110,415,415,exact_or_alias,high
+NS00110,41s,41s,ocr_candidate,low
+NS00110,4l5,4l5,ocr_candidate,low
+NS00110,E415,e415,exact_or_alias,high
+NS00110,E4l5,e4l5,ocr_candidate,low
+NS00110,E41s,e41s,ocr_candidate,low
+NS00110,INS415,ins415,exact_or_alias,high
+NS00110,INS41s,ins41s,ocr_candidate,low
+NS00110,INS4l5,ins4l5,ocr_candidate,low
+NS00110,IN5415,in5415,ocr_candidate,low
+NS00110,INS 415,ins 415,exact_or_alias,high
+NS00110,INS 41s,ins 41s,ocr_candidate,low
+NS00110,INS 4l5,ins 4l5,ocr_candidate,low
+NS00110,IN5 415,in5 415,ocr_candidate,low
+NS00110,Xanthan,xanthan,exact_or_alias,high
+NS00110,Xanthan gum,xanthan gum,exact_or_alias,high
+NS00111,407,407,exact_or_alias,high
+NS00111,4o7,4o7,ocr_candidate,low
+NS00111,E407,e407,exact_or_alias,high
+NS00111,E4o7,e4o7,ocr_candidate,low
+NS00111,INS407,ins407,exact_or_alias,high
+NS00111,INS4o7,ins4o7,ocr_candidate,low
+NS00111,IN5407,in5407,ocr_candidate,low
+NS00111,INS 407,ins 407,exact_or_alias,high
+NS00111,INS 4o7,ins 4o7,ocr_candidate,low
+NS00111,IN5 407,in5 407,ocr_candidate,low
+NS00111,Carrageenan,carrageenan,exact_or_alias,high
+NS00112,PES,pes,exact_or_alias,high
+NS00112,407a,407a,exact_or_alias,high
+NS00112,4o7a,4o7a,ocr_candidate,low
+NS00112,E407a,e407a,exact_or_alias,high
+NS00112,E4o7a,e4o7a,ocr_candidate,low
+NS00112,INS407a,ins407a,exact_or_alias,high
+NS00112,IN5407a,in5407a,ocr_candidate,low
+NS00112,INS4o7a,ins4o7a,ocr_candidate,low
+NS00112,INS 407a,ins 407a,exact_or_alias,high
+NS00112,IN5 407a,in5 407a,ocr_candidate,low
+NS00112,INS 4o7a,ins 4o7a,ocr_candidate,low
+NS00112,Processed eucheuma seaweed,processed eucheuma seaweed,exact_or_alias,high
+NS00113,406,406,exact_or_alias,high
+NS00113,4o6,4o6,ocr_candidate,low
+NS00113,Agar,agar,exact_or_alias,high
+NS00113,E406,e406,exact_or_alias,high
+NS00113,E4o6,e4o6,ocr_candidate,low
+NS00113,INS406,ins406,exact_or_alias,high
+NS00113,INS4o6,ins4o6,ocr_candidate,low
+NS00113,IN5406,in5406,ocr_candidate,low
+NS00113,INS 406,ins 406,exact_or_alias,high
+NS00113,IN5 406,in5 406,ocr_candidate,low
+NS00113,INS 4o6,ins 4o6,ocr_candidate,low
+NS00113,Agar-agar,agar-agar,exact_or_alias,high
+NS00114,440,440,exact_or_alias,high
+NS00114,44o,44o,ocr_candidate,low
+NS00114,E440,e440,exact_or_alias,high
+NS00114,E44o,e44o,ocr_candidate,low
+NS00114,INS440,ins440,exact_or_alias,high
+NS00114,IN5440,in5440,ocr_candidate,low
+NS00114,INS44o,ins44o,ocr_candidate,low
+NS00114,Pectin,pectin,exact_or_alias,high
+NS00114,INS 440,ins 440,exact_or_alias,high
+NS00114,INS 44o,ins 44o,ocr_candidate,low
+NS00114,IN5 440,in5 440,ocr_candidate,low
+NS00114,Pectins,pectins,exact_or_alias,high
+NS00114,amidated pectin,amidated pectin,exact_or_alias,high
+NS00115,441,441,exact_or_alias,high
+NS00115,44l,44l,ocr_candidate,low
+NS00115,E441,e441,exact_or_alias,high
+NS00115,E44l,e44l,ocr_candidate,low
+NS00115,INS441,ins441,exact_or_alias,high
+NS00115,IN5441,in5441,ocr_candidate,low
+NS00115,INS44l,ins44l,ocr_candidate,low
+NS00115,Gelatin,gelatin,exact_or_alias,high
+NS00115,INS 441,ins 441,exact_or_alias,high
+NS00115,INS 44l,ins 44l,ocr_candidate,low
+NS00115,IN5 441,in5 441,ocr_candidate,low
+NS00115,Gelatine,gelatine,exact_or_alias,high
+NS00116,401,401,exact_or_alias,high
+NS00116,40l,40l,ocr_candidate,low
+NS00116,4o1,4o1,ocr_candidate,low
+NS00116,E401,e401,exact_or_alias,high
+NS00116,E4o1,e4o1,ocr_candidate,low
+NS00116,E40l,e40l,ocr_candidate,low
+NS00116,INS401,ins401,exact_or_alias,high
+NS00116,IN5401,in5401,ocr_candidate,low
+NS00116,INS40l,ins40l,ocr_candidate,low
+NS00116,INS4o1,ins4o1,ocr_candidate,low
+NS00116,INS 401,ins 401,exact_or_alias,high
+NS00116,IN5 401,in5 401,ocr_candidate,low
+NS00116,INS 4o1,ins 4o1,ocr_candidate,low
+NS00116,INS 40l,ins 40l,ocr_candidate,low
+NS00116,Alginate,alginate,exact_or_alias,high
+NS00116,Sodium alginate,sodium alginate,exact_or_alias,high
+NS00117,402,402,exact_or_alias,high
+NS00117,4o2,4o2,ocr_candidate,low
+NS00117,E402,e402,exact_or_alias,high
+NS00117,E4o2,e4o2,ocr_candidate,low
+NS00117,INS402,ins402,exact_or_alias,high
+NS00117,IN5402,in5402,ocr_candidate,low
+NS00117,INS4o2,ins4o2,ocr_candidate,low
+NS00117,INS 402,ins 402,exact_or_alias,high
+NS00117,INS 4o2,ins 4o2,ocr_candidate,low
+NS00117,IN5 402,in5 402,ocr_candidate,low
+NS00117,Potassium alginate,potassium alginate,exact_or_alias,high
+NS00118,403,403,exact_or_alias,high
+NS00118,4o3,4o3,ocr_candidate,low
+NS00118,E403,e403,exact_or_alias,high
+NS00118,E4o3,e4o3,ocr_candidate,low
+NS00118,INS403,ins403,exact_or_alias,high
+NS00118,INS4o3,ins4o3,ocr_candidate,low
+NS00118,IN5403,in5403,ocr_candidate,low
+NS00118,INS 403,ins 403,exact_or_alias,high
+NS00118,INS 4o3,ins 4o3,ocr_candidate,low
+NS00118,IN5 403,in5 403,ocr_candidate,low
+NS00118,Ammonium alginate,ammonium alginate,exact_or_alias,high
+NS00119,404,404,exact_or_alias,high
+NS00119,4o4,4o4,ocr_candidate,low
+NS00119,E404,e404,exact_or_alias,high
+NS00119,E4o4,e4o4,ocr_candidate,low
+NS00119,INS404,ins404,exact_or_alias,high
+NS00119,INS4o4,ins4o4,ocr_candidate,low
+NS00119,IN5404,in5404,ocr_candidate,low
+NS00119,INS 404,ins 404,exact_or_alias,high
+NS00119,INS 4o4,ins 4o4,ocr_candidate,low
+NS00119,IN5 404,in5 404,ocr_candidate,low
+NS00119,Calcium alginate,calcium alginate,exact_or_alias,high
+NS00120,405,405,exact_or_alias,high
+NS00120,4o5,4o5,ocr_candidate,low
+NS00120,40s,40s,ocr_candidate,low
+NS00120,PGA,pga,exact_or_alias,high
+NS00120,E405,e405,exact_or_alias,high
+NS00120,E4o5,e4o5,ocr_candidate,low
+NS00120,E40s,e40s,ocr_candidate,low
+NS00120,INS405,ins405,exact_or_alias,high
+NS00120,INS40s,ins40s,ocr_candidate,low
+NS00120,INS4o5,ins4o5,ocr_candidate,low
+NS00120,IN5405,in5405,ocr_candidate,low
+NS00120,INS 405,ins 405,exact_or_alias,high
+NS00120,INS 40s,ins 40s,ocr_candidate,low
+NS00120,IN5 405,in5 405,ocr_candidate,low
+NS00120,INS 4o5,ins 4o5,ocr_candidate,low
+NS00120,Propylene glycol alginate,propylene glycol alginate,exact_or_alias,high
+NS00121,418,418,exact_or_alias,high
+NS00121,41b,41b,ocr_candidate,low
+NS00121,4l8,4l8,ocr_candidate,low
+NS00121,E418,e418,exact_or_alias,high
+NS00121,E4l8,e4l8,ocr_candidate,low
+NS00121,E41b,e41b,ocr_candidate,low
+NS00121,Gellan,gellan,exact_or_alias,high
+NS00121,INS418,ins418,exact_or_alias,high
+NS00121,INS41b,ins41b,ocr_candidate,low
+NS00121,IN5418,in5418,ocr_candidate,low
+NS00121,INS4l8,ins4l8,ocr_candidate,low
+NS00121,INS 418,ins 418,exact_or_alias,high
+NS00121,INS 4l8,ins 4l8,ocr_candidate,low
+NS00121,INS 41b,ins 41b,ocr_candidate,low
+NS00121,IN5 418,in5 418,ocr_candidate,low
+NS00121,Gellan gum,gellan gum,exact_or_alias,high
+NS00122,425,425,exact_or_alias,high
+NS00122,42s,42s,ocr_candidate,low
+NS00122,E425,e425,exact_or_alias,high
+NS00122,E42s,e42s,ocr_candidate,low
+NS00122,INS425,ins425,exact_or_alias,high
+NS00122,INS42s,ins42s,ocr_candidate,low
+NS00122,IN5425,in5425,ocr_candidate,low
+NS00122,INS 425,ins 425,exact_or_alias,high
+NS00122,INS 42s,ins 42s,ocr_candidate,low
+NS00122,IN5 425,in5 425,ocr_candidate,low
+NS00122,Konjac gum,konjac gum,exact_or_alias,high
+NS00122,Konjac glucomannan,konjac glucomannan,exact_or_alias,high
+NS00123,460,460,exact_or_alias,high
+NS00123,46o,46o,ocr_candidate,low
+NS00123,E460,e460,exact_or_alias,high
+NS00123,E46o,e46o,ocr_candidate,low
+NS00123,INS460,ins460,exact_or_alias,high
+NS00123,INS46o,ins46o,ocr_candidate,low
+NS00123,IN5460,in5460,ocr_candidate,low
+NS00123,INS 460,ins 460,exact_or_alias,high
+NS00123,IN5 460,in5 460,ocr_candidate,low
+NS00123,INS 46o,ins 46o,ocr_candidate,low
+NS00123,Cellulose,cellulose,exact_or_alias,high
+NS00123,powdered cellulose,powdered cellulose,exact_or_alias,high
+NS00123,Microcrystalline cellulose,microcrystalline cellulose,exact_or_alias,high
+NS00124,1400,1400,exact_or_alias,high
+NS00124,l400,l400,ocr_candidate,low
+NS00124,14oo,14oo,ocr_candidate,low
+NS00124,E1400,e1400,exact_or_alias,high
+NS00124,E14oo,e14oo,ocr_candidate,low
+NS00124,El400,el400,ocr_candidate,low
+NS00124,Dextrin,dextrin,exact_or_alias,high
+NS00124,INS1400,ins1400,exact_or_alias,high
+NS00124,INS14oo,ins14oo,ocr_candidate,low
+NS00124,IN51400,in51400,ocr_candidate,low
+NS00124,INSl400,insl400,ocr_candidate,low
+NS00124,Dextrins,dextrins,exact_or_alias,high
+NS00124,INS 1400,ins 1400,exact_or_alias,high
+NS00124,INS l400,ins l400,ocr_candidate,low
+NS00124,INS 14oo,ins 14oo,ocr_candidate,low
+NS00124,IN5 1400,in5 1400,ocr_candidate,low
+NS00125,1404,1404,exact_or_alias,high
+NS00125,14o4,14o4,ocr_candidate,low
+NS00125,l404,l404,ocr_candidate,low
+NS00125,E1404,e1404,exact_or_alias,high
+NS00125,E14o4,e14o4,ocr_candidate,low
+NS00125,El404,el404,ocr_candidate,low
+NS00125,INS1404,ins1404,exact_or_alias,high
+NS00125,INSl404,insl404,ocr_candidate,low
+NS00125,IN51404,in51404,ocr_candidate,low
+NS00125,INS14o4,ins14o4,ocr_candidate,low
+NS00125,INS 1404,ins 1404,exact_or_alias,high
+NS00125,IN5 1404,in5 1404,ocr_candidate,low
+NS00125,INS l404,ins l404,ocr_candidate,low
+NS00125,INS 14o4,ins 14o4,ocr_candidate,low
+NS00125,Modified starch,modified starch,exact_or_alias,high
+NS00125,Oxidised starch,oxidised starch,exact_or_alias,high
+NS00126,1422,1422,exact_or_alias,high
+NS00126,l422,l422,ocr_candidate,low
+NS00126,E1422,e1422,exact_or_alias,high
+NS00126,El422,el422,ocr_candidate,low
+NS00126,INS1422,ins1422,exact_or_alias,high
+NS00126,IN51422,in51422,ocr_candidate,low
+NS00126,INSl422,insl422,ocr_candidate,low
+NS00126,INS 1422,ins 1422,exact_or_alias,high
+NS00126,INS l422,ins l422,ocr_candidate,low
+NS00126,IN5 1422,in5 1422,ocr_candidate,low
+NS00126,Acetylated distarch adipate,acetylated distarch adipate,exact_or_alias,high
+NS00127,1442,1442,exact_or_alias,high
+NS00127,l442,l442,ocr_candidate,low
+NS00127,E1442,e1442,exact_or_alias,high
+NS00127,El442,el442,ocr_candidate,low
+NS00127,INS1442,ins1442,exact_or_alias,high
+NS00127,IN51442,in51442,ocr_candidate,low
+NS00127,INSl442,insl442,ocr_candidate,low
+NS00127,INS 1442,ins 1442,exact_or_alias,high
+NS00127,INS l442,ins l442,ocr_candidate,low
+NS00127,IN5 1442,in5 1442,ocr_candidate,low
+NS00127,Hydroxypropyl distarch phosphate,hydroxypropyl distarch phosphate,exact_or_alias,high
+NS00128,1412,1412,exact_or_alias,high
+NS00128,l4l2,l4l2,ocr_candidate,low
+NS00128,E1412,e1412,exact_or_alias,high
+NS00128,El4l2,el4l2,ocr_candidate,low
+NS00128,INS1412,ins1412,exact_or_alias,high
+NS00128,INSl4l2,insl4l2,ocr_candidate,low
+NS00128,IN51412,in51412,ocr_candidate,low
+NS00128,INS 1412,ins 1412,exact_or_alias,high
+NS00128,IN5 1412,in5 1412,ocr_candidate,low
+NS00128,INS l4l2,ins l4l2,ocr_candidate,low
+NS00128,Distarch phosphate,distarch phosphate,exact_or_alias,high
+NS00129,1414,1414,exact_or_alias,high
+NS00129,l4l4,l4l4,ocr_candidate,low
+NS00129,E1414,e1414,exact_or_alias,high
+NS00129,El4l4,el4l4,ocr_candidate,low
+NS00129,INS1414,ins1414,exact_or_alias,high
+NS00129,INSl4l4,insl4l4,ocr_candidate,low
+NS00129,IN51414,in51414,ocr_candidate,low
+NS00129,INS 1414,ins 1414,exact_or_alias,high
+NS00129,INS l4l4,ins l4l4,ocr_candidate,low
+NS00129,IN5 1414,in5 1414,ocr_candidate,low
+NS00129,Acetylated distarch phosphate,acetylated distarch phosphate,exact_or_alias,high
+NS00130,1450,1450,exact_or_alias,high
+NS00130,l450,l450,ocr_candidate,low
+NS00130,14s0,14s0,ocr_candidate,low
+NS00130,145o,145o,ocr_candidate,low
+NS00130,E1450,e1450,exact_or_alias,high
+NS00130,El450,el450,ocr_candidate,low
+NS00130,E145o,e145o,ocr_candidate,low
+NS00130,E14s0,e14s0,ocr_candidate,low
+NS00130,INS1450,ins1450,exact_or_alias,high
+NS00130,IN51450,in51450,ocr_candidate,low
+NS00130,INSl450,insl450,ocr_candidate,low
+NS00130,INS14s0,ins14s0,ocr_candidate,low
+NS00130,INS145o,ins145o,ocr_candidate,low
+NS00130,INS 1450,ins 1450,exact_or_alias,high
+NS00130,IN5 1450,in5 1450,ocr_candidate,low
+NS00130,INS 145o,ins 145o,ocr_candidate,low
+NS00130,INS l450,ins l450,ocr_candidate,low
+NS00130,INS 14s0,ins 14s0,ocr_candidate,low
+NS00130,Sodium carboxymethyl starch,sodium carboxymethyl starch,exact_or_alias,high
+NS00130,Starch sodium octenyl succinate?,starch sodium octenyl succinate,exact_or_alias,high
+NS00131,435,435,exact_or_alias,high
+NS00131,43s,43s,ocr_candidate,low
+NS00131,E435,e435,exact_or_alias,high
+NS00131,E43s,e43s,ocr_candidate,low
+NS00131,INS435,ins435,exact_or_alias,high
+NS00131,INS43s,ins43s,ocr_candidate,low
+NS00131,IN5435,in5435,ocr_candidate,low
+NS00131,INS 435,ins 435,exact_or_alias,high
+NS00131,INS 43s,ins 43s,ocr_candidate,low
+NS00131,IN5 435,in5 435,ocr_candidate,low
+NS00131,Polysorbate 60,polysorbate 60,exact_or_alias,high
+NS00131,Polyoxyethylene (20) sorbitan monostearate,polyoxyethylene 20 sorbitan monostearate,exact_or_alias,high
+NS00132,433,433,exact_or_alias,high
+NS00132,E433,e433,exact_or_alias,high
+NS00132,INS433,ins433,exact_or_alias,high
+NS00132,IN5433,in5433,ocr_candidate,low
+NS00132,INS 433,ins 433,exact_or_alias,high
+NS00132,IN5 433,in5 433,ocr_candidate,low
+NS00132,Tween 80,tween 80,exact_or_alias,high
+NS00132,Tween 8o,tween 8o,ocr_candidate,low
+NS00132,Tween b0,tween b0,ocr_candidate,low
+NS00132,Polysorbate 80,polysorbate 80,exact_or_alias,high
+NS00132,Polyoxyethylene (20) sorbitan monooleate,polyoxyethylene 20 sorbitan monooleate,exact_or_alias,high
+NS00133,432,432,exact_or_alias,high
+NS00133,E432,e432,exact_or_alias,high
+NS00133,INS432,ins432,exact_or_alias,high
+NS00133,IN5432,in5432,ocr_candidate,low
+NS00133,INS 432,ins 432,exact_or_alias,high
+NS00133,IN5 432,in5 432,ocr_candidate,low
+NS00133,Tween 20,tween 20,exact_or_alias,high
+NS00133,Tween 2o,tween 2o,ocr_candidate,low
+NS00133,Polysorbate 20,polysorbate 20,exact_or_alias,high
+NS00133,Polyoxyethylene (20) sorbitan monolaurate,polyoxyethylene 20 sorbitan monolaurate,exact_or_alias,high
+NS00134,491,491,exact_or_alias,high
+NS00134,49l,49l,ocr_candidate,low
+NS00134,E491,e491,exact_or_alias,high
+NS00134,E49l,e49l,ocr_candidate,low
+NS00134,INS491,ins491,exact_or_alias,high
+NS00134,INS49l,ins49l,ocr_candidate,low
+NS00134,IN5491,in5491,ocr_candidate,low
+NS00134,INS 491,ins 491,exact_or_alias,high
+NS00134,INS 49l,ins 49l,ocr_candidate,low
+NS00134,IN5 491,in5 491,ocr_candidate,low
+NS00134,Span 60,span 60,exact_or_alias,high
+NS00134,5pan 60,5pan 60,ocr_candidate,low
+NS00134,Span 6o,span 6o,ocr_candidate,low
+NS00134,Sorbitan monostearate,sorbitan monostearate,exact_or_alias,high
+NS00135,492,492,exact_or_alias,high
+NS00135,E492,e492,exact_or_alias,high
+NS00135,INS492,ins492,exact_or_alias,high
+NS00135,IN5492,in5492,ocr_candidate,low
+NS00135,INS 492,ins 492,exact_or_alias,high
+NS00135,IN5 492,in5 492,ocr_candidate,low
+NS00135,Span 65,span 65,exact_or_alias,high
+NS00135,Span 6s,span 6s,ocr_candidate,low
+NS00135,5pan 65,5pan 65,ocr_candidate,low
+NS00135,Sorbitan tristearate,sorbitan tristearate,exact_or_alias,high
+NS00136,494,494,exact_or_alias,high
+NS00136,E494,e494,exact_or_alias,high
+NS00136,INS494,ins494,exact_or_alias,high
+NS00136,IN5494,in5494,ocr_candidate,low
+NS00136,INS 494,ins 494,exact_or_alias,high
+NS00136,IN5 494,in5 494,ocr_candidate,low
+NS00136,Span 80,span 80,exact_or_alias,high
+NS00136,Span b0,span b0,ocr_candidate,low
+NS00136,Span 8o,span 8o,ocr_candidate,low
+NS00136,5pan 80,5pan 80,ocr_candidate,low
+NS00136,Sorbitan monooleate,sorbitan monooleate,exact_or_alias,high
+NS00137,473,473,exact_or_alias,high
+NS00137,E473,e473,exact_or_alias,high
+NS00137,INS473,ins473,exact_or_alias,high
+NS00137,IN5473,in5473,ocr_candidate,low
+NS00137,INS 473,ins 473,exact_or_alias,high
+NS00137,IN5 473,in5 473,ocr_candidate,low
+NS00137,Sucrose esters,sucrose esters,exact_or_alias,high
+NS00137,Sucrose esters of fatty acids,sucrose esters of fatty acids,exact_or_alias,high
+NS00138,474,474,exact_or_alias,high
+NS00138,E474,e474,exact_or_alias,high
+NS00138,INS474,ins474,exact_or_alias,high
+NS00138,IN5474,in5474,ocr_candidate,low
+NS00138,INS 474,ins 474,exact_or_alias,high
+NS00138,IN5 474,in5 474,ocr_candidate,low
+NS00138,Sucroglycerides,sucroglycerides,exact_or_alias,high
+NS00139,475,475,exact_or_alias,high
+NS00139,47s,47s,ocr_candidate,low
+NS00139,E475,e475,exact_or_alias,high
+NS00139,E47s,e47s,ocr_candidate,low
+NS00139,PGFE,pgfe,exact_or_alias,high
+NS00139,INS475,ins475,exact_or_alias,high
+NS00139,INS47s,ins47s,ocr_candidate,low
+NS00139,IN5475,in5475,ocr_candidate,low
+NS00139,INS 475,ins 475,exact_or_alias,high
+NS00139,IN5 475,in5 475,ocr_candidate,low
+NS00139,INS 47s,ins 47s,ocr_candidate,low
+NS00139,Polyglycerol esters of fatty acids,polyglycerol esters of fatty acids,exact_or_alias,high
+NS00140,476,476,exact_or_alias,high
+NS00140,E476,e476,exact_or_alias,high
+NS00140,PGPR,pgpr,exact_or_alias,high
+NS00140,INS476,ins476,exact_or_alias,high
+NS00140,IN5476,in5476,ocr_candidate,low
+NS00140,INS 476,ins 476,exact_or_alias,high
+NS00140,IN5 476,in5 476,ocr_candidate,low
+NS00140,Polyglycerol polyricinoleate,polyglycerol polyricinoleate,exact_or_alias,high
+NS00141,477,477,exact_or_alias,high
+NS00141,E477,e477,exact_or_alias,high
+NS00141,INS477,ins477,exact_or_alias,high
+NS00141,IN5477,in5477,ocr_candidate,low
+NS00141,INS 477,ins 477,exact_or_alias,high
+NS00141,IN5 477,in5 477,ocr_candidate,low
+NS00141,Propylene glycol esters of fatty acids,propylene glycol esters of fatty acids,exact_or_alias,high
+NS00142,472b,472b,exact_or_alias,high
+NS00142,4728,4728,ocr_candidate,low
+NS00142,E472b,e472b,exact_or_alias,high
+NS00142,E4728,e4728,ocr_candidate,low
+NS00142,LACTEM,lactem,exact_or_alias,high
+NS00142,INS472b,ins472b,exact_or_alias,high
+NS00142,INS4728,ins4728,ocr_candidate,low
+NS00142,IN5472b,in5472b,ocr_candidate,low
+NS00142,INS 472b,ins 472b,exact_or_alias,high
+NS00142,INS 4728,ins 4728,ocr_candidate,low
+NS00142,IN5 472b,in5 472b,ocr_candidate,low
+NS00142,Lactic acid esters of mono- and diglycerides,lactic acid esters of mono- and diglycerides,exact_or_alias,high
+NS00143,471,471,exact_or_alias,high
+NS00143,47l,47l,ocr_candidate,low
+NS00143,E471,e471,exact_or_alias,high
+NS00143,E47l,e47l,ocr_candidate,low
+NS00143,INS471,ins471,exact_or_alias,high
+NS00143,INS47l,ins47l,ocr_candidate,low
+NS00143,IN5471,in5471,ocr_candidate,low
+NS00143,INS 471,ins 471,exact_or_alias,high
+NS00143,INS 47l,ins 47l,ocr_candidate,low
+NS00143,IN5 471,in5 471,ocr_candidate,low
+NS00143,mono-diglycerides,mono-diglycerides,exact_or_alias,high
+NS00143,Glycerol monostearate,glycerol monostearate,exact_or_alias,high
+NS00143,Mono- and diglycerides of fatty acids,mono- and diglycerides of fatty acids,exact_or_alias,high
+NS00144,472e,472e,exact_or_alias,high
+NS00144,DATEM,datem,exact_or_alias,high
+NS00144,E472e,e472e,exact_or_alias,high
+NS00144,INS472e,ins472e,exact_or_alias,high
+NS00144,IN5472e,in5472e,ocr_candidate,low
+NS00144,INS 472e,ins 472e,exact_or_alias,high
+NS00144,IN5 472e,in5 472e,ocr_candidate,low
+NS00144,Diacetyltartaric acid esters of mono- and diglycerides,diacetyltartaric acid esters of mono- and diglycerides,exact_or_alias,high
+NS00145,481,481,exact_or_alias,high
+NS00145,4b1,4b1,ocr_candidate,low
+NS00145,48l,48l,ocr_candidate,low
+NS00145,SSL,ssl,exact_or_alias,high
+NS00145,E481,e481,exact_or_alias,high
+NS00145,E48l,e48l,ocr_candidate,low
+NS00145,E4b1,e4b1,ocr_candidate,low
+NS00145,INS481,ins481,exact_or_alias,high
+NS00145,INS48l,ins48l,ocr_candidate,low
+NS00145,INS4b1,ins4b1,ocr_candidate,low
+NS00145,IN5481,in5481,ocr_candidate,low
+NS00145,INS 481,ins 481,exact_or_alias,high
+NS00145,INS 48l,ins 48l,ocr_candidate,low
+NS00145,IN5 481,in5 481,ocr_candidate,low
+NS00145,INS 4b1,ins 4b1,ocr_candidate,low
+NS00145,Sodium stearoyl lactylate,sodium stearoyl lactylate,exact_or_alias,high
+NS00146,482,482,exact_or_alias,high
+NS00146,4b2,4b2,ocr_candidate,low
+NS00146,CSL,csl,exact_or_alias,high
+NS00146,E482,e482,exact_or_alias,high
+NS00146,E4b2,e4b2,ocr_candidate,low
+NS00146,INS482,ins482,exact_or_alias,high
+NS00146,INS4b2,ins4b2,ocr_candidate,low
+NS00146,IN5482,in5482,ocr_candidate,low
+NS00146,INS 482,ins 482,exact_or_alias,high
+NS00146,IN5 482,in5 482,ocr_candidate,low
+NS00146,INS 4b2,ins 4b2,ocr_candidate,low
+NS00146,Calcium stearoyl lactylate,calcium stearoyl lactylate,exact_or_alias,high
+NS00147,483,483,exact_or_alias,high
+NS00147,4b3,4b3,ocr_candidate,low
+NS00147,E483,e483,exact_or_alias,high
+NS00147,E4b3,e4b3,ocr_candidate,low
+NS00147,INS483,ins483,exact_or_alias,high
+NS00147,IN5483,in5483,ocr_candidate,low
+NS00147,INS4b3,ins4b3,ocr_candidate,low
+NS00147,INS 483,ins 483,exact_or_alias,high
+NS00147,INS 4b3,ins 4b3,ocr_candidate,low
+NS00147,IN5 483,in5 483,ocr_candidate,low
+NS00147,Stearyl tartrate,stearyl tartrate,exact_or_alias,high
+NS00148,485,485,exact_or_alias,high
+NS00148,4b5,4b5,ocr_candidate,low
+NS00148,48s,48s,ocr_candidate,low
+NS00148,E485,e485,exact_or_alias,high
+NS00148,E4b5,e4b5,ocr_candidate,low
+NS00148,E48s,e48s,ocr_candidate,low
+NS00148,INS485,ins485,exact_or_alias,high
+NS00148,IN5485,in5485,ocr_candidate,low
+NS00148,INS48s,ins48s,ocr_candidate,low
+NS00148,INS4b5,ins4b5,ocr_candidate,low
+NS00148,INS 485,ins 485,exact_or_alias,high
+NS00148,IN5 485,in5 485,ocr_candidate,low
+NS00148,INS 4b5,ins 4b5,ocr_candidate,low
+NS00148,INS 48s,ins 48s,ocr_candidate,low
+NS00148,Sodium stearoyl fumarate,sodium stearoyl fumarate,exact_or_alias,high
+NS00149,487,487,exact_or_alias,high
+NS00149,4b7,4b7,ocr_candidate,low
+NS00149,SLS,sls,exact_or_alias,high
+NS00149,E487,e487,exact_or_alias,high
+NS00149,E4b7,e4b7,ocr_candidate,low
+NS00149,INS487,ins487,exact_or_alias,high
+NS00149,IN5487,in5487,ocr_candidate,low
+NS00149,INS4b7,ins4b7,ocr_candidate,low
+NS00149,INS 487,ins 487,exact_or_alias,high
+NS00149,IN5 487,in5 487,ocr_candidate,low
+NS00149,INS 4b7,ins 4b7,ocr_candidate,low
+NS00149,Sodium lauryl sulfate,sodium lauryl sulfate,exact_or_alias,high
+NS00149,sodium dodecyl sulfate,sodium dodecyl sulfate,exact_or_alias,high
+NS00150,442,442,exact_or_alias,high
+NS00150,E442,e442,exact_or_alias,high
+NS00150,INS442,ins442,exact_or_alias,high
+NS00150,IN5442,in5442,ocr_candidate,low
+NS00150,INS 442,ins 442,exact_or_alias,high
+NS00150,IN5 442,in5 442,ocr_candidate,low
+NS00150,Ammonium phosphatides,ammonium phosphatides,exact_or_alias,high
+NS00151,444,444,exact_or_alias,high
+NS00151,E444,e444,exact_or_alias,high
+NS00151,SAIB,saib,exact_or_alias,high
+NS00151,INS444,ins444,exact_or_alias,high
+NS00151,IN5444,in5444,ocr_candidate,low
+NS00151,INS 444,ins 444,exact_or_alias,high
+NS00151,IN5 444,in5 444,ocr_candidate,low
+NS00151,Sucrose acetate isobutyrate,sucrose acetate isobutyrate,exact_or_alias,high
+NS00152,445,445,exact_or_alias,high
+NS00152,44s,44s,ocr_candidate,low
+NS00152,E445,e445,exact_or_alias,high
+NS00152,E44s,e44s,ocr_candidate,low
+NS00152,INS445,ins445,exact_or_alias,high
+NS00152,INS44s,ins44s,ocr_candidate,low
+NS00152,IN5445,in5445,ocr_candidate,low
+NS00152,INS 445,ins 445,exact_or_alias,high
+NS00152,IN5 445,in5 445,ocr_candidate,low
+NS00152,INS 44s,ins 44s,ocr_candidate,low
+NS00152,Glycerol ester of wood rosin,glycerol ester of wood rosin,exact_or_alias,high
+NS00152,Glycerol esters of wood rosins,glycerol esters of wood rosins,exact_or_alias,high
+NS00153,466,466,exact_or_alias,high
+NS00153,CMC,cmc,exact_or_alias,high
+NS00153,E466,e466,exact_or_alias,high
+NS00153,INS466,ins466,exact_or_alias,high
+NS00153,IN5466,in5466,ocr_candidate,low
+NS00153,INS 466,ins 466,exact_or_alias,high
+NS00153,IN5 466,in5 466,ocr_candidate,low
+NS00153,cellulose gum,cellulose gum,exact_or_alias,high
+NS00153,Sodium carboxymethyl cellulose,sodium carboxymethyl cellulose,exact_or_alias,high
+NS00154,951,951,exact_or_alias,high
+NS00154,95l,95l,ocr_candidate,low
+NS00154,9s1,9s1,ocr_candidate,low
+NS00154,E951,e951,exact_or_alias,high
+NS00154,E9s1,e9s1,ocr_candidate,low
+NS00154,E95l,e95l,ocr_candidate,low
+NS00154,Equal,equal,exact_or_alias,high
+NS00154,INS951,ins951,exact_or_alias,high
+NS00154,INS95l,ins95l,ocr_candidate,low
+NS00154,INS9s1,ins9s1,ocr_candidate,low
+NS00154,IN5951,in5951,ocr_candidate,low
+NS00154,INS 951,ins 951,exact_or_alias,high
+NS00154,INS 95l,ins 95l,ocr_candidate,low
+NS00154,IN5 951,in5 951,ocr_candidate,low
+NS00154,INS 9s1,ins 9s1,ocr_candidate,low
+NS00154,Aspartame,aspartame,exact_or_alias,high
+NS00154,NutraSweet,nutrasweet,exact_or_alias,high
+NS00155,950,950,exact_or_alias,high
+NS00155,9s0,9s0,ocr_candidate,low
+NS00155,95o,95o,ocr_candidate,low
+NS00155,E950,e950,exact_or_alias,high
+NS00155,E9s0,e9s0,ocr_candidate,low
+NS00155,E95o,e95o,ocr_candidate,low
+NS00155,Ace-K,ace-k,exact_or_alias,high
+NS00155,INS950,ins950,exact_or_alias,high
+NS00155,INS9s0,ins9s0,ocr_candidate,low
+NS00155,IN5950,in5950,ocr_candidate,low
+NS00155,INS95o,ins95o,ocr_candidate,low
+NS00155,INS 950,ins 950,exact_or_alias,high
+NS00155,INS 95o,ins 95o,ocr_candidate,low
+NS00155,IN5 950,in5 950,ocr_candidate,low
+NS00155,INS 9s0,ins 9s0,ocr_candidate,low
+NS00155,Acesulfame K,acesulfame k,exact_or_alias,high
+NS00155,Acesulfame potassium,acesulfame potassium,exact_or_alias,high
+NS00156,955,955,exact_or_alias,high
+NS00156,9ss,9ss,ocr_candidate,low
+NS00156,E955,e955,exact_or_alias,high
+NS00156,E9ss,e9ss,ocr_candidate,low
+NS00156,INS955,ins955,exact_or_alias,high
+NS00156,INS9ss,ins9ss,ocr_candidate,low
+NS00156,IN5955,in5955,ocr_candidate,low
+NS00156,INS 955,ins 955,exact_or_alias,high
+NS00156,INS 9ss,ins 9ss,ocr_candidate,low
+NS00156,IN5 955,in5 955,ocr_candidate,low
+NS00156,Splenda,splenda,exact_or_alias,high
+NS00156,Sucralose,sucralose,exact_or_alias,high
+NS00157,954,954,exact_or_alias,high
+NS00157,9s4,9s4,ocr_candidate,low
+NS00157,E954,e954,exact_or_alias,high
+NS00157,E9s4,e9s4,ocr_candidate,low
+NS00157,INS954,ins954,exact_or_alias,high
+NS00157,IN5954,in5954,ocr_candidate,low
+NS00157,INS9s4,ins9s4,ocr_candidate,low
+NS00157,INS 954,ins 954,exact_or_alias,high
+NS00157,IN5 954,in5 954,ocr_candidate,low
+NS00157,INS 9s4,ins 9s4,ocr_candidate,low
+NS00157,Saccharin,saccharin,exact_or_alias,high
+NS00157,Sodium saccharin,sodium saccharin,exact_or_alias,high
+NS00157,calcium saccharin,calcium saccharin,exact_or_alias,high
+NS00158,952,952,exact_or_alias,high
+NS00158,9s2,9s2,ocr_candidate,low
+NS00158,E952,e952,exact_or_alias,high
+NS00158,E9s2,e9s2,ocr_candidate,low
+NS00158,INS952,ins952,exact_or_alias,high
+NS00158,IN5952,in5952,ocr_candidate,low
+NS00158,INS9s2,ins9s2,ocr_candidate,low
+NS00158,INS 952,ins 952,exact_or_alias,high
+NS00158,INS 9s2,ins 9s2,ocr_candidate,low
+NS00158,IN5 952,in5 952,ocr_candidate,low
+NS00158,Cyclamate,cyclamate,exact_or_alias,high
+NS00158,Cyclamic acid,cyclamic acid,exact_or_alias,high
+NS00158,sodium cyclamate,sodium cyclamate,exact_or_alias,high
+NS00158,calcium cyclamate,calcium cyclamate,exact_or_alias,high
+NS00159,960,960,exact_or_alias,high
+NS00159,96o,96o,ocr_candidate,low
+NS00159,E960,e960,exact_or_alias,high
+NS00159,E96o,e96o,ocr_candidate,low
+NS00159,Reb A,reb a,exact_or_alias,high
+NS00159,INS960,ins960,exact_or_alias,high
+NS00159,INS96o,ins96o,ocr_candidate,low
+NS00159,IN5960,in5960,ocr_candidate,low
+NS00159,INS 960,ins 960,exact_or_alias,high
+NS00159,IN5 960,in5 960,ocr_candidate,low
+NS00159,INS 96o,ins 96o,ocr_candidate,low
+NS00159,Stevia extract,stevia extract,exact_or_alias,high
+NS00159,steviol glycosides,steviol glycosides,exact_or_alias,high
+NS00160,961,961,exact_or_alias,high
+NS00160,96l,96l,ocr_candidate,low
+NS00160,E961,e961,exact_or_alias,high
+NS00160,E96l,e96l,ocr_candidate,low
+NS00160,INS961,ins961,exact_or_alias,high
+NS00160,INS96l,ins96l,ocr_candidate,low
+NS00160,IN5961,in5961,ocr_candidate,low
+NS00160,INS 961,ins 961,exact_or_alias,high
+NS00160,INS 96l,ins 96l,ocr_candidate,low
+NS00160,IN5 961,in5 961,ocr_candidate,low
+NS00160,Neotame,neotame,exact_or_alias,high
+NS00161,969,969,exact_or_alias,high
+NS00161,E969,e969,exact_or_alias,high
+NS00161,INS969,ins969,exact_or_alias,high
+NS00161,IN5969,in5969,ocr_candidate,low
+NS00161,INS 969,ins 969,exact_or_alias,high
+NS00161,IN5 969,in5 969,ocr_candidate,low
+NS00161,Advantame,advantame,exact_or_alias,high
+NS00162,420,420,exact_or_alias,high
+NS00162,42o,42o,ocr_candidate,low
+NS00162,E420,e420,exact_or_alias,high
+NS00162,E42o,e42o,ocr_candidate,low
+NS00162,INS420,ins420,exact_or_alias,high
+NS00162,INS42o,ins42o,ocr_candidate,low
+NS00162,IN5420,in5420,ocr_candidate,low
+NS00162,INS 420,ins 420,exact_or_alias,high
+NS00162,INS 42o,ins 42o,ocr_candidate,low
+NS00162,IN5 420,in5 420,ocr_candidate,low
+NS00162,Sorbitol,sorbitol,exact_or_alias,high
+NS00162,D-sorbitol,d-sorbitol,exact_or_alias,high
+NS00163,421,421,exact_or_alias,high
+NS00163,42l,42l,ocr_candidate,low
+NS00163,E421,e421,exact_or_alias,high
+NS00163,E42l,e42l,ocr_candidate,low
+NS00163,INS421,ins421,exact_or_alias,high
+NS00163,INS42l,ins42l,ocr_candidate,low
+NS00163,IN5421,in5421,ocr_candidate,low
+NS00163,INS 421,ins 421,exact_or_alias,high
+NS00163,INS 42l,ins 42l,ocr_candidate,low
+NS00163,IN5 421,in5 421,ocr_candidate,low
+NS00163,Mannitol,mannitol,exact_or_alias,high
+NS00164,953,953,exact_or_alias,high
+NS00164,9s3,9s3,ocr_candidate,low
+NS00164,E953,e953,exact_or_alias,high
+NS00164,E9s3,e9s3,ocr_candidate,low
+NS00164,INS953,ins953,exact_or_alias,high
+NS00164,IN5953,in5953,ocr_candidate,low
+NS00164,INS9s3,ins9s3,ocr_candidate,low
+NS00164,INS 953,ins 953,exact_or_alias,high
+NS00164,INS 9s3,ins 9s3,ocr_candidate,low
+NS00164,IN5 953,in5 953,ocr_candidate,low
+NS00164,Isomalt,isomalt,exact_or_alias,high
+NS00164,Isomaltitol,isomaltitol,exact_or_alias,high
+NS00165,965,965,exact_or_alias,high
+NS00165,96s,96s,ocr_candidate,low
+NS00165,E965,e965,exact_or_alias,high
+NS00165,E96s,e96s,ocr_candidate,low
+NS00165,INS965,ins965,exact_or_alias,high
+NS00165,INS96s,ins96s,ocr_candidate,low
+NS00165,IN5965,in5965,ocr_candidate,low
+NS00165,INS 965,ins 965,exact_or_alias,high
+NS00165,IN5 965,in5 965,ocr_candidate,low
+NS00165,INS 96s,ins 96s,ocr_candidate,low
+NS00165,Maltitol,maltitol,exact_or_alias,high
+NS00165,Maltitol syrup,maltitol syrup,exact_or_alias,high
+NS00166,966,966,exact_or_alias,high
+NS00166,E966,e966,exact_or_alias,high
+NS00166,INS966,ins966,exact_or_alias,high
+NS00166,IN5966,in5966,ocr_candidate,low
+NS00166,INS 966,ins 966,exact_or_alias,high
+NS00166,IN5 966,in5 966,ocr_candidate,low
+NS00166,Lactitol,lactitol,exact_or_alias,high
+NS00167,967,967,exact_or_alias,high
+NS00167,E967,e967,exact_or_alias,high
+NS00167,INS967,ins967,exact_or_alias,high
+NS00167,IN5967,in5967,ocr_candidate,low
+NS00167,INS 967,ins 967,exact_or_alias,high
+NS00167,IN5 967,in5 967,ocr_candidate,low
+NS00167,Xylitol,xylitol,exact_or_alias,high
+NS00168,968,968,exact_or_alias,high
+NS00168,96b,96b,ocr_candidate,low
+NS00168,E968,e968,exact_or_alias,high
+NS00168,E96b,e96b,ocr_candidate,low
+NS00168,INS968,ins968,exact_or_alias,high
+NS00168,INS96b,ins96b,ocr_candidate,low
+NS00168,IN5968,in5968,ocr_candidate,low
+NS00168,INS 968,ins 968,exact_or_alias,high
+NS00168,INS 96b,ins 96b,ocr_candidate,low
+NS00168,IN5 968,in5 968,ocr_candidate,low
+NS00168,Erythritol,erythritol,exact_or_alias,high
+NS00169,965(ii),965 ii,exact_or_alias,high
+NS00169,96s(ii),96s ii,ocr_candidate,low
+NS00169,E965(ii),e965 ii,exact_or_alias,high
+NS00169,E96s(ii),e96s ii,ocr_candidate,low
+NS00169,INS965(ii),ins965 ii,exact_or_alias,high
+NS00169,INS96s(ii),ins96s ii,ocr_candidate,low
+NS00169,IN5965(ii),in5965 ii,ocr_candidate,low
+NS00169,INS 965(ii),ins 965 ii,exact_or_alias,high
+NS00169,IN5 965(ii),in5 965 ii,ocr_candidate,low
+NS00169,INS 96s(ii),ins 96s ii,ocr_candidate,low
+NS00169,Maltitol syrup,maltitol syrup,exact_or_alias,high
+NS00169,Hydrogenated glucose syrup,hydrogenated glucose syrup,exact_or_alias,high
+NS00170,422,422,exact_or_alias,high
+NS00170,E422,e422,exact_or_alias,high
+NS00170,INS422,ins422,exact_or_alias,high
+NS00170,IN5422,in5422,ocr_candidate,low
+NS00170,INS 422,ins 422,exact_or_alias,high
+NS00170,IN5 422,in5 422,ocr_candidate,low
+NS00170,Glycerin,glycerin,exact_or_alias,high
+NS00170,Glycerol,glycerol,exact_or_alias,high
+NS00170,glycerine,glycerine,exact_or_alias,high
+NS00171,1520,1520,exact_or_alias,high
+NS00171,l520,l520,ocr_candidate,low
+NS00171,1s20,1s20,ocr_candidate,low
+NS00171,152o,152o,ocr_candidate,low
+NS00171,E1520,e1520,exact_or_alias,high
+NS00171,E152o,e152o,ocr_candidate,low
+NS00171,E1s20,e1s20,ocr_candidate,low
+NS00171,El520,el520,ocr_candidate,low
+NS00171,INS1520,ins1520,exact_or_alias,high
+NS00171,IN51520,in51520,ocr_candidate,low
+NS00171,INSl520,insl520,ocr_candidate,low
+NS00171,INS152o,ins152o,ocr_candidate,low
+NS00171,INS1s20,ins1s20,ocr_candidate,low
+NS00171,INS 1520,ins 1520,exact_or_alias,high
+NS00171,IN5 1520,in5 1520,ocr_candidate,low
+NS00171,INS 152o,ins 152o,ocr_candidate,low
+NS00171,INS l520,ins l520,ocr_candidate,low
+NS00171,INS 1s20,ins 1s20,ocr_candidate,low
+NS00171,"1,2-propanediol",1 2-propanediol,exact_or_alias,high
+NS00171,Propylene glycol,propylene glycol,exact_or_alias,high
+NS00172,621,621,exact_or_alias,high
+NS00172,62l,62l,ocr_candidate,low
+NS00172,MSG,msg,exact_or_alias,high
+NS00172,E621,e621,exact_or_alias,high
+NS00172,E62l,e62l,ocr_candidate,low
+NS00172,INS621,ins621,exact_or_alias,high
+NS00172,INS62l,ins62l,ocr_candidate,low
+NS00172,IN5621,in5621,ocr_candidate,low
+NS00172,INS 621,ins 621,exact_or_alias,high
+NS00172,IN5 621,in5 621,ocr_candidate,low
+NS00172,INS 62l,ins 62l,ocr_candidate,low
+NS00172,Ajinomoto,ajinomoto,exact_or_alias,high
+NS00172,sodium glutamate,sodium glutamate,exact_or_alias,high
+NS00172,Monosodium glutamate,monosodium glutamate,exact_or_alias,high
+NS00173,627,627,exact_or_alias,high
+NS00173,GMP,gmp,exact_or_alias,high
+NS00173,E627,e627,exact_or_alias,high
+NS00173,INS627,ins627,exact_or_alias,high
+NS00173,IN5627,in5627,ocr_candidate,low
+NS00173,INS 627,ins 627,exact_or_alias,high
+NS00173,IN5 627,in5 627,ocr_candidate,low
+NS00173,Disodium guanylate,disodium guanylate,exact_or_alias,high
+NS00173,Guanosine 5'-monophosphate disodium,guanosine 5 -monophosphate disodium,exact_or_alias,high
+NS00174,631,631,exact_or_alias,high
+NS00174,63l,63l,ocr_candidate,low
+NS00174,IMP,imp,exact_or_alias,high
+NS00174,E631,e631,exact_or_alias,high
+NS00174,E63l,e63l,ocr_candidate,low
+NS00174,INS631,ins631,exact_or_alias,high
+NS00174,INS63l,ins63l,ocr_candidate,low
+NS00174,IN5631,in5631,ocr_candidate,low
+NS00174,INS 631,ins 631,exact_or_alias,high
+NS00174,INS 63l,ins 63l,ocr_candidate,low
+NS00174,IN5 631,in5 631,ocr_candidate,low
+NS00174,Disodium inosinate,disodium inosinate,exact_or_alias,high
+NS00174,Inosine 5'-monophosphate disodium,inosine 5 -monophosphate disodium,exact_or_alias,high
+NS00175,635,635,exact_or_alias,high
+NS00175,63s,63s,ocr_candidate,low
+NS00175,I+G,i g,exact_or_alias,high
+NS00175,E635,e635,exact_or_alias,high
+NS00175,E63s,e63s,ocr_candidate,low
+NS00175,INS635,ins635,exact_or_alias,high
+NS00175,IN5635,in5635,ocr_candidate,low
+NS00175,INS63s,ins63s,ocr_candidate,low
+NS00175,INS 635,ins 635,exact_or_alias,high
+NS00175,IN5 635,in5 635,ocr_candidate,low
+NS00175,INS 63s,ins 63s,ocr_candidate,low
+NS00175,Disodium 5'-ribonucleotides,disodium 5 -ribonucleotides,exact_or_alias,high
+NS00175,disodium inosinate and guanylate,disodium inosinate and guanylate,exact_or_alias,high
+NS00176,623,623,exact_or_alias,high
+NS00176,E623,e623,exact_or_alias,high
+NS00176,INS623,ins623,exact_or_alias,high
+NS00176,IN5623,in5623,ocr_candidate,low
+NS00176,INS 623,ins 623,exact_or_alias,high
+NS00176,IN5 623,in5 623,ocr_candidate,low
+NS00176,Calcium glutamate,calcium glutamate,exact_or_alias,high
+NS00176,Calcium diglutamate,calcium diglutamate,exact_or_alias,high
+NS00177,625,625,exact_or_alias,high
+NS00177,62s,62s,ocr_candidate,low
+NS00177,E625,e625,exact_or_alias,high
+NS00177,E62s,e62s,ocr_candidate,low
+NS00177,INS625,ins625,exact_or_alias,high
+NS00177,IN5625,in5625,ocr_candidate,low
+NS00177,INS62s,ins62s,ocr_candidate,low
+NS00177,INS 625,ins 625,exact_or_alias,high
+NS00177,INS 62s,ins 62s,ocr_candidate,low
+NS00177,IN5 625,in5 625,ocr_candidate,low
+NS00177,Magnesium glutamate,magnesium glutamate,exact_or_alias,high
+NS00177,Magnesium diglutamate,magnesium diglutamate,exact_or_alias,high
+NS00178,622,622,exact_or_alias,high
+NS00178,E622,e622,exact_or_alias,high
+NS00178,INS622,ins622,exact_or_alias,high
+NS00178,IN5622,in5622,ocr_candidate,low
+NS00178,INS 622,ins 622,exact_or_alias,high
+NS00178,IN5 622,in5 622,ocr_candidate,low
+NS00178,Potassium glutamate,potassium glutamate,exact_or_alias,high
+NS00178,Monopotassium glutamate,monopotassium glutamate,exact_or_alias,high
+NS00179,639,639,exact_or_alias,high
+NS00179,E639,e639,exact_or_alias,high
+NS00179,INS639,ins639,exact_or_alias,high
+NS00179,IN5639,in5639,ocr_candidate,low
+NS00179,Alanine,alanine,exact_or_alias,high
+NS00179,INS 639,ins 639,exact_or_alias,high
+NS00179,IN5 639,in5 639,ocr_candidate,low
+NS00179,L-alanine,l-alanine,exact_or_alias,high
+NS00180,640,640,exact_or_alias,high
+NS00180,64o,64o,ocr_candidate,low
+NS00180,E640,e640,exact_or_alias,high
+NS00180,E64o,e64o,ocr_candidate,low
+NS00180,INS640,ins640,exact_or_alias,high
+NS00180,IN5640,in5640,ocr_candidate,low
+NS00180,INS64o,ins64o,ocr_candidate,low
+NS00180,Glycine,glycine,exact_or_alias,high
+NS00180,INS 640,ins 640,exact_or_alias,high
+NS00180,IN5 640,in5 640,ocr_candidate,low
+NS00180,INS 64o,ins 64o,ocr_candidate,low
+NS00180,Aminoacetic acid,aminoacetic acid,exact_or_alias,high
+NS00181,631?,631,exact_or_alias,high
+NS00181,63l?,63l,ocr_candidate,low
+NS00181,E631?,e631,exact_or_alias,high
+NS00181,E63l?,e63l,ocr_candidate,low
+NS00181,INS631?,ins631,exact_or_alias,high
+NS00181,IN5631?,in5631,ocr_candidate,low
+NS00181,INS63l?,ins63l,ocr_candidate,low
+NS00181,Leucine,leucine,exact_or_alias,high
+NS00181,INS 631?,ins 631,exact_or_alias,high
+NS00181,INS 63l?,ins 63l,ocr_candidate,low
+NS00181,IN5 631?,in5 631,ocr_candidate,low
+NS00181,L-leucine,l-leucine,exact_or_alias,high
+NS00182,551,551,exact_or_alias,high
+NS00182,55l,55l,ocr_candidate,low
+NS00182,ss1,ss1,ocr_candidate,low
+NS00182,E551,e551,exact_or_alias,high
+NS00182,E55l,e55l,ocr_candidate,low
+NS00182,Ess1,ess1,ocr_candidate,low
+NS00182,INS551,ins551,exact_or_alias,high
+NS00182,INS55l,ins55l,ocr_candidate,low
+NS00182,IN5551,in5551,ocr_candidate,low
+NS00182,INSss1,insss1,ocr_candidate,low
+NS00182,Silica,silica,exact_or_alias,high
+NS00182,INS 551,ins 551,exact_or_alias,high
+NS00182,INS ss1,ins ss1,ocr_candidate,low
+NS00182,IN5 551,in5 551,ocr_candidate,low
+NS00182,INS 55l,ins 55l,ocr_candidate,low
+NS00182,Silicon dioxide,silicon dioxide,exact_or_alias,high
+NS00182,amorphous silicon dioxide,amorphous silicon dioxide,exact_or_alias,high
+NS00183,552,552,exact_or_alias,high
+NS00183,ss2,ss2,ocr_candidate,low
+NS00183,E552,e552,exact_or_alias,high
+NS00183,Ess2,ess2,ocr_candidate,low
+NS00183,INS552,ins552,exact_or_alias,high
+NS00183,IN5552,in5552,ocr_candidate,low
+NS00183,INSss2,insss2,ocr_candidate,low
+NS00183,INS 552,ins 552,exact_or_alias,high
+NS00183,IN5 552,in5 552,ocr_candidate,low
+NS00183,INS ss2,ins ss2,ocr_candidate,low
+NS00183,Calcium silicate,calcium silicate,exact_or_alias,high
+NS00184,Talc,talc,exact_or_alias,high
+NS00184,553(i),553 i,exact_or_alias,high
+NS00184,ss3(i),ss3 i,ocr_candidate,low
+NS00184,E553(i),e553 i,exact_or_alias,high
+NS00184,Ess3(i),ess3 i,ocr_candidate,low
+NS00184,INS553(i),ins553 i,exact_or_alias,high
+NS00184,IN5553(i),in5553 i,ocr_candidate,low
+NS00184,INSss3(i),insss3 i,ocr_candidate,low
+NS00184,INS 553(i),ins 553 i,exact_or_alias,high
+NS00184,IN5 553(i),in5 553 i,ocr_candidate,low
+NS00184,INS ss3(i),ins ss3 i,ocr_candidate,low
+NS00184,Magnesium silicate,magnesium silicate,exact_or_alias,high
+NS00185,553(iii),553 iii,exact_or_alias,high
+NS00185,ss3(iii),ss3 iii,ocr_candidate,low
+NS00185,E553(iii),e553 iii,exact_or_alias,high
+NS00185,Ess3(iii),ess3 iii,ocr_candidate,low
+NS00185,INS553(iii),ins553 iii,exact_or_alias,high
+NS00185,INSss3(iii),insss3 iii,ocr_candidate,low
+NS00185,IN5553(iii),in5553 iii,ocr_candidate,low
+NS00185,INS 553(iii),ins 553 iii,exact_or_alias,high
+NS00185,INS ss3(iii),ins ss3 iii,ocr_candidate,low
+NS00185,IN5 553(iii),in5 553 iii,ocr_candidate,low
+NS00185,Magnesium trisilicate,magnesium trisilicate,exact_or_alias,high
+NS00186,554,554,exact_or_alias,high
+NS00186,ss4,ss4,ocr_candidate,low
+NS00186,E554,e554,exact_or_alias,high
+NS00186,Ess4,ess4,ocr_candidate,low
+NS00186,INS554,ins554,exact_or_alias,high
+NS00186,INSss4,insss4,ocr_candidate,low
+NS00186,IN5554,in5554,ocr_candidate,low
+NS00186,INS 554,ins 554,exact_or_alias,high
+NS00186,INS ss4,ins ss4,ocr_candidate,low
+NS00186,IN5 554,in5 554,ocr_candidate,low
+NS00186,Sodium aluminosilicate,sodium aluminosilicate,exact_or_alias,high
+NS00187,555,555,exact_or_alias,high
+NS00187,sss,sss,ocr_candidate,low
+NS00187,E555,e555,exact_or_alias,high
+NS00187,Esss,esss,ocr_candidate,low
+NS00187,INS555,ins555,exact_or_alias,high
+NS00187,IN5555,in5555,ocr_candidate,low
+NS00187,INSsss,inssss,ocr_candidate,low
+NS00187,INS 555,ins 555,exact_or_alias,high
+NS00187,IN5 555,in5 555,ocr_candidate,low
+NS00187,INS sss,ins sss,ocr_candidate,low
+NS00187,Potassium aluminium silicate,potassium aluminium silicate,exact_or_alias,high
+NS00188,556,556,exact_or_alias,high
+NS00188,ss6,ss6,ocr_candidate,low
+NS00188,E556,e556,exact_or_alias,high
+NS00188,Ess6,ess6,ocr_candidate,low
+NS00188,INS556,ins556,exact_or_alias,high
+NS00188,IN5556,in5556,ocr_candidate,low
+NS00188,INSss6,insss6,ocr_candidate,low
+NS00188,INS 556,ins 556,exact_or_alias,high
+NS00188,IN5 556,in5 556,ocr_candidate,low
+NS00188,INS ss6,ins ss6,ocr_candidate,low
+NS00188,Calcium aluminium silicate,calcium aluminium silicate,exact_or_alias,high
+NS00189,558,558,exact_or_alias,high
+NS00189,ss8,ss8,ocr_candidate,low
+NS00189,55b,55b,ocr_candidate,low
+NS00189,E558,e558,exact_or_alias,high
+NS00189,Ess8,ess8,ocr_candidate,low
+NS00189,E55b,e55b,ocr_candidate,low
+NS00189,INS558,ins558,exact_or_alias,high
+NS00189,IN5558,in5558,ocr_candidate,low
+NS00189,INS55b,ins55b,ocr_candidate,low
+NS00189,INSss8,insss8,ocr_candidate,low
+NS00189,INS 558,ins 558,exact_or_alias,high
+NS00189,IN5 558,in5 558,ocr_candidate,low
+NS00189,INS ss8,ins ss8,ocr_candidate,low
+NS00189,INS 55b,ins 55b,ocr_candidate,low
+NS00189,Bentonite,bentonite,exact_or_alias,high
+NS00190,559,559,exact_or_alias,high
+NS00190,ss9,ss9,ocr_candidate,low
+NS00190,E559,e559,exact_or_alias,high
+NS00190,Ess9,ess9,ocr_candidate,low
+NS00190,INS559,ins559,exact_or_alias,high
+NS00190,INSss9,insss9,ocr_candidate,low
+NS00190,IN5559,in5559,ocr_candidate,low
+NS00190,Kaolin,kaolin,exact_or_alias,high
+NS00190,INS 559,ins 559,exact_or_alias,high
+NS00190,INS ss9,ins ss9,ocr_candidate,low
+NS00190,IN5 559,in5 559,ocr_candidate,low
+NS00191,905c,905c,exact_or_alias,high
+NS00191,9o5c,9o5c,ocr_candidate,low
+NS00191,90sc,90sc,ocr_candidate,low
+NS00191,E905c,e905c,exact_or_alias,high
+NS00191,E9o5c,e9o5c,ocr_candidate,low
+NS00191,E90sc,e90sc,ocr_candidate,low
+NS00191,INS905c,ins905c,exact_or_alias,high
+NS00191,INS9o5c,ins9o5c,ocr_candidate,low
+NS00191,INS90sc,ins90sc,ocr_candidate,low
+NS00191,IN5905c,in5905c,ocr_candidate,low
+NS00191,INS 905c,ins 905c,exact_or_alias,high
+NS00191,IN5 905c,in5 905c,ocr_candidate,low
+NS00191,INS 9o5c,ins 9o5c,ocr_candidate,low
+NS00191,INS 90sc,ins 90sc,ocr_candidate,low
+NS00191,Microcrystalline wax,microcrystalline wax,exact_or_alias,high
+NS00192,901,901,exact_or_alias,high
+NS00192,90l,90l,ocr_candidate,low
+NS00192,9o1,9o1,ocr_candidate,low
+NS00192,E901,e901,exact_or_alias,high
+NS00192,E9o1,e9o1,ocr_candidate,low
+NS00192,E90l,e90l,ocr_candidate,low
+NS00192,INS901,ins901,exact_or_alias,high
+NS00192,INS9o1,ins9o1,ocr_candidate,low
+NS00192,IN5901,in5901,ocr_candidate,low
+NS00192,INS90l,ins90l,ocr_candidate,low
+NS00192,Beeswax,beeswax,exact_or_alias,high
+NS00192,INS 901,ins 901,exact_or_alias,high
+NS00192,INS 9o1,ins 9o1,ocr_candidate,low
+NS00192,IN5 901,in5 901,ocr_candidate,low
+NS00192,INS 90l,ins 90l,ocr_candidate,low
+NS00193,902,902,exact_or_alias,high
+NS00193,9o2,9o2,ocr_candidate,low
+NS00193,E902,e902,exact_or_alias,high
+NS00193,E9o2,e9o2,ocr_candidate,low
+NS00193,INS902,ins902,exact_or_alias,high
+NS00193,IN5902,in5902,ocr_candidate,low
+NS00193,INS9o2,ins9o2,ocr_candidate,low
+NS00193,INS 902,ins 902,exact_or_alias,high
+NS00193,IN5 902,in5 902,ocr_candidate,low
+NS00193,INS 9o2,ins 9o2,ocr_candidate,low
+NS00193,Candelilla wax,candelilla wax,exact_or_alias,high
+NS00194,903,903,exact_or_alias,high
+NS00194,9o3,9o3,ocr_candidate,low
+NS00194,E903,e903,exact_or_alias,high
+NS00194,E9o3,e9o3,ocr_candidate,low
+NS00194,INS903,ins903,exact_or_alias,high
+NS00194,IN5903,in5903,ocr_candidate,low
+NS00194,INS9o3,ins9o3,ocr_candidate,low
+NS00194,INS 903,ins 903,exact_or_alias,high
+NS00194,INS 9o3,ins 9o3,ocr_candidate,low
+NS00194,IN5 903,in5 903,ocr_candidate,low
+NS00194,Carnauba wax,carnauba wax,exact_or_alias,high
+NS00195,904,904,exact_or_alias,high
+NS00195,9o4,9o4,ocr_candidate,low
+NS00195,E904,e904,exact_or_alias,high
+NS00195,E9o4,e9o4,ocr_candidate,low
+NS00195,INS904,ins904,exact_or_alias,high
+NS00195,INS9o4,ins9o4,ocr_candidate,low
+NS00195,IN5904,in5904,ocr_candidate,low
+NS00195,INS 904,ins 904,exact_or_alias,high
+NS00195,INS 9o4,ins 9o4,ocr_candidate,low
+NS00195,IN5 904,in5 904,ocr_candidate,low
+NS00195,Shellac,shellac,exact_or_alias,high
+NS00196,900a,900a,exact_or_alias,high
+NS00196,9ooa,9ooa,ocr_candidate,low
+NS00196,E900,e900,exact_or_alias,high
+NS00196,E9oo,e9oo,ocr_candidate,low
+NS00196,E900a,e900a,exact_or_alias,high
+NS00196,E9ooa,e9ooa,ocr_candidate,low
+NS00196,INS900a,ins900a,exact_or_alias,high
+NS00196,INS9ooa,ins9ooa,ocr_candidate,low
+NS00196,IN5900a,in5900a,ocr_candidate,low
+NS00196,INS 900a,ins 900a,exact_or_alias,high
+NS00196,INS 9ooa,ins 9ooa,ocr_candidate,low
+NS00196,IN5 900a,in5 900a,ocr_candidate,low
+NS00196,silicone antifoam,silicone antifoam,exact_or_alias,high
+NS00196,Dimethylpolysiloxane,dimethylpolysiloxane,exact_or_alias,high
+NS00196,Polydimethylsiloxane,polydimethylsiloxane,exact_or_alias,high
+NS00197,900a,900a,exact_or_alias,high
+NS00197,9ooa,9ooa,ocr_candidate,low
+NS00197,E900,e900,exact_or_alias,high
+NS00197,E9oo,e9oo,ocr_candidate,low
+NS00197,PDMS,pdms,exact_or_alias,high
+NS00197,E900a,e900a,exact_or_alias,high
+NS00197,E9ooa,e9ooa,ocr_candidate,low
+NS00197,INS900a,ins900a,exact_or_alias,high
+NS00197,INS9ooa,ins9ooa,ocr_candidate,low
+NS00197,IN5900a,in5900a,ocr_candidate,low
+NS00197,INS 900a,ins 900a,exact_or_alias,high
+NS00197,INS 9ooa,ins 9ooa,ocr_candidate,low
+NS00197,IN5 900a,in5 900a,ocr_candidate,low
+NS00197,Dimethylpolysiloxane,dimethylpolysiloxane,exact_or_alias,high
+NS00198,920,920,exact_or_alias,high
+NS00198,92o,92o,ocr_candidate,low
+NS00198,E920,e920,exact_or_alias,high
+NS00198,E92o,e92o,ocr_candidate,low
+NS00198,INS920,ins920,exact_or_alias,high
+NS00198,IN5920,in5920,ocr_candidate,low
+NS00198,INS92o,ins92o,ocr_candidate,low
+NS00198,INS 920,ins 920,exact_or_alias,high
+NS00198,INS 92o,ins 92o,ocr_candidate,low
+NS00198,IN5 920,in5 920,ocr_candidate,low
+NS00198,Cysteine,cysteine,exact_or_alias,high
+NS00198,L-cysteine,l-cysteine,exact_or_alias,high
+NS00199,921,921,exact_or_alias,high
+NS00199,92l,92l,ocr_candidate,low
+NS00199,E921,e921,exact_or_alias,high
+NS00199,E92l,e92l,ocr_candidate,low
+NS00199,INS921,ins921,exact_or_alias,high
+NS00199,IN5921,in5921,ocr_candidate,low
+NS00199,INS92l,ins92l,ocr_candidate,low
+NS00199,INS 921,ins 921,exact_or_alias,high
+NS00199,INS 92l,ins 92l,ocr_candidate,low
+NS00199,IN5 921,in5 921,ocr_candidate,low
+NS00199,Cysteine hydrochloride,cysteine hydrochloride,exact_or_alias,high
+NS00199,L-cysteine hydrochloride,l-cysteine hydrochloride,exact_or_alias,high
+NS00200,924,924,exact_or_alias,high
+NS00200,E924,e924,exact_or_alias,high
+NS00200,KBrO3,kbro3,exact_or_alias,high
+NS00200,K8rO3,k8ro3,ocr_candidate,low
+NS00200,KBr03,kbr03,ocr_candidate,low
+NS00200,INS924,ins924,exact_or_alias,high
+NS00200,IN5924,in5924,ocr_candidate,low
+NS00200,INS 924,ins 924,exact_or_alias,high
+NS00200,IN5 924,in5 924,ocr_candidate,low
+NS00200,Potassium bromate,potassium bromate,exact_or_alias,high
+NS00201,ADA,ada,exact_or_alias,high
+NS00201,927a,927a,exact_or_alias,high
+NS00201,E927a,e927a,exact_or_alias,high
+NS00201,INS927a,ins927a,exact_or_alias,high
+NS00201,IN5927a,in5927a,ocr_candidate,low
+NS00201,INS 927a,ins 927a,exact_or_alias,high
+NS00201,IN5 927a,in5 927a,ocr_candidate,low
+NS00201,Azodicarbonamide,azodicarbonamide,exact_or_alias,high
+NS00202,926,926,exact_or_alias,high
+NS00202,E926,e926,exact_or_alias,high
+NS00202,INS926,ins926,exact_or_alias,high
+NS00202,IN5926,in5926,ocr_candidate,low
+NS00202,INS 926,ins 926,exact_or_alias,high
+NS00202,IN5 926,in5 926,ocr_candidate,low
+NS00202,Chlorine dioxide,chlorine dioxide,exact_or_alias,high
+NS00203,443,443,exact_or_alias,high
+NS00203,BVO,bvo,exact_or_alias,high
+NS00203,E443,e443,exact_or_alias,high
+NS00203,INS443,ins443,exact_or_alias,high
+NS00203,IN5443,in5443,ocr_candidate,low
+NS00203,INS 443,ins 443,exact_or_alias,high
+NS00203,IN5 443,in5 443,ocr_candidate,low
+NS00203,Brominated vegetable oil,brominated vegetable oil,exact_or_alias,high
+NS00200,bromate,bromate,exact_or_alias,high
+NS00204,284,284,exact_or_alias,high
+NS00204,2b4,2b4,ocr_candidate,low
+NS00204,E284,e284,exact_or_alias,high
+NS00204,E2b4,e2b4,ocr_candidate,low
+NS00204,INS284,ins284,exact_or_alias,high
+NS00204,INS2b4,ins2b4,ocr_candidate,low
+NS00204,IN5284,in5284,ocr_candidate,low
+NS00204,INS 284,ins 284,exact_or_alias,high
+NS00204,IN5 284,in5 284,ocr_candidate,low
+NS00204,INS 2b4,ins 2b4,ocr_candidate,low
+NS00204,Boric acid,boric acid,exact_or_alias,high
+NS00204,Orthoboric acid,orthoboric acid,exact_or_alias,high
+NS00205,285,285,exact_or_alias,high
+NS00205,2b5,2b5,ocr_candidate,low
+NS00205,28s,28s,ocr_candidate,low
+NS00205,E285,e285,exact_or_alias,high
+NS00205,E28s,e28s,ocr_candidate,low
+NS00205,E2b5,e2b5,ocr_candidate,low
+NS00205,Borax,borax,exact_or_alias,high
+NS00205,INS285,ins285,exact_or_alias,high
+NS00205,INS2b5,ins2b5,ocr_candidate,low
+NS00205,INS28s,ins28s,ocr_candidate,low
+NS00205,IN5285,in5285,ocr_candidate,low
+NS00205,INS 285,ins 285,exact_or_alias,high
+NS00205,INS 28s,ins 28s,ocr_candidate,low
+NS00205,IN5 285,in5 285,ocr_candidate,low
+NS00205,INS 2b5,ins 2b5,ocr_candidate,low
+NS00205,Sodium tetraborate,sodium tetraborate,exact_or_alias,high
+NS00206,Formalin,formalin,exact_or_alias,high
+NS00206,methanal,methanal,exact_or_alias,high
+NS00206,formaldehyde,formaldehyde,exact_or_alias,high
+NS00207,Melamine,melamine,exact_or_alias,high
+NS00207,"1,3,5-triazine-2,4,6-triamine",1 3 5-triazine-2 4 6-triamine,exact_or_alias,high
+NS00208,Pb,pb,exact_or_alias,high
+NS00208,Lead,lead,exact_or_alias,high
+NS00208,lead compounds,lead compounds,exact_or_alias,high
+NS00209,As,as,exact_or_alias,high
+NS00209,Arsenic,arsenic,exact_or_alias,high
+NS00209,arsenate,arsenate,exact_or_alias,high
+NS00209,arsenite,arsenite,exact_or_alias,high
+NS00209,inorganic arsenic,inorganic arsenic,exact_or_alias,high
+NS00210,Hg,hg,exact_or_alias,high
+NS00210,Mercury,mercury,exact_or_alias,high
+NS00210,methylmercury,methylmercury,exact_or_alias,high
+NS00210,inorganic mercury,inorganic mercury,exact_or_alias,high
+NS00211,Cd,cd,exact_or_alias,high
+NS00211,Cadmium,cadmium,exact_or_alias,high
+NS00211,cadmium compounds,cadmium compounds,exact_or_alias,high
+NS00212,AFB1,afb1,exact_or_alias,high
+NS00212,AF81,af81,ocr_candidate,low
+NS00212,AFBl,afbl,ocr_candidate,low
+NS00212,aflatoxin,aflatoxin,exact_or_alias,high
+NS00212,aflatoxin B1,aflatoxin b1,exact_or_alias,high
+NS00212,af1atoxin B1,af1atoxin b1,ocr_candidate,low
+NS00212,aflat0xin B1,aflat0xin b1,ocr_candidate,low
+NS00212,aflatoxin Bl,aflatoxin bl,ocr_candidate,low
+NS00212,aflatoxin 81,aflatoxin 81,ocr_candidate,low
+NS00213,OTA,ota,exact_or_alias,high
+NS00213,ochratoxin,ochratoxin,exact_or_alias,high
+NS00213,Ochratoxin A,ochratoxin a,exact_or_alias,high
+NS00214,DON,don,exact_or_alias,high
+NS00214,vomitoxin,vomitoxin,exact_or_alias,high
+NS00214,Deoxynivalenol,deoxynivalenol,exact_or_alias,high
+NS00215,Patulin,patulin,exact_or_alias,high
+NS00216,ZEN,zen,exact_or_alias,high
+NS00216,Zearalenone,zearalenone,exact_or_alias,high
+NS00217,FB1,fb1,exact_or_alias,high
+NS00217,F81,f81,ocr_candidate,low
+NS00217,FBl,fbl,ocr_candidate,low
+NS00217,fumonisin,fumonisin,exact_or_alias,high
+NS00217,Fumonisin B1,fumonisin b1,exact_or_alias,high
+NS00217,Fum0nisin B1,fum0nisin b1,ocr_candidate,low
+NS00217,Fumonisin 81,fumonisin 81,ocr_candidate,low
+NS00217,Fumoni5in B1,fumoni5in b1,ocr_candidate,low
+NS00217,Fumonisin Bl,fumonisin bl,ocr_candidate,low
+NS00218,PHO,pho,exact_or_alias,high
+NS00218,Trans fat,trans fat,exact_or_alias,high
+NS00218,Trans fatty acids,trans fatty acids,exact_or_alias,high
+NS00218,partially hydrogenated oil,partially hydrogenated oil,exact_or_alias,high
+NS00219,PHVO,phvo,exact_or_alias,high
+NS00219,hydrogenated vegetable fat,hydrogenated vegetable fat,exact_or_alias,high
+NS00219,partially hydrogenated oil,partially hydrogenated oil,exact_or_alias,high
+NS00219,Partially hydrogenated vegetable oil,partially hydrogenated vegetable oil,exact_or_alias,high
+NS00220,Hydrogenated fat,hydrogenated fat,exact_or_alias,high
+NS00220,hydrogenated palm oil,hydrogenated palm oil,exact_or_alias,high
+NS00220,Hydrogenated vegetable oil,hydrogenated vegetable oil,exact_or_alias,high
+NS00221,Palm oil,palm oil,exact_or_alias,high
+NS00221,Palmolein,palmolein,exact_or_alias,high
+NS00221,palm olein,palm olein,exact_or_alias,high
+NS00221,palm kernel oil,palm kernel oil,exact_or_alias,high
+NS00222,HFCS,hfcs,exact_or_alias,high
+NS00222,isoglucose,isoglucose,exact_or_alias,high
+NS00222,glucose-fructose syrup,glucose-fructose syrup,exact_or_alias,high
+NS00222,High fructose corn syrup,high fructose corn syrup,exact_or_alias,high
+NS00223,Fructose-glucose syrup,fructose-glucose syrup,exact_or_alias,high
+NS00223,Glucose-fructose syrup,glucose-fructose syrup,exact_or_alias,high
+NS00223,HFCS (depending on composition),hfcs depending on composition,exact_or_alias,high
+NS00224,Invert syrup,invert syrup,exact_or_alias,high
+NS00224,inverted sugar,inverted sugar,exact_or_alias,high
+NS00224,Invert sugar syrup,invert sugar syrup,exact_or_alias,high
+NS00225,Maltodextrin,maltodextrin,exact_or_alias,high
+NS00225,glucose polymer,glucose polymer,exact_or_alias,high
+NS00226,Sucrose,sucrose,exact_or_alias,high
+NS00226,beet sugar,beet sugar,exact_or_alias,high
+NS00226,cane sugar,cane sugar,exact_or_alias,high
+NS00226,white sugar,white sugar,exact_or_alias,high
+NS00226,Refined sugar,refined sugar,exact_or_alias,high
+NS00227,Corn syrup,corn syrup,exact_or_alias,high
+NS00227,starch syrup,starch syrup,exact_or_alias,high
+NS00227,Glucose syrup,glucose syrup,exact_or_alias,high
+NS00228,Fructose,fructose,exact_or_alias,high
+NS00228,levulose,levulose,exact_or_alias,high
+NS00228,Fruit sugar,fruit sugar,exact_or_alias,high
+NS00229,Maltose,maltose,exact_or_alias,high
+NS00229,Malt sugar,malt sugar,exact_or_alias,high
+NS00230,Dextrose,dextrose,exact_or_alias,high
+NS00230,D-glucose,d-glucose,exact_or_alias,high
+NS00230,grape sugar,grape sugar,exact_or_alias,high
+NS00231,Artificial flavour,artificial flavour,exact_or_alias,high
+NS00231,Artificial flavouring,artificial flavouring,exact_or_alias,high
+NS00231,nature-identical flavour (jurisdiction-dependent),nature-identical flavour jurisdiction-dependent,exact_or_alias,high
+NS00218,partially hydrogenated,partially hydrogenated,alias_added,high
+NS00219,partially hydrogenated,partially hydrogenated,alias_added,high
+NS00220,hydrogenated oil,hydrogenated oil,alias_added,high
+NS00070,sulfites,sulfites,alias_added,high
+NS00070,sulphite,sulphite,alias_added,high
+NS00237,Potassium chloride,potassium chloride,exact_or_alias,high
+NS00237,E508,e508,exact_or_alias,high
+NS00237,INS 508,ins 508,exact_or_alias,high
+NS00237,508,508,contextual_code,medium

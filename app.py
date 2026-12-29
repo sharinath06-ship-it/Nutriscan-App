@@ -9,7 +9,6 @@ import json
 import io
 import sys
 from datetime import datetime
-from difflib import SequenceMatcher
 from dotenv import load_dotenv
 
 # Prevent circular-import double execution: modules/pages.py does `import app`.
@@ -24,6 +23,7 @@ from reportlab.lib.styles import getSampleStyleSheet, ParagraphStyle
 from reportlab.lib.enums import TA_CENTER
 from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, Table, TableStyle, Image as RLImage
 from PIL import Image
+from modules.ocr_preprocessing import prepare_label_image
 
 from modules.scan_analysis import (
     HIGH_CONCERN_KEYWORDS as _scan_high_concern_keywords,
@@ -107,8 +107,24 @@ except Exception as e:
     RAPID_AVAILABLE = False
     RAPID_ERROR = str(e)
 
-# Either engine is enough to scan
-OCR_AVAILABLE = RAPID_AVAILABLE or PADDLE_AVAILABLE
+# Tesseract is a lightweight final fallback. It is especially useful when
+# PaddleOCR/PaddleX versions conflict or when the app is launched with the
+# wrong Python interpreter.
+try:
+    import pytesseract
+    pytesseract.get_tesseract_version()
+    TESSERACT_AVAILABLE = True
+    TESSERACT_ERROR = ""
+except Exception as e:
+    TESSERACT_AVAILABLE = False
+    TESSERACT_ERROR = str(e)
+
+# Any one engine is enough to scan.
+OCR_AVAILABLE = (
+    RAPID_AVAILABLE
+    or PADDLE_AVAILABLE
+    or TESSERACT_AVAILABLE
+)
 
 
 # ============================================================
@@ -151,6 +167,8 @@ DEFAULTS = {
     "otp_verified": False,
     "analysis_result": None,
     "ocr_text": "",
+    "last_scanned_image_hash": "",
+    "scan_upload_version": 0,
 }
 
 for key, value in DEFAULTS.items():
@@ -229,6 +247,14 @@ try:
                 st.session_state.ocr_text = _snap["analysis_result"].get(
                     "ocr_text", ""
                 )
+            st.session_state.last_scanned_image_hash = _snap.get(
+                "last_scanned_image_hash", st.session_state.get("last_scanned_image_hash", "")
+            )
+            if _snap.get("scan_image_bytes"):
+                st.session_state.scan_image_bytes = _snap["scan_image_bytes"]
+                st.session_state.scan_image_name = _snap.get(
+                    "scan_image_name", "restored_food_label.jpg"
+                )
             if _snap.get("nutribot_messages") is not None:
                 st.session_state.nutribot_messages = _snap[
                     "nutribot_messages"
@@ -248,351 +274,251 @@ except Exception:
 st.markdown(
     """
     <style>
+    :root {
+        --nutri-primary:#142B6F;
+        --nutri-deep:#080F25;
+        --nutri-secondary:#1E40AF;
+        --nutri-gold:#D4AF37;
+        --nutri-light:#60A5FA;
+        --nutri-white:#FFFFFF;
+        --nutri-muted:#C7D8F5;
+        --nutri-panel:#101D42;
+        --nutri-panel-raised:#142B6F;
+        --nutri-border:rgba(96,165,250,.28);
+    }
+    html,body,#root,.stApp,[data-testid="stAppViewContainer"],
+    [data-testid="stMain"],.main,.stMainBlockContainer {
+        background:radial-gradient(ellipse at 12% 0%,#162d68 0%,#0b1530 42%,var(--nutri-deep) 100%)!important;
+        color:var(--nutri-white)!important;
+    }
+    /* One predictable page scroller: keep the document in Streamlit's main
+       region and avoid accidental nested scrolling inside content wrappers. */
+    html { scroll-behavior:smooth;scroll-padding-top:1.25rem;scrollbar-color:#315BC4 #080F25; }
+    body { overflow:hidden; }
+    [data-testid="stAppViewContainer"] { height:100dvh!important;overflow:hidden!important; }
+    section[data-testid="stMain"] {
+        height:100%!important;min-height:0!important;overflow-y:auto!important;overflow-x:hidden!important;
+        scroll-behavior:smooth;scroll-padding-top:1.5rem;overscroll-behavior-y:contain;
+        scrollbar-color:#315BC4 #080F25;scrollbar-width:thin;
+    }
+    section[data-testid="stMain"]::-webkit-scrollbar { width:10px; }
+    section[data-testid="stMain"]::-webkit-scrollbar-track { background:#080F25;border-radius:10px; }
+    section[data-testid="stMain"]::-webkit-scrollbar-thumb { background:linear-gradient(180deg,#60A5FA,#1E40AF);border:2px solid #080F25;border-radius:10px; }
+    section[data-testid="stMain"]::-webkit-scrollbar-thumb:hover { background:linear-gradient(180deg,#D4AF37,#60A5FA); }
+    .main .block-container { max-width:1240px;padding:2rem 2rem 4.5rem; }
+    .main [data-testid="stVerticalBlock"] { gap:1rem; }
+    .main [data-testid="stHorizontalBlock"] { gap:1rem!important;align-items:stretch; }
+    .main [data-testid="stElementContainer"] { scroll-margin-top:1.5rem; }
+    .main [data-testid="stVerticalBlockBorderWrapper"] { height:100%; }
+    .main h2 { margin-top:1.55rem!important;margin-bottom:.85rem!important; }
+    .main h3 { margin-top:1.2rem!important;margin-bottom:.65rem!important; }
+    .main hr { margin:1.35rem 0!important;border-color:rgba(96,165,250,.25)!important; }
+    header[data-testid="stHeader"],div[data-testid="stToolbar"] { background:rgba(8,15,37,.92)!important; }
+    section[data-testid="stSidebar"] {
+        background:linear-gradient(180deg,#0B1530 0%,#101D42 68%,#142B6F 100%)!important;
+        border-right:1px solid rgba(96,165,250,.22);
+    }
+    section[data-testid="stSidebar"] * { color:#F8FAFF; }
+    h1,h2,h3,h4 { color:#FFFFFF!important;letter-spacing:-.025em; }
+    h1 { font-size:2rem!important;font-weight:760!important;margin-bottom:.3rem!important; }
+    h1::after { content:"";display:block;width:54px;height:3px;margin-top:10px;border-radius:9px;background:var(--nutri-gold); }
+    p,label,.stMarkdown,[data-testid="stCaptionContainer"],.stCaption { color:#E6EEFF; }
+    div[data-testid="stMetric"] {
+        background:linear-gradient(145deg,#142B6F,#101D42)!important;
+        border:1px solid var(--nutri-border);border-radius:18px;padding:16px 18px;
+        box-shadow:0 12px 30px rgba(0,0,0,.2),inset 0 1px 0 rgba(255,255,255,.06);
+    }
+    div[data-testid="stMetric"] label,[data-testid="stMetricLabel"] { color:#BFDBFE!important; }
+    div[data-testid="stMetricValue"] { color:#FFFFFF!important;font-weight:750; }
 
-    /* Import Google Fonts */
-    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+    /* Keep action controls simple, legible and consistent. */
+    .stApp .stButton > button,.stApp .stDownloadButton > button,
+    .stApp .stLinkButton > a,.stApp div[data-testid="stFormSubmitButton"] button,
+    .stApp div[data-testid="stFileUploader"] button,
+    .stApp div[data-testid="stCameraInput"] button,
+    .stApp button[data-testid="stChatInputSubmitButton"] {
+        background:#1E40AF!important;background-color:#1E40AF!important;
+        color:#FFFFFF!important;border:1px solid #60A5FA!important;
+        border-radius:10px!important;font-size:.95rem!important;
+        font-weight:650!important;min-height:2.75rem!important;
+        box-shadow:none!important;transform:none!important;filter:none!important;
+        transition:background-color .15s ease,border-color .15s ease!important;
+    }
+    .stApp .stButton > button[kind="primary"],.stApp button[kind="primary"],
+    .stApp [data-testid="stBaseButton-primary"] {
+        background:#D4AF37!important;background-color:#D4AF37!important;
+        color:#08112B!important;border-color:#E7C86A!important;
+    }
+    .stApp .stButton > button[kind="primary"] *,
+    .stApp button[kind="primary"] *,
+    .stApp [data-testid="stBaseButton-primary"] * { color:#08112B!important;fill:#08112B!important; }
+    /* Make the two scan entry actions easy to spot and read. */
+    .stApp div[data-testid="stFileUploader"] section button,
+    .stApp div[data-testid="stCameraInput"] button {
+        background:#D4AF37!important;background-color:#D4AF37!important;
+        color:#08112B!important;border:1px solid #E7C86A!important;
+        border-radius:10px!important;font-weight:700!important;
+        min-height:2.75rem!important;box-shadow:none!important;
+    }
+    .stApp div[data-testid="stFileUploader"] section button *,
+    .stApp div[data-testid="stCameraInput"] button * {
+        color:#08112B!important;fill:#08112B!important;opacity:1!important;
+    }
+    .stApp div[data-testid="stFileUploader"] section button:hover,
+    .stApp div[data-testid="stCameraInput"] button:hover {
+        background:#E7C86A!important;background-color:#E7C86A!important;
+        border-color:#F5DF9A!important;
+    }
+    .stApp div[data-testid="stCameraInput"] button:disabled {
+        background:#263B72!important;background-color:#263B72!important;
+        color:#DCE7FF!important;border-color:#607DBB!important;
+    }
+    .stApp div[data-testid="stCameraInput"] button:disabled * {
+        color:#DCE7FF!important;fill:#DCE7FF!important;
+    }
+    .stApp .stButton > button *, .stApp .stDownloadButton > button *,
+    .stApp .stLinkButton > a *, .stApp div[data-testid="stFileUploader"] button *,
+    .stApp div[data-testid="stCameraInput"] button *,
+    .stApp button[data-testid="stChatInputSubmitButton"] * {
+        color:inherit!important;fill:currentColor!important;opacity:1!important;
+    }
+    .stApp .stButton > button:hover,.stApp .stDownloadButton > button:hover,
+    .stApp .stLinkButton > a:hover,.stApp div[data-testid="stFileUploader"] button:hover,
+    .stApp div[data-testid="stCameraInput"] button:hover,
+    .stApp button[data-testid="stChatInputSubmitButton"]:hover {
+        background:#315BC4!important;border-color:#D4AF37!important;
+    }
+    .stApp .stButton > button[kind="primary"]:hover,.stApp button[kind="primary"]:hover {
+        background:#E7C86A!important;color:#08112B!important;
+    }
+    .stApp button:focus-visible { outline:3px solid #D4AF37!important;outline-offset:2px; }
+    .stApp button:disabled { opacity:.78!important;color:#DCE7FF!important;background:#17316F!important;cursor:not-allowed!important; }
+    div[data-testid="stCameraInput"] video,div[data-testid="stCameraInput"] canvas { background:#101D42!important;border-radius:12px; }
 
-    /* Main title - Clean white */
-    .main-title {
-        text-align: center;
-        font-family: 'Inter', sans-serif;
-        font-size: 48px;
-        font-weight: 700;
-        margin-bottom: 5px;
-        color: #ffffff;
+    div[data-baseweb="select"] > div > div:last-child,
+    div[data-baseweb="select"] > div > div:last-child > div,
+    div[data-baseweb="select"] [aria-hidden="true"] {
+        background:transparent!important;background-color:transparent!important;
+        color:var(--nutri-light)!important;border-color:transparent!important;box-shadow:none!important;
+    }
+    div[data-baseweb="select"] svg,div[data-baseweb="select"] svg * {
+        fill:var(--nutri-light)!important;color:var(--nutri-light)!important;stroke:var(--nutri-light)!important;
+    }
+    .stApp [data-testid="stMultiSelect"] button,
+    .stApp [data-testid="stMultiSelect"] [role="button"],
+    .stApp [data-testid="stMultiSelect"] [data-testid^="stBaseButton"],
+    .stApp [data-testid="stMultiSelect"] [aria-hidden="true"],
+    .stApp [data-testid="stMultiSelect"] [aria-hidden="true"] * {
+        background:transparent!important;background-color:transparent!important;
+        color:var(--nutri-light)!important;fill:var(--nutri-light)!important;
+        border-color:transparent!important;box-shadow:none!important;
+    }
+    input,textarea,div[data-baseweb="select"] > div {
+        background:#101D42!important;color:#FFFFFF!important;border-color:#315BC4!important;
+        border-radius:11px!important;
+    }
+    div[data-baseweb="select"] button,div[data-baseweb="select"] [role="button"],
+    [data-testid="stSelectbox"] button,[data-testid="stMultiSelect"] button {
+        min-height:1.4rem!important;padding:.15rem .35rem!important;
+        background:transparent!important;background-color:transparent!important;
+        color:var(--nutri-light)!important;border:0!important;box-shadow:none!important;
+    }
+    div[data-baseweb="select"] svg,div[data-baseweb="select"] svg *,
+    [data-testid="stSelectbox"] svg,[data-testid="stSelectbox"] svg * {
+        fill:var(--nutri-light)!important;color:var(--nutri-light)!important;stroke:var(--nutri-light)!important;
+    }
+    input::placeholder,textarea::placeholder { color:#A9C4F3!important;opacity:1!important; }
+    input:focus,textarea:focus { border-color:var(--nutri-gold)!important;box-shadow:0 0 0 2px rgba(212,175,55,.18)!important; }
+    div[data-testid="stExpander"],div[data-testid="stFileUploader"],
+    div[data-testid="stCameraInput"],div[data-testid="stDataFrame"],div[data-testid="stTable"],
+    div[data-testid="stVerticalBlockBorderWrapper"] {
+        background:linear-gradient(145deg,#101D42,#0D1734)!important;
+        border:1px solid var(--nutri-border)!important;border-radius:18px;
+        box-shadow:0 9px 26px rgba(0,0,0,.16);
+    }
+    div[data-testid="stFileUploader"],div[data-testid="stCameraInput"] { padding:12px; }
+    div[data-testid="stFileUploader"] section {
+        background:rgba(30,64,175,.22)!important;border:1px dashed rgba(96,165,250,.58)!important;border-radius:14px;
+    }
+    div[data-testid="stAlert"],[role="alert"],div[data-testid="stToast"],
+    div[data-testid="stStatusWidget"] {
+        background:linear-gradient(135deg,#142B6F,#101D42)!important;
+        color:#FFFFFF!important;border:1px solid var(--nutri-border)!important;border-radius:15px;
+    }
+    div[data-testid="stAlert"] *,[role="alert"] *,div[data-testid="stToast"] * { color:#FFFFFF!important; }
+    div[data-testid="stBottom"],div[data-testid="stBottomBlockContainer"],.stBottom { background:var(--nutri-deep)!important;box-shadow:none!important; }
+    div[data-testid="stChatInput"] {
+        background:#101D42!important;border:1px solid rgba(96,165,250,.38)!important;
+        border-radius:17px!important;box-shadow:0 9px 28px rgba(0,0,0,.25)!important;
+    }
+    div[data-testid="stChatInput"] textarea { background:transparent!important;color:#FFFFFF!important; }
+    div[data-testid="stChatMessage"] { background:#101D42!important;border:1px solid var(--nutri-border)!important;border-radius:16px;padding:10px 14px; }
+    [role="listbox"],[role="option"],div[data-baseweb="popover"],[data-baseweb="menu"],
+    [role="menu"],[role="menuitem"],[role="dialog"],div[data-testid="stPopover"],div[data-testid="stModal"] {
+        background:#101D42!important;color:#FFFFFF!important;border-color:var(--nutri-border)!important;
+    }
+    [role="option"]:hover,[role="option"][aria-selected="true"] { background:#1E40AF!important; }
+    input[type="checkbox"],input[type="radio"] { accent-color:var(--nutri-gold); }
+    table,thead,tbody,tr,th,td,[role="grid"],[role="row"],[role="gridcell"] {
+        background:#101D42!important;color:#FFFFFF!important;border-color:var(--nutri-border)!important;
+    }
+    pre,code,div[data-testid="stCode"] { background:#0B1530!important;color:#DBEAFE!important;border-color:var(--nutri-border)!important; }
+    a,a:visited { color:#93C5FD; }
+    hr { border-color:rgba(96,165,250,.26); }
+    .main-title { color:#FFFFFF;font-size:clamp(2.4rem,5vw,4rem);font-weight:800;letter-spacing:-.045em;line-height:1.02; }
+    .subtitle { color:#BFDBFE;font-size:1.2rem;font-weight:600;margin:.5rem 0 .85rem;animation:nutri-rise .7s ease both; }
+    .home-hero {
+        padding:34px 38px;border-radius:26px;margin:.2rem 0 1.35rem;
+        border:1px solid rgba(212,175,55,.68);
+        background:radial-gradient(circle at 90% 18%,rgba(96,165,250,.22),transparent 32%),linear-gradient(120deg,#080F25 0%,#142B6F 62%,#1E40AF 100%);
+        box-shadow:0 18px 42px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.08);
+    }
+    .home-hero h1 { margin:0!important;font-size:clamp(2.5rem,5vw,4.2rem)!important; }
+    .home-hero h1::after { display:none; }
+    .home-hero p { color:#E6EEFF;margin:.55rem 0 0;max-width:760px;line-height:1.65; }
+    /* Prevent default Streamlit status/alert colors from leaking into the theme. */
+    .stApp [data-testid*="stAlert"],.stApp [role="alert"],
+    .stApp section[data-testid="stSidebar"] [data-testid*="stAlert"] {
+        background:linear-gradient(135deg,#142B6F,#101D42)!important;
+        background-color:#142B6F!important;color:#FFFFFF!important;
+        border-color:rgba(96,165,250,.38)!important;
+    }
+    .stApp [data-testid*="stAlert"] *, .stApp [role="alert"] * {
+        color:#FFFFFF!important;
+    }
+    .stApp [data-testid*="stAlert"] svg,.stApp [role="alert"] svg { fill:var(--nutri-gold)!important;color:var(--nutri-gold)!important; }
+    /* Streamlit success/info components are status regions and may paint their
+       green surface on an inner wrapper. Force every status layer into the blue theme. */
+    .stApp .stAlert,.stApp .stAlert > div,.stApp [role="status"],
+    .stApp [role="status"] > div,.stApp [data-testid*="Status"],
+    .stApp [data-testid*="Alert"],.stApp [data-testid*="Notification"],
+    .stApp [data-testid*="Alert"] > div,.stApp [data-testid*="Status"] > div,
+    .stApp [data-testid*="Notification"] > div {
+        background:linear-gradient(135deg,#142B6F,#101D42)!important;
+        background-color:#142B6F!important;color:#FFFFFF!important;
+        border-color:rgba(96,165,250,.38)!important;
+    }
+    .stApp .stAlert *, .stApp [role="status"] *,
+    .stApp [data-testid*="Alert"] *, .stApp [data-testid*="Status"] *,
+    .stApp [data-testid*="Notification"] * { color:#FFFFFF!important; }
+    .stApp .stAlert svg,.stApp [role="status"] svg,
+    .stApp [data-testid*="Alert"] svg,.stApp [data-testid*="Status"] svg {
+        fill:var(--nutri-gold)!important;color:var(--nutri-gold)!important;
     }
 
-    /* Subtitle */
-    .subtitle {
-        text-align: center;
-        font-family: 'Inter', sans-serif;
-        font-size: 18px;
-        font-weight: 300;
-        color: #a0a0a0;
-        margin-bottom: 25px;
+    .stTabs [data-baseweb="tab-list"] { background:#101D42;border:1px solid var(--nutri-border);border-radius:14px;padding:4px;gap:4px; }
+    .stTabs [data-baseweb="tab"] { color:#BFDBFE!important;border-radius:11px; }
+    .stTabs [aria-selected="true"] { background:linear-gradient(135deg,var(--nutri-gold),#E7C86A)!important;color:#080F25!important; }
+    .stProgress > div > div > div > div { background:linear-gradient(90deg,var(--nutri-light),var(--nutri-gold)); }
+    @keyframes nutri-rise { from {opacity:0;transform:translateY(8px)} to {opacity:1;transform:translateY(0)} }
+    @keyframes nutri-enter { from {opacity:0;transform:translateY(7px)} to {opacity:1;transform:translateY(0)} }
+    .main [data-testid="stVerticalBlockBorderWrapper"],.main [data-testid="stAlert"],.main [data-testid="stExpander"] { animation:nutri-enter .38s cubic-bezier(.2,.75,.25,1) both; }
+    @media (max-width:720px) {
+        .main .block-container {padding:1.1rem 1rem 3rem}
+        .home-hero {padding:25px 22px}
+        .main [data-testid="stHorizontalBlock"] {gap:.7rem!important}
     }
-
-    /* Main container - Pure black */
-    .stApp {
-        background: #000000;
-        min-height: 100vh;
-    }
-
-    /* Sidebar - Pure black */
-    .stSidebar {
-        background: #000000;
-        border-right: 1px solid #222222;
-    }
-
-    /* Cards - Pure black */
-    .stCard, .stContainer {
-        background: #000000;
-        border: 1px solid #222222;
-        border-radius: 12px;
-        padding: 20px;
-        margin: 10px 0;
-    }
-
-    /* Buttons - Dark with white text */
-    .stButton > button {
-        background: #1a1a1a;
-        color: #ffffff;
-        border: 1px solid #333333;
-        border-radius: 8px;
-        font-weight: 600;
-        font-family: 'Inter', sans-serif;
-        transition: all 0.2s ease;
-    }
-
-    .stButton > button:hover {
-        background: #2a2a2a;
-        border-color: #555555;
-    }
-
-    /* Input fields - Pure black */
-    .stTextInput > div > input {
-        background: #000000;
-        border: 1px solid #333333;
-        border-radius: 8px;
-        color: #ffffff;
-        font-family: 'Inter', sans-serif;
-    }
-
-    /* Selectbox - Pure black */
-    .stSelectbox > div > div {
-        background: #000000;
-        border: 1px solid #333333;
-        border-radius: 8px;
-        color: #ffffff;
-    }
-
-    /* Expander - Pure black */
-    .stExpander {
-        border: 1px solid #222222;
-        border-radius: 8px;
-        background: #000000;
-    }
-
-    /* Metrics - Pure black */
-    .stMetric {
-        background: #000000;
-        border-radius: 8px;
-        padding: 15px;
-        border: 1px solid #222222;
-    }
-
-    .stMetric label {
-        color: #a0a0a0;
-        font-family: 'Inter', sans-serif;
-        font-weight: 500;
-    }
-
-    .stMetric .css-1fv8s86 {
-        color: #ffffff;
-        font-size: 24px;
-        font-weight: 700;
-    }
-
-    /* Alerts */
-    .stAlert {
-        border-radius: 8px;
-        border: 1px solid;
-        font-family: 'Inter', sans-serif;
-    }
-
-    /* Tables */
-    .stTable {
-        border: 1px solid #333333;
-        border-radius: 8px;
-    }
-
-    /* Divider */
-    hr {
-        border: none;
-        height: 1px;
-        background: #333333;
-        margin: 20px 0;
-    }
-
-    /* Chat messages */
-    .stChatMessage {
-        background: #1a1a1a;
-        border: 1px solid #333333;
-        border-radius: 8px;
-    }
-
-    /* File uploader */
-    .stFileUploader {
-        background: #1a1a1a;
-        border: 1px dashed #444444;
-        border-radius: 8px;
-    }
-
-    /* Progress bar */
-    .stProgress > div > div {
-        background: #ffffff;
-    }
-
-    /* Radio buttons */
-    .stRadio > label > div {
-        color: #ffffff;
-    }
-
-    /* Checkbox */
-    .stCheckbox > label > div {
-        color: #ffffff;
-    }
-
-    /* Tabs */
-    .stTabs [data-baseweb="tab-list"] {
-        gap: 8px;
-    }
-
-    .stTabs [data-baseweb="tab"] {
-        background: #1a1a1a;
-        color: #a0a0a0;
-        border-radius: 8px 8px 0 0;
-        border: 1px solid #333333;
-    }
-
-    .stTabs [aria-selected="true"] {
-        background: #ffffff;
-        color: #0a0a0a;
-    }
-
-    /* Number input */
-    .stNumberInput > div > input {
-        background: #1a1a1a;
-        border: 1px solid #444444;
-        border-radius: 8px;
-        color: #ffffff;
-    }
-
-    /* Time input */
-    .stTimeInput > div > input {
-        background: #1a1a1a;
-        border: 1px solid #444444;
-        border-radius: 8px;
-        color: #ffffff;
-    }
-
-    /* Multiselect */
-    .stMultiSelect > div > div {
-        background: #1a1a1a;
-        border: 1px solid #444444;
-        border-radius: 8px;
-        color: #ffffff;
-    }
-
-    /* Text area */
-    .stTextArea > div > textarea {
-        background: #1a1a1a;
-        border: 1px solid #444444;
-        border-radius: 8px;
-        color: #ffffff;
-    }
-
-    /* Download button */
-    .stDownloadButton > button {
-        background: #ffffff;
-        color: #0a0a0a;
-        border: none;
-        border-radius: 8px;
-        font-weight: 600;
-    }
-
-    /* Status */
-    .stStatus {
-        background: #1a1a1a;
-        border: 1px solid #333333;
-        border-radius: 8px;
-    }
-
-    /* Spinner text */
-    .stSpinner > div {
-        border-color: #ffffff transparent transparent transparent;
-    }
-
-    /* ---------- MOBILE / SMALL SCREENS ---------- */
-    @media (max-width: 768px) {
-        .main-title {
-            font-size: 30px;
-        }
-
-        .subtitle {
-            font-size: 14px;
-        }
-
-        .grade-box {
-            padding: 14px 8px !important;
-        }
-
-        .grade-num {
-            font-size: 36px !important;
-        }
-
-        .stButton > button {
-            width: 100%;
-            padding: 12px;
-        }
-
-        /* prevent horizontal scrolling */
-        .stApp {
-            overflow-x: hidden;
-        }
-    }
-
-    /* Text color overrides */
-    .stMarkdown, .stText, .stCaption {
-        color: #e0e0e0;
-    }
-
-    /* Label color */
-    .stLabel {
-        color: #a0a0a0;
-    }
-
-    /* Success/Info/Warning/Error text */
-    .stSuccess, .stInfo, .stWarning, .stError {
-        color: #e0e0e0;
-    }
-
-    /* ---------- ANIMATIONS (diamond silver on black) ---------- */
-    @keyframes fadeUp {
-        from { opacity: 0; transform: translateY(18px); }
-        to { opacity: 1; transform: translateY(0); }
-    }
-    @keyframes glowPulse {
-        0%, 100% { text-shadow: 0 0 12px rgba(226, 232, 240, 0.3), 0 0 40px rgba(226, 232, 240, 0.12); }
-        50% { text-shadow: 0 0 24px rgba(226, 232, 240, 0.55), 0 0 70px rgba(226, 232, 240, 0.22); }
-    }
-    @keyframes floatSoft {
-        0%, 100% { transform: translateY(0px); }
-        50% { transform: translateY(-5px); }
-    }
-    @keyframes borderGlow {
-        0%, 100% { border-color: #2a2a2a; box-shadow: 0 0 6px rgba(226, 232, 240, 0.07); }
-        50% { border-color: rgba(226, 232, 240, 0.4); box-shadow: 0 0 18px rgba(226, 232, 240, 0.18); }
-    }
-    @keyframes pulseSoft {
-        0%, 100% { transform: scale(1); }
-        50% { transform: scale(1.025); }
-    }
-
-    /* Diamond silver gradient title */
-    .main-title {
-        background: linear-gradient(135deg, #f8fafc 0%, #cbd5e1 30%, #94a3b8 55%, #f1f5f9 80%, #cbd5e1 100%);
-        background-size: 200% auto;
-        -webkit-background-clip: text;
-        background-clip: text;
-        -webkit-text-fill-color: transparent;
-        color: #cbd5e1;
-        animation: glowPulse 3s ease-in-out infinite;
-        letter-spacing: 2px;
-    }
-
-    /* Bright silver subtitle */
-    .subtitle {
-        color: #f1f5f9;
-        letter-spacing: 1.5px;
-        font-weight: 300;
-    }
-
-    /* Typewriter cursor */
-    .typewriter-cursor {
-        display: inline-block;
-        width: 2px;
-        height: 1.1em;
-        background: #e2e8f0;
-        margin-left: 4px;
-        vertical-align: text-bottom;
-        animation: blink 0.8s step-end infinite;
-    }
-    @keyframes blink {
-        0%, 100% { opacity: 1; }
-        50% { opacity: 0; }
-    }
-
-    /* Gentle entrance for content */
-    .stMarkdown, .stText, .stMetric, .stAlert, .stExpander {
-        animation: fadeUp 0.6s ease-out;
-    }
-
-    /* Cards float softly on hover with silver border glow */
-    .stCard:hover, .stContainer:hover {
-        animation: floatSoft 3s ease-in-out infinite, borderGlow 2.5s ease-in-out infinite;
-    }
-
-    /* Primary buttons pulse softly */
-    .stButton > button[data-testid="stButtonPrimary"], .stDownloadButton > button {
-        animation: pulseSoft 2.5s ease-in-out infinite;
-    }
-
-    /* Sidebar brand floats */
-    .stSidebar .stMarkdown:first-child {
-        animation: floatSoft 4s ease-in-out infinite;
-    }
-
+    @media (prefers-reduced-motion:reduce) { *,*::before,*::after {transition:none!important;scroll-behavior:auto!important;animation:none!important} }
     </style>
     """,
     unsafe_allow_html=True
@@ -676,50 +602,56 @@ def make_scan_pdf(scan, user_name, user_email, nutribot_messages=None, hydration
     # ----------------------------------------------------
     if hydration_result:
         story.append(Paragraph("Hydration Calculator", styles["Heading2"]))
-        story.append(Paragraph(f"<b>Weight:</b> {hydration_result['weight']} kg | <b>Gender:</b> {hydration_result['gender']} | <b>Age:</b> {hydration_result['age']} yrs", styles["BodyText"]))
-        story.append(Paragraph(f"<b>Activity:</b> {hydration_result['activity']}", styles["BodyText"]))
-        story.append(Paragraph(f"<b>Climate:</b> {hydration_result['climate']}", styles["BodyText"]))
-        if hydration_result.get("health_conditions") and "None" not in hydration_result["health_conditions"]:
-            story.append(Paragraph(f"<b>Health Conditions:</b> {', '.join(hydration_result['health_conditions'])}", styles["BodyText"]))
+        story.append(Paragraph(f"<b>Age:</b> {hydration_result['age']} yrs | <b>Reference:</b> general healthy-adult guidance", styles["BodyText"]))
         story.append(Spacer(1, 6))
-        hdata = [["Metric", "Value"], ["Base Requirement", f"{hydration_result['base_ml']} ml"], ["Total Daily Water", f"{hydration_result['total_ml']} ml"], ["Total in Liters", f"{hydration_result['total_liters']:.1f} L"], ["Glasses (250 ml)", f"{hydration_result['glasses']:.0f} glasses"]]
+        total_ml = hydration_result.get("total_ml")
+        total_liters = hydration_result.get("total_liters")
+        glasses = hydration_result.get("glasses")
+        hdata = [["Metric", "Value"], ["Reference", hydration_result.get("guidance", "General guidance")], ["Daily amount", f"{total_ml} ml" if total_ml else "No target; follow clinician guidance"], ["Litres", f"{total_liters:.1f} L" if isinstance(total_liters, (int, float)) else "Not set"], ["Approx. 250 ml glasses", f"{glasses:.0f}" if isinstance(glasses, (int, float)) else "Not set"]]
         htable = Table(hdata, repeatRows=1, colWidths=[220, 220])
         htable.setStyle(TableStyle([("BACKGROUND", (0,0), (-1,0), colors.lightgrey), ("GRID", (0,0), (-1,-1), 0.5, colors.grey), ("FONTNAME", (0,0), (-1,0), "Helvetica-Bold"), ("FONTSIZE", (0,0), (-1,-1), 8), ("VALIGN", (0,0), (-1,-1), "TOP")]))
         story.extend([htable, Spacer(1, 12)])
-        story.append(Paragraph("<i>Based on ICMR (35 ml/kg baseline) and WHO guidelines.</i>", small))
+        story.append(Paragraph("<i>ICMR-NIN 2024 Guideline 14: about 2 litres of water and other beverages for a normal healthy person. Hot weather and vigorous activity can increase needs; this report does not prescribe a fixed extra amount. Follow individualized clinical advice.</i>", small))
+        story.append(Paragraph('<link href="https://www.nin.res.in/dietaryguidelines/pdfjs/locale/DGI24thJune2024fin.pdf#page=106" color="blue">Source: ICMR-NIN Dietary Guidelines for Indians 2024, Guideline 14</link>', small))
 
     # ----------------------------------------------------
     # DIET RECOMMENDATION RESULT
     # ----------------------------------------------------
-    if diet_result:
+    if isinstance(diet_result, dict):
         story.append(Paragraph("Diet Recommendation", styles["Heading2"]))
-        story.append(Paragraph(f"<b>Age:</b> {diet_result['age']} yrs | <b>Gender:</b> {diet_result['gender']} | <b>Health Condition:</b> {diet_result['disease']}", styles["BodyText"]))
+        story.append(Paragraph(f"<b>Age:</b> {diet_result.get('age', 'Not recorded')} yrs | <b>Gender:</b> {diet_result.get('gender', 'Not recorded')} | <b>Health Condition:</b> {diet_result.get('disease', 'Not recorded')}", styles["BodyText"]))
         story.append(Spacer(1, 6))
-        story.append(Paragraph("<b>Daily Nutrient Requirements (ICMR RDA):</b>", styles["BodyText"]))
-        nutrients = diet_result["nutrients"]
+        story.append(Paragraph("<b>ICMR-NIN 2020 adult sedentary reference (EAR):</b>", styles["BodyText"]))
+        nutrients = diet_result.get("nutrients")
+        nutrients = nutrients if isinstance(nutrients, dict) else {}
         ndata = [["Nutrient", "Daily Requirement"]]
-        nutrient_labels = {"calories": "Calories", "protein": "Protein", "fiber": "Fiber", "iron": "Iron", "calcium": "Calcium", "vitamin_c": "Vitamin C", "vitamin_a": "Vitamin A", "folic_acid": "Folic Acid", "zinc": "Zinc", "vitamin_d": "Vitamin D"}
+        nutrient_labels = {"calories": "Energy", "protein": "Protein", "iron": "Iron", "calcium": "Calcium", "vitamin_c": "Vitamin C", "vitamin_a": "Vitamin A", "folic_acid": "Folate", "zinc": "Zinc", "vitamin_d": "Vitamin D"}
         for key, label in nutrient_labels.items():
-            if key in nutrients:
-                unit = "kcal" if key == "calories" else ("mcg" if key in ("vitamin_a", "folic_acid", "vitamin_d") else ("mg" if key in ("protein", "fiber", "iron", "calcium", "vitamin_c", "zinc") else ""))
-                ndata.append([label, f"{nutrients[key]} {unit}"])
+            raw_value = nutrients.get(key)
+            if isinstance(raw_value, (int, float)) and not isinstance(raw_value, bool):
+                unit = {"calories": "kcal/day", "protein": "g/day", "iron": "mg/day", "calcium": "mg/day", "vitamin_c": "mg/day", "vitamin_a": "µg/day", "folic_acid": "µg DFE/day", "zinc": "mg/day", "vitamin_d": "IU/day"}.get(key, "")
+                ndata.append([label, f"{raw_value:g} {unit}"])
+            else:
+                ndata.append([label, "Not available"])
         ndtable = Table(ndata, repeatRows=1, colWidths=[220, 220])
         ndtable.setStyle(TableStyle([("BACKGROUND", (0,0), (-1,0), colors.lightgrey), ("GRID", (0,0), (-1,-1), 0.5, colors.grey), ("FONTNAME", (0,0), (-1,0), "Helvetica-Bold"), ("FONTSIZE", (0,0), (-1,-1), 8), ("VALIGN", (0,0), (-1,-1), "TOP")]))
         story.extend([ndtable, Spacer(1, 6)])
         story.append(Paragraph("<b>Personalized Food Plan:</b>", styles["BodyText"]))
-        for category, details in diet_result["recommendations"].items():
-            cat_name = category.replace("_", " ").title()
-            story.append(Paragraph(f"<b>{cat_name}</b> — {details['servings']} servings", styles["BodyText"]))
-            story.append(Paragraph(f"<i>{details['note']}</i>", small))
-            for ex in details["examples"]:
-                story.append(Paragraph(f"• {ex}", small))
+        recommendations = diet_result.get("recommendations")
+        food_groups = recommendations.get("food_groups", {}) if isinstance(recommendations, dict) else {}
+        for category, details in food_groups.items() if isinstance(food_groups, dict) else []:
+            if not isinstance(details, dict):
+                continue
+            story.append(Paragraph(f"<b>{category}</b> — {details.get('amount', 'Not stated')} per day", styles["BodyText"]))
+            story.append(Paragraph(str(details.get("examples", "")), small))
             story.append(Spacer(1, 4))
-        if diet_result.get("foods_to_avoid"):
+        foods_to_avoid = diet_result.get("foods_to_avoid")
+        if isinstance(foods_to_avoid, (list, tuple)) and foods_to_avoid:
             story.append(Paragraph("<b>Foods to Avoid:</b>", styles["BodyText"]))
-            for food in diet_result["foods_to_avoid"]:
+            for food in foods_to_avoid:
                 story.append(Paragraph(f"• {food}", styles["BodyText"]))
         story.append(Spacer(1, 6))
-        story.append(Paragraph("<i>Based on ICMR and WHO guidelines. Individual needs may vary.</i>", small))
+        story.append(Paragraph("<i>Food quantities follow ICMR-NIN 2024 My Plate for a reference 2,000 kcal diet. Individual needs vary; consult a clinician for medical nutrition guidance.</i>", small))
 
     story.append(Paragraph("OCR Text", styles["Heading2"]))
     safe_ocr = (ocr_text or "No OCR text available.").replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace("\n", "<br/>")
@@ -746,51 +678,57 @@ def make_health_pdf(user_name, user_email, hydration_result=None, diet_result=No
     # Hydration section
     if hydration_result:
         story.append(Paragraph("Hydration Calculator", styles["Heading2"]))
-        story.append(Paragraph(f"<b>Weight:</b> {hydration_result['weight']} kg | <b>Gender:</b> {hydration_result['gender']} | <b>Age:</b> {hydration_result['age']} yrs", styles["BodyText"]))
-        story.append(Paragraph(f"<b>Activity:</b> {hydration_result['activity']}", styles["BodyText"]))
-        story.append(Paragraph(f"<b>Climate:</b> {hydration_result['climate']}", styles["BodyText"]))
-        if hydration_result.get("health_conditions") and "None" not in hydration_result["health_conditions"]:
-            story.append(Paragraph(f"<b>Health Conditions:</b> {', '.join(hydration_result['health_conditions'])}", styles["BodyText"]))
+        story.append(Paragraph(f"<b>Age:</b> {hydration_result['age']} yrs | <b>Reference:</b> general healthy-adult guidance", styles["BodyText"]))
         story.append(Spacer(1, 6))
-        hdata = [["Metric", "Value"], ["Base Requirement", f"{hydration_result['base_ml']} ml"], ["Total Daily Water", f"{hydration_result['total_ml']} ml"], ["Total in Liters", f"{hydration_result['total_liters']:.1f} L"], ["Glasses (250 ml)", f"{hydration_result['glasses']:.0f} glasses"]]
+        total_ml = hydration_result.get("total_ml")
+        total_liters = hydration_result.get("total_liters")
+        glasses = hydration_result.get("glasses")
+        hdata = [["Metric", "Value"], ["Reference", hydration_result.get("guidance", "General guidance")], ["Daily amount", f"{total_ml} ml" if total_ml else "No target; follow clinician guidance"], ["Litres", f"{total_liters:.1f} L" if isinstance(total_liters, (int, float)) else "Not set"], ["Approx. 250 ml glasses", f"{glasses:.0f}" if isinstance(glasses, (int, float)) else "Not set"]]
         htable = Table(hdata, repeatRows=1, colWidths=[220, 220])
         htable.setStyle(TableStyle([("BACKGROUND", (0,0), (-1,0), colors.lightgrey), ("GRID", (0,0), (-1,-1), 0.5, colors.grey), ("FONTNAME", (0,0), (-1,0), "Helvetica-Bold"), ("FONTSIZE", (0,0), (-1,-1), 8), ("VALIGN", (0,0), (-1,-1), "TOP")]))
         story.extend([htable, Spacer(1, 12)])
-        story.append(Paragraph("<i>Based on ICMR (35 ml/kg baseline) and WHO guidelines.</i>", small))
+        story.append(Paragraph("<i>ICMR-NIN 2024 Guideline 14: about 2 litres of water and other beverages for a normal healthy person. Hot weather and vigorous activity can increase needs; this report does not prescribe a fixed extra amount. Follow individualized clinical advice.</i>", small))
+        story.append(Paragraph('<link href="https://www.nin.res.in/dietaryguidelines/pdfjs/locale/DGI24thJune2024fin.pdf#page=106" color="blue">Source: ICMR-NIN Dietary Guidelines for Indians 2024, Guideline 14</link>', small))
     else:
         story.append(Paragraph("Hydration Calculator", styles["Heading2"]))
         story.append(Paragraph("No hydration calculation has been performed yet. Use the Hydration Calculator page to compute your daily water needs.", styles["BodyText"]))
 
     # Diet section
-    if diet_result:
+    if isinstance(diet_result, dict):
         story.append(Paragraph("Diet Recommendation", styles["Heading2"]))
-        story.append(Paragraph(f"<b>Age:</b> {diet_result['age']} yrs | <b>Gender:</b> {diet_result['gender']} | <b>Health Condition:</b> {diet_result['disease']}", styles["BodyText"]))
+        story.append(Paragraph(f"<b>Age:</b> {diet_result.get('age', 'Not recorded')} yrs | <b>Gender:</b> {diet_result.get('gender', 'Not recorded')} | <b>Health Condition:</b> {diet_result.get('disease', 'Not recorded')}", styles["BodyText"]))
         story.append(Spacer(1, 6))
-        story.append(Paragraph("<b>Daily Nutrient Requirements (ICMR RDA):</b>", styles["BodyText"]))
-        nutrients = diet_result["nutrients"]
+        story.append(Paragraph("<b>ICMR-NIN 2020 adult sedentary reference (EAR):</b>", styles["BodyText"]))
+        nutrients = diet_result.get("nutrients")
+        nutrients = nutrients if isinstance(nutrients, dict) else {}
         ndata = [["Nutrient", "Daily Requirement"]]
-        nutrient_labels = {"calories": "Calories", "protein": "Protein", "fiber": "Fiber", "iron": "Iron", "calcium": "Calcium", "vitamin_c": "Vitamin C", "vitamin_a": "Vitamin A", "folic_acid": "Folic Acid", "zinc": "Zinc", "vitamin_d": "Vitamin D"}
+        nutrient_labels = {"calories": "Energy", "protein": "Protein", "iron": "Iron", "calcium": "Calcium", "vitamin_c": "Vitamin C", "vitamin_a": "Vitamin A", "folic_acid": "Folate", "zinc": "Zinc", "vitamin_d": "Vitamin D"}
         for key, label in nutrient_labels.items():
-            if key in nutrients:
-                unit = "kcal" if key == "calories" else ("mcg" if key in ("vitamin_a", "folic_acid", "vitamin_d") else ("mg" if key in ("protein", "fiber", "iron", "calcium", "vitamin_c", "zinc") else ""))
-                ndata.append([label, f"{nutrients[key]} {unit}"])
+            raw_value = nutrients.get(key)
+            if isinstance(raw_value, (int, float)) and not isinstance(raw_value, bool):
+                unit = {"calories": "kcal/day", "protein": "g/day", "iron": "mg/day", "calcium": "mg/day", "vitamin_c": "mg/day", "vitamin_a": "µg/day", "folic_acid": "µg DFE/day", "zinc": "mg/day", "vitamin_d": "IU/day"}.get(key, "")
+                ndata.append([label, f"{raw_value:g} {unit}"])
+            else:
+                ndata.append([label, "Not available"])
         ndtable = Table(ndata, repeatRows=1, colWidths=[220, 220])
         ndtable.setStyle(TableStyle([("BACKGROUND", (0,0), (-1,0), colors.lightgrey), ("GRID", (0,0), (-1,-1), 0.5, colors.grey), ("FONTNAME", (0,0), (-1,0), "Helvetica-Bold"), ("FONTSIZE", (0,0), (-1,-1), 8), ("VALIGN", (0,0), (-1,-1), "TOP")]))
         story.extend([ndtable, Spacer(1, 6)])
         story.append(Paragraph("<b>Personalized Food Plan:</b>", styles["BodyText"]))
-        for category, details in diet_result["recommendations"].items():
-            cat_name = category.replace("_", " ").title()
-            story.append(Paragraph(f"<b>{cat_name}</b> — {details['servings']} servings", styles["BodyText"]))
-            story.append(Paragraph(f"<i>{details['note']}</i>", small))
-            for ex in details["examples"]:
-                story.append(Paragraph(f"• {ex}", small))
+        recommendations = diet_result.get("recommendations")
+        food_groups = recommendations.get("food_groups", {}) if isinstance(recommendations, dict) else {}
+        for category, details in food_groups.items() if isinstance(food_groups, dict) else []:
+            if not isinstance(details, dict):
+                continue
+            story.append(Paragraph(f"<b>{category}</b> — {details.get('amount', 'Not stated')} per day", styles["BodyText"]))
+            story.append(Paragraph(str(details.get("examples", "")), small))
             story.append(Spacer(1, 4))
-        if diet_result.get("foods_to_avoid"):
+        foods_to_avoid = diet_result.get("foods_to_avoid")
+        if isinstance(foods_to_avoid, (list, tuple)) and foods_to_avoid:
             story.append(Paragraph("<b>Foods to Avoid:</b>", styles["BodyText"]))
-            for food in diet_result["foods_to_avoid"]:
+            for food in foods_to_avoid:
                 story.append(Paragraph(f"• {food}", styles["BodyText"]))
         story.append(Spacer(1, 6))
-        story.append(Paragraph("<i>Based on ICMR and WHO guidelines. Individual needs may vary.</i>", small))
+        story.append(Paragraph("<i>Food quantities follow ICMR-NIN 2024 My Plate for a reference 2,000 kcal diet. Individual needs vary; consult a clinician for medical nutrition guidance.</i>", small))
     else:
         story.append(Paragraph("Diet Recommendation", styles["Heading2"]))
         story.append(Paragraph("No diet recommendation has been generated yet. Use the Diet Recommendation page to get your personalized plan.", styles["BodyText"]))
@@ -1258,31 +1196,9 @@ def _cached_ocr(image_bytes, suffix):
     try:
         # Phone photos can be several MB and thousands of pixels wide.
         # OCR is much faster when the image is resized before inference.
-        image = Image.open(io.BytesIO(image_bytes))
-        image = image.convert("L")
-
-        # 900px keeps label text readable while staying fast
-        max_side = 900
-        width, height = image.size
-
-        if max(width, height) > max_side:
-            scale = max_side / float(max(width, height))
-            new_size = (
-                max(1, int(width * scale)),
-                max(1, int(height * scale)),
-            )
-            image = image.resize(new_size, Image.Resampling.BILINEAR)
-
-        optimized = io.BytesIO()
-        image.save(optimized, format="JPEG", quality=80, optimize=True)
-        optimized_bytes = optimized.getvalue()
-
-        with tempfile.NamedTemporaryFile(
-            delete=False,
-            suffix=".jpg"
-        ) as temp:
-            temp.write(optimized_bytes)
-            temp_path = temp.name
+        # Preserve small ingredient-label print, fix phone-photo orientation,
+        # and keep a compact encoded image for the slower fallback engines.
+        image, optimized_bytes = prepare_label_image(image_bytes, max_side=1500)
 
         # ------------------------------------------------
         # PRIMARY: RapidOCR (same PP-OCR models, ~1.5 sec)
@@ -1290,7 +1206,9 @@ def _cached_ocr(image_bytes, suffix):
         if RAPID_AVAILABLE:
             try:
                 engine = get_rapid_ocr()
-                result, _elapse = engine(temp_path)
+                import numpy as np
+                # Keep the common RapidOCR path in memory (no temp-file I/O).
+                result, _elapse = engine(np.asarray(image))
 
                 texts = []
 
@@ -1320,10 +1238,28 @@ def _cached_ocr(image_bytes, suffix):
         # FALLBACK: PaddleOCR (original engine)
         # ------------------------------------------------
         if PADDLE_AVAILABLE:
-            ocr = get_ocr()
-            result = ocr.predict(temp_path)
-            texts = extract_text_from_result(result)
-            return texts, None
+            try:
+                with tempfile.NamedTemporaryFile(delete=False, suffix=".jpg") as temp:
+                    temp.write(optimized_bytes)
+                    temp_path = temp.name
+                ocr = get_ocr()
+                result = ocr.predict(temp_path)
+                texts = extract_text_from_result(result)
+                if texts:
+                    return texts, None
+            except Exception:
+                pass
+
+        # ------------------------------------------------
+        # FALLBACK: Tesseract (works when PaddleX is broken)
+        # ------------------------------------------------
+        if TESSERACT_AVAILABLE:
+            try:
+                texts, tesseract_error = _fast_tesseract_ocr(optimized_bytes)
+                if texts:
+                    return texts, None
+            except Exception:
+                pass
 
         return [], "No OCR engine is available."
 
@@ -1336,6 +1272,34 @@ def _cached_ocr(image_bytes, suffix):
                 os.remove(temp_path)
             except Exception:
                 pass
+
+
+def _retry_rapid_ocr(image_bytes):
+    """Last-resort OCR: run RapidOCR directly on the raw image bytes."""
+    if not RAPID_AVAILABLE:
+        return [], "No OCR engine is available."
+    try:
+        from PIL import Image
+        import numpy as np
+        img = Image.open(io.BytesIO(image_bytes)).convert("L")
+        max_side = 1200
+        w, h = img.size
+        if max(w, h) > max_side:
+            scale = max_side / float(max(w, h))
+            img = img.resize((max(1, int(w * scale)), max(1, int(h * scale))),
+                             Image.Resampling.BILINEAR)
+        arr = np.array(img)
+        engine = get_rapid_ocr()
+        result, _ = engine(arr)
+        texts = []
+        for item in (result or []):
+            if isinstance(item, (list, tuple)) and len(item) >= 2 and item[1]:
+                t = str(item[1]).strip()
+                if t and t not in texts:
+                    texts.append(t)
+        return (texts, None) if texts else ([], "No readable text found in the image.")
+    except Exception as e:
+        return [], str(e)
 
 
 def run_ocr(uploaded_file):
@@ -1357,16 +1321,18 @@ def run_ocr(uploaded_file):
     future = executor.submit(_cached_ocr, image_bytes, suffix)
 
     try:
-        # 45 second timeout (first scan may load the model, then ~1-2 sec)
-        return future.result(timeout=45)
+        # 120 second timeout: the first scan may need to load the OCR models,
+        # after that a clear label is read in about 1-2 seconds.
+        return future.result(timeout=120)
     except concurrent.futures.TimeoutError:
         return [], "OCR timed out. Please try again with a clearer image."
     except Exception as e:
-        # Fallback to faster Tesseract OCR
+        # Last-resort fallback: run RapidOCR directly on the raw image
+        # (Tesseract is not installed in this environment).
         try:
-            return _fast_tesseract_ocr(image_bytes)
+            return _retry_rapid_ocr(image_bytes)
         except Exception:
-            return [], f"OCR error: {str(e)}"
+            return [], f"OCR failed: {str(e)}"
     finally:
         # Never block waiting for a hung OCR thread
         executor.shutdown(wait=False)
@@ -1381,15 +1347,19 @@ def _fast_tesseract_ocr(image_bytes):
         image = Image.open(io.BytesIO(image_bytes))
         image = image.convert("L")
 
-        # Resize for faster processing
-        max_side = 800
+        # Match primary preprocessing so tiny text stays readable.
+        max_side = 1500
         width, height = image.size
         if max(width, height) > max_side:
             scale = max_side / float(max(width, height))
             new_size = (max(1, int(width * scale)), max(1, int(height * scale)))
             image = image.resize(new_size, Image.Resampling.BILINEAR)
 
-        text = pytesseract.image_to_string(image, lang='eng')
+        text = pytesseract.image_to_string(
+            image,
+            lang="eng",
+            config="--oem 1 --psm 6 -c preserve_interword_spaces=1",
+        )
         texts = [t.strip() for t in text.split('\n') if t.strip()]
         return texts, None
     except ImportError:
@@ -1836,7 +1806,7 @@ def display_analysis(
     else:
 
         st.success(
-            "🟢 NO FLAGGED INGREDIENTS FOUND"
+            "🔹 NO FLAGGED INGREDIENTS FOUND"
         )
 
         st.write(
@@ -2191,7 +2161,7 @@ def get_product_specific_alternatives(product_name):
 with st.sidebar:
 
     st.markdown(
-        "## 🌿 NutriScan"
+        "## 🔷 NutriScan"
     )
 
     st.caption(
@@ -2316,7 +2286,7 @@ with st.sidebar:
             st.rerun()
 
         if st.button(
-            "🌿 Diet Recommendation",
+            "🔷 Diet Recommendation",
             width="stretch",
             key="btn_diet"
         ):
@@ -2356,6 +2326,7 @@ _pages_module.__dict__.update(
     {k: v for k, v in globals().items() if not k.startswith("__")}
 )
 
+from modules.reference_library import render_reference_library
 from modules.pages import (
     render_home,
     render_signup,
@@ -2399,6 +2370,8 @@ def render_page():
         render_account()
     elif page == "Hydration":
         render_hydration()
+    elif page == "Global Regulatory Reference Library":
+        render_reference_library()
     else:
         render_home()
 
@@ -2419,6 +2392,9 @@ try:
             _LOGIN_TOKENS[_snap_token]["snapshot"] = {
                 "page": st.session_state.get("page", "Home"),
                 "analysis_result": st.session_state.get("analysis_result"),
+                "last_scanned_image_hash": st.session_state.get("last_scanned_image_hash", ""),
+                "scan_image_bytes": st.session_state.get("scan_image_bytes", b""),
+                "scan_image_name": st.session_state.get("scan_image_name", ""),
                 "nutribot_messages": st.session_state.get(
                     "nutribot_messages", []
                 ),

@@ -8,19 +8,86 @@ Configuration (in .env file):
 """
 import os
 import smtplib
+import socket
 import ssl
+import time
 from email.mime.multipart import MIMEMultipart
 from email.mime.text import MIMEText
 
 from dotenv import load_dotenv
 
+PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+load_dotenv(os.path.join(PROJECT_ROOT, ".env"))
 load_dotenv()
 
 GMAIL_USER = os.getenv("GMAIL_USER", "").strip()
-GMAIL_APP_PASSWORD = os.getenv("GMAIL_APP_PASSWORD", "").strip()
+# Google sometimes displays app passwords in groups separated by spaces.
+# Gmail expects the password without those display spaces.
+GMAIL_APP_PASSWORD = os.getenv("GMAIL_APP_PASSWORD", "").strip().replace(" ", "")
 
-SMTP_HOST = "smtp.gmail.com"
-SMTP_PORT = 587
+SMTP_HOST = os.getenv("SMTP_HOST", "smtp.gmail.com").strip()
+SMTP_PORT = int(os.getenv("SMTP_PORT", "587"))
+
+# If Python's DNS resolver temporarily fails inside Streamlit, connect to a
+# known Gmail SMTP address while retaining smtp.gmail.com as the TLS hostname.
+# The certificate therefore remains fully validated for Gmail.
+_KNOWN_GMAIL_SMTP_IPS = (
+    "192.178.211.109",
+    "74.125.24.26",
+    "74.125.26.26",
+    "74.125.200.26",
+)
+
+
+class _SMTPWithFixedAddress(smtplib.SMTP):
+    """SMTP client that connects to an IP while keeping the TLS hostname."""
+
+    def __init__(self, host, port, fixed_address, timeout=30):
+        self._fixed_address = fixed_address
+        super().__init__(host, port, timeout=timeout)
+
+    def _get_socket(self, host, port, timeout):
+        return socket.create_connection(
+            (self._fixed_address, port),
+            timeout,
+            self.source_address,
+        )
+
+
+def _resolve_smtp_addresses():
+    """Resolve SMTP addresses, returning an empty list on DNS failure."""
+    try:
+        records = socket.getaddrinfo(
+            SMTP_HOST,
+            SMTP_PORT,
+            type=socket.SOCK_STREAM,
+        )
+        addresses = []
+        for record in records:
+            address = record[4][0]
+            if address not in addresses:
+                addresses.append(address)
+        return addresses
+    except OSError:
+        return []
+
+
+def _smtp_targets():
+    """Return normal-DNS and direct-IP connection targets in priority order."""
+    configured = [
+        item.strip()
+        for item in os.getenv("SMTP_FALLBACK_IPS", "").split(",")
+        if item.strip()
+    ]
+    addresses = configured + _resolve_smtp_addresses() + list(_KNOWN_GMAIL_SMTP_IPS)
+
+    unique = []
+    for address in addresses:
+        if address not in unique:
+            unique.append(address)
+
+    # None means use normal DNS. IP targets are used only if DNS fails.
+    return [None] + unique
 
 
 def is_configured():
@@ -70,29 +137,43 @@ def send_otp_email(to_email, otp_code, user_name=""):
         "This code will expire in 10 minutes.\n"
     )
 
-    try:
-        message = MIMEMultipart("alternative")
-        message["Subject"] = "NutriScan - Password Reset OTP"
-        message["From"] = GMAIL_USER
-        message["To"] = to_email
-        message.attach(MIMEText(text_content, "plain"))
-        message.attach(MIMEText(html_content, "html"))
+    message = MIMEMultipart("alternative")
+    message["Subject"] = "NutriScan - Password Reset OTP"
+    message["From"] = GMAIL_USER
+    message["To"] = to_email
+    message.attach(MIMEText(text_content, "plain"))
+    message.attach(MIMEText(html_content, "html"))
 
-        context = ssl.create_default_context()
+    context = ssl.create_default_context()
+    last_error = None
 
-        with smtplib.SMTP(SMTP_HOST, SMTP_PORT, timeout=30) as server:
-            server.ehlo()
-            server.starttls(context=context)
-            server.ehlo()
-            server.login(GMAIL_USER, GMAIL_APP_PASSWORD)
-            server.sendmail(GMAIL_USER, [to_email], message.as_string())
+    # DNS and home-network connections can fail briefly. Retry transient
+    # network errors instead of immediately rejecting the user's reset flow.
+    for attempt in range(3):
+        try:
+            with smtplib.SMTP(SMTP_HOST, SMTP_PORT, timeout=30) as server:
+                server.ehlo()
+                server.starttls(context=context)
+                server.ehlo()
+                server.login(GMAIL_USER, GMAIL_APP_PASSWORD)
+                server.sendmail(GMAIL_USER, [to_email], message.as_string())
 
-        return True, "OTP email sent successfully."
+            return True, "OTP email sent successfully."
 
-    except smtplib.SMTPAuthenticationError:
-        return False, (
-            "Gmail login failed. The app password is wrong or "
-            "2-Step Verification is not enabled."
-        )
-    except Exception as e:
-        return False, f"Failed to send email: {str(e)}"
+        except smtplib.SMTPAuthenticationError:
+            return False, (
+                "Gmail login failed. The app password is wrong or "
+                "2-Step Verification is not enabled."
+            )
+        except (OSError, smtplib.SMTPException) as exc:
+            last_error = exc
+            if attempt < 2:
+                time.sleep(1.5 * (attempt + 1))
+        except Exception as exc:
+            return False, f"Failed to send email: {str(exc)}"
+
+    return False, (
+        f"Failed to send email after 3 attempts: {last_error}. "
+        "Check your internet connection/DNS and ensure "
+        f"{SMTP_HOST}:{SMTP_PORT} is reachable, then try again."
+    )

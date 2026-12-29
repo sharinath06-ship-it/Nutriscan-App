@@ -1,0 +1,4 @@
+# Optional heavyweight PaddleOCR fallback. RapidOCR is the primary engine.
+-r requirements.txt
+paddleocr>=2.7.3
+paddlepaddle>=2.6.2

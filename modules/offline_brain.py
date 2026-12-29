@@ -922,12 +922,48 @@ def offline_answer(question, grade="", matched=None, keywords=None):
     answer = None
     heading = ""
 
+    # NutriScan / project questions commonly asked in the scan chat.
+    # These let the offline assistant explain its own results instead of
+    # returning a generic nutrition fallback.
+    if any(term in q for term in ("how does scan work", "how scanning works", "how does this work", "how it works", "what algorithm", "which algorithm", "ocr work", "scan process")):
+        answer = (
+            "NutriScan reads the label image with local OCR (RapidOCR is the primary engine when available), "
+            "keeps text from the Ingredients section, matches recognized names against its local ingredient table, "
+            "checks a separate additive screening list, and assigns an A–D label-review grade. It then builds an "
+            "ingredient-by-ingredient explanation. OCR can misread print, and the grade is a screening guide, not a medical or legal finding."
+        )
+    elif any(term in q for term in ("dataset", "data set", "database", "how many data", "data source", "where data")):
+        answer = (
+            "NutriScan uses two local reference layers: its ingredient-and-alias table for name matching, and an "
+            "additive/contaminant screening reference for priority findings. The available count depends on the "
+            "current project data files. The scan does not require Open Food Facts; it reads the uploaded label itself."
+        )
+    elif any(term in q for term in ("what did you find", "what ingredients", "list ingredients", "ingredients detected", "what is in this product")):
+        if matched_names:
+            answer = "**Ingredients recognized in this scan:** " + ", ".join(matched_names[:30]) + "."
+            if len(matched_names) > 30:
+                answer += f" (Showing 30 of {len(matched_names)} matches.)"
+        else:
+            answer = "NutriScan did not confidently match ingredient names in this scan. Check the OCR text and image, or upload a clearer close-up of the ingredient list."
+    elif any(term in q for term in ("what can you do", "what can i ask", "help me", "your capabilities")):
+        answer = (
+            "I can explain this scan and its grade, describe recognized ingredients, discuss general nutrition and "
+            "hydration, suggest food swaps, and help with recipes or everyday food questions. In offline mode I use "
+            "NutriScan's built-in guide; questions outside that knowledge may need a configured AI provider."
+        )
+    elif any(term in q for term in ("grade", "rating", "score", "why this grade")) and grade:
+        answer = (
+            f"Your label-review grade is **{grade}**. It reflects the screening terms and ingredient categories "
+            "recognized in the text, not a clinical safety score. Review the matched ingredients and evidence notes; "
+            "the photo cannot establish quantity or exposure."
+        )
+
     # ------------------------------------------------
     # 1) E-number on the label (e.g. "E322", "e 621")
     # ------------------------------------------------
     import re
     e_match = re.search(r"\be\s?(\d{3,4})\b", q)
-    if e_match:
+    if answer is None and e_match:
         ecode = "e" + e_match.group(1)
         name = E_NUMBERS.get(ecode)
         if name and name in INGREDIENT_FACTS:

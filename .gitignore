@@ -8,6 +8,7 @@ __pycache__/
 # Virtual environments
 venv/
 venv311/
+myvenv/
 
 # Runtime database (locked while app runs - do not commit)
 database/nutriscan.db
@@ -15,9 +16,10 @@ database/*.bak
 nutriscan_users.db
 *.db
 
-# User uploads and generated reports
+# User uploads, generated reports, and runtime data
 uploads/
 reports/
+data/*.json
 
 # IDE / OS
 .vscode/

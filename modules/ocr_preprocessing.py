@@ -6,11 +6,17 @@ def prepare_label_image(image, *args, **kwargs):
 
 
 def isolate_ingredient_region(image, *args, **kwargs):
-    return image
+    import io
+    buf = io.BytesIO()
+    try:
+        image.save(buf, format="PNG")
+    except Exception:
+        pass
+    return image, buf.getvalue(), None, ""
 
 
-def extract_ingredient_section(image, *args, **kwargs):
-    return image
+def extract_ingredient_section(text, *args, **kwargs):
+    return text if isinstance(text, str) else ""
 
 
 def read_ingredient_section_ocr(image, *args, **kwargs):
